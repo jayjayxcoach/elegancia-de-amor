@@ -181,6 +181,14 @@ body.cerrado #petalos { display: none; }
 #musica-boton .icono-play { display: none; }
 #musica-boton.pausado .icono-play { display: block; }
 #musica-boton.pausado .icono-pausa { display: none; }
+/* indicación "desliza hacia abajo" (pedido de Kelly 30-nov: la gente no sabía que tenía que bajar) */
+#desliza { position: fixed; left: 50%; bottom: max(26px, calc(env(safe-area-inset-bottom) + 14px)); translate: -50% 0; z-index: 101; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: .55em 1.5em .45em; border-radius: 99px; background: rgba(255, 248, 243, .94); box-shadow: 0 4px 16px rgba(110, 40, 50, .3); pointer-events: none; white-space: nowrap;
+  font: 600 clamp(12px, 3.5vw, 15px) "Cormorant", Georgia, serif; letter-spacing: .16em; text-transform: uppercase; color: #8b2d52; opacity: 0; transition: opacity .6s ease; }
+#desliza.ver { opacity: 1; }
+@media (max-width: 440px) { #desliza { left: calc(50% - 32px); letter-spacing: .1em; padding-inline: 1.2em; } }   /* que no toque el botón de música */
+#desliza svg { width: 20px; height: 12px; fill: none; stroke: #b9705a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: desliza-rebota 1.4s ease-in-out infinite; }
+@keyframes desliza-rebota { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
 #aviso { position: fixed; left: 50%; bottom: 88px; translate: -50% 0; z-index: 120; padding: .8em 1.4em; border-radius: 99px; background: rgba(110, 36, 64, .92); color: #fff4ec;
   font-family: "Cormorant", serif; font-weight: 600; font-size: 17px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; }
 #aviso.ver { opacity: 1; }
@@ -295,6 +303,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
 </button>
 <audio id="musica" loop preload="auto"></audio>
 <div id="aviso"></div>
+<div id="desliza" aria-hidden="true"><span>Desliza hacia abajo</span><svg viewBox="0 0 20 12"><polyline points="2,2 10,10 18,2"/></svg></div>
 
 <script>
 (() => {
@@ -371,10 +380,19 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   const vid = sobre.querySelector('video'); vid.poster = SB.imagen; vid.style.backgroundImage = url(SB.imagen); vid.src = SB.video;
   vid.muted = true; vid.defaultMuted = true;      // el video va sin sonido para no cortar la canción (iPhone)
   let abierto = false, listo = false;
+  /* "desliza hacia abajo": sale al abrir el sobre, se va cuando bajan; si se quedan quietos arriba, vuelve */
+  const des = $('desliza'); let tD;
+  const verDesliza = () => { if (window.scrollY < 120) des.classList.add('ver'); };
+  window.addEventListener('scroll', () => {
+    clearTimeout(tD);
+    if (window.scrollY > 60) des.classList.remove('ver');
+    if (window.scrollY < 120) tD = setTimeout(verDesliza, 5000);
+  }, { passive: true });
   const terminar = () => {
     if (listo) return; listo = true;
     sobre.classList.add('sale'); document.body.classList.remove('cerrado'); window.scrollTo(0, 0);
     setTimeout(() => sobre.remove(), 1000);
+    setTimeout(verDesliza, 900);
   };
   const abrir = () => {
     if (abierto) return; abierto = true; tocar(); mb.classList.add('ver');
@@ -386,7 +404,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     vid.onended = terminar; setTimeout(() => { if (vid.currentTime < .1) terminar(); }, 6000); setTimeout(terminar, 9000);
   };
   sobre.addEventListener('click', abrir);
-  if (location.search.includes('directo')) { sobre.remove(); listo = true; document.body.classList.remove('cerrado'); mb.classList.add('ver'); }
+  if (location.search.includes('directo')) { sobre.remove(); listo = true; document.body.classList.remove('cerrado'); mb.classList.add('ver'); setTimeout(verDesliza, 600); }
 })();
 </script>
 </body>
