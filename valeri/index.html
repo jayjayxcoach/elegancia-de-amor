@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis XV Años · Valeri Alejandra</title>
 <meta name="theme-color" content="#e8c3bd">
-<meta name="description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación y desliza hacia abajo para ver toda la información del evento ✨">
+<meta name="description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación y desliza hacia arriba para ver toda la información del evento ✨">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Invitaciones de Amor">
 <meta property="og:title" content="Mis XV Años · Valeri Alejandra">
-<meta property="og:description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación y desliza hacia abajo para ver toda la información del evento ✨">
-<meta property="og:image" content="https://eleganciadeamor.com/valeri/recursos/vista-previa-final.jpg?v=3">
+<meta property="og:description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación y desliza hacia arriba para ver toda la información del evento ✨">
+<meta property="og:image" content="https://eleganciadeamor.com/valeri/recursos/vista-previa-final.jpg?v=4">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Sobre rosado con lazo y sello de corona sobre un pedestal, frente a un castillo junto a un lago al atardecer">
 <meta property="og:url" content="https://eleganciadeamor.com/valeri/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://eleganciadeamor.com/valeri/recursos/vista-previa-final.jpg?v=3">
+<meta name="twitter:image" content="https://eleganciadeamor.com/valeri/recursos/vista-previa-final.jpg?v=4">
 <link rel="icon" href="recursos/vista-previa-final.jpg?v=2">
 <link rel="preload" as="image" href="recursos/sobre-cerrado.webp?v=5" fetchpriority="high">
 <script>
@@ -38,7 +38,7 @@ const CONFIG = {
   confirmacion: { whatsapp: "573213541011",                  // REGLA: el número va SOLO cuando pague (está en su ficha)
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Valeri Alejandra Segura Díaz ✨" },
   musica: "recursos/musica.mp3",                 // "A Thousand Years" (Christina Perri), la que pidió Valeri
-  sobre: { imagen: "recursos/sobre-cerrado.webp?v=5", video: "recursos/sobre-video.mp4?v=5", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir", texto2: "Luego desliza hacia abajo para ver toda la información del evento" },
+  sobre: { imagen: "recursos/sobre-cerrado.webp?v=5", video: "recursos/sobre-video.mp4?v=5", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir", texto2: "Luego desliza hacia arriba para ver toda la información del evento" },
   muestra: { activa: false, texto: "MUESTRA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" },
   credito: { texto: "Invitación hecha con amor por", marca: "Invitaciones de Amor", enlace: "https://eleganciadeamor.com/#nuestros-trabajos", boton: "Ver nuestros trabajos" }
 };
@@ -184,7 +184,7 @@ body.cerrado #petalos { display: none; }
 #musica-boton .icono-play { display: none; }
 #musica-boton.pausado .icono-play { display: block; }
 #musica-boton.pausado .icono-pausa { display: none; }
-/* indicación "desliza hacia abajo" (pedido de Kelly 30-nov: la gente no sabía que tenía que bajar) */
+/* indicación "desliza hacia arriba" (Kelly 30-nov: la gente no sabía que tenía que bajar; 1-dic: el gesto es hacia ARRIBA, flecha arriba) */
 #desliza { position: fixed; left: 50%; bottom: max(26px, calc(env(safe-area-inset-bottom) + 14px)); translate: -50% 0; z-index: 101; display: flex; flex-direction: column; align-items: center; gap: 2px;
   padding: .55em 1.5em .45em; border-radius: 99px; background: rgba(255, 248, 243, .94); box-shadow: 0 4px 16px rgba(110, 40, 50, .3); pointer-events: none; white-space: nowrap;
   font: 600 clamp(12px, 3.5vw, 15px) "Cormorant", Georgia, serif; letter-spacing: .16em; text-transform: uppercase; color: #8b2d52; opacity: 0; transition: opacity .6s ease; }
@@ -306,7 +306,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
 </button>
 <audio id="musica" loop preload="auto"></audio>
 <div id="aviso"></div>
-<div id="desliza" aria-hidden="true"><span>Desliza hacia abajo</span><svg viewBox="0 0 20 12"><polyline points="2,2 10,10 18,2"/></svg></div>
+<div id="desliza" aria-hidden="true"><span>Desliza hacia arriba</span><svg viewBox="0 0 20 12"><polyline points="2,10 10,2 18,10"/></svg></div>
 
 <script>
 (() => {
