@@ -44,6 +44,17 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           cd .github/cloudflare
+          # tamaño de cada video/audio, para que la función pueda entregarlos por partes
+          python3 - <<'PY'
+          import json, os
+          base = "../../../sitio"; t = {}
+          for d, _, fs in os.walk(base):
+              for f in fs:
+                  if f.lower().rsplit(".", 1)[-1] in ("mp4","m4v","mov","webm","mp3","m4a","aac","ogg","wav"):
+                      p = os.path.join(d, f); t["/" + os.path.relpath(p, base).replace(os.sep, "/")] = os.path.getsize(p)
+          open("tamanos.js", "w").write("export default " + json.dumps(t, ensure_ascii=False) + ";" + chr(10))
+          print(len(t), "archivos de video/audio")
+          PY
           npx --yes wrangler@4 pages project create eleganciadeamor --production-branch main 2>/dev/null || true
           npx --yes wrangler@4 pages deploy ../../../sitio --project-name eleganciadeamor --branch main \
             --commit-hash "$GITHUB_SHA" --commit-message "$(git log -1 --format=%s | cut -c1-100)" --commit-dirty=true

@@ -1,23 +1,33 @@
 // Entrega videos y música "por partes" (HTTP 206), como lo pide Safari en iPhone (2-dic-2026).
 // Cloudflare Pages devuelve siempre el archivo completo (200) aunque el navegador pida un pedazo,
 // y Safari no reproduce un <video> así. Solo corre para archivos de video/audio (ver _routes.json).
+// El robot de publicación escribe ../tamanos.js (ruta → bytes de cada video/audio), porque la respuesta
+// interna de Pages no trae el tamaño del archivo y sin él no se puede responder "bytes X-Y/total".
+import TAMANOS from "../tamanos.js";
+
 const MEDIOS = /\.(mp4|m4v|mov|webm|mp3|m4a|aac|ogg|wav)$/i;
 
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
   if (!MEDIOS.test(url.pathname) || (request.method !== "GET" && request.method !== "HEAD")) {
-    const r = await next(); const h = new Response(r.body, r); h.headers.set("x-medios", "0"); return h; // PRUEBA de rutas
+    return next();
   }
   const limpia = new Request(url.toString(), { method: "GET" });
-  const completo = await env.ASSETS.fetch(limpia);
+  let completo = await env.ASSETS.fetch(limpia);
   if (completo.status !== 200 || !completo.body) return completo;
 
-  const total = Number(completo.headers.get("Content-Length") || 0);
+  let ruta = url.pathname;
+  try { ruta = decodeURIComponent(ruta); } catch (e) { /* se queda como vino */ }
+  let total = TAMANOS[ruta] || Number(completo.headers.get("Content-Length") || 0);
+  if (!total) { // archivo nuevo que no está en la lista: se mide leyéndolo
+    const datos = await completo.arrayBuffer();
+    total = datos.byteLength;
+    completo = new Response(datos, completo);
+  }
   const cab = new Headers(completo.headers);
   cab.set("Accept-Ranges", "bytes");
   cab.delete("Content-Encoding");
-  cab.set("x-medios", "1");
-  cab.set("x-rango-recibido", String(request.headers.get("Range")) + " total=" + total);
+  cab.set("Content-Length", String(total));
 
   const rango = request.headers.get("Range");
   const m = rango && total ? /^bytes=(\d*)-(\d*)$/.exec(rango.trim()) : null;
