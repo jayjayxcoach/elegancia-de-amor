@@ -33,7 +33,7 @@ export async function onRequest({ request, env, next }) {
   const m = rango && total ? /^bytes=(\d*)-(\d*)$/.exec(rango.trim()) : null;
   if (!m || (m[1] === "" && m[2] === "")) {
     if (request.method === "HEAD") { completo.body.cancel(); return new Response(null, { status: 200, headers: cab }); }
-    return new Response(completo.body, { status: 200, headers: cab });
+    return new Response(conLargo(completo.body, total), { status: 200, headers: cab });
   }
   let inicio, fin;
   if (m[1] === "") { // los últimos N bytes
@@ -71,5 +71,13 @@ export async function onRequest({ request, env, next }) {
     },
     cancel() { lector.cancel(); },
   });
-  return new Response(salida, { status: 206, headers: cab });
+  return new Response(conLargo(salida, fin - inicio + 1), { status: 206, headers: cab });
+}
+
+// Con largo fijo el navegador recibe "Content-Length" (Safari lo usa para saber cuánto falta).
+function conLargo(cuerpo, n) {
+  if (typeof FixedLengthStream === "undefined") return cuerpo;
+  const { readable, writable } = new FixedLengthStream(n);
+  cuerpo.pipeTo(writable).catch(() => {});
+  return readable;
 }
