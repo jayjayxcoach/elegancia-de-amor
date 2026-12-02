@@ -12,15 +12,15 @@
 <meta property="og:site_name" content="Invitaciones de Amor">
 <meta property="og:title" content="Mis XV Años · Idehileen Anely">
 <meta property="og:description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación ✨">
-<meta property="og:url" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-95e20a/">
-<meta property="og:image" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-95e20a/recursos/vista-previa.jpg?v=1">
-<meta property="og:image:secure_url" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-95e20a/recursos/vista-previa.jpg?v=1">
+<meta property="og:url" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-b682b8/">
+<meta property="og:image" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-b682b8/recursos/vista-previa.jpg?v=1">
+<meta property="og:image:secure_url" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-b682b8/recursos/vista-previa.jpg?v=1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Sobre lila con sello de plata XV, entre glicinias y mariposas">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-95e20a/recursos/vista-previa.jpg?v=1">
+<meta name="twitter:image" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v1-b682b8/recursos/vista-previa.jpg?v=1">
 <link rel="preload" href="recursos/sobre.webp?v=1" as="image" fetchpriority="high">
 <!--
   INVITACIÓN DE XV · Idehileen Anely · "El castillo de cristal" en morado y lila con mariposas (plata)
@@ -38,7 +38,8 @@ const CONFIG = {
   videoSobre: "",                       // el sobre abriéndose (Gemini Video); "" = acercamiento con destello
   velocidadSobre: 1.25,
   mensaje: ["Hay sueños que nacen entre flores y mariposas. Mis quince años son uno de ellos, y quiero vivirlos contigo."],   // propuesta nuestra: Arleen no dio frase
-  familia: { titulo: "Con la bendición de Dios\ny el amor de mis papás", nombres: [], porConfirmar: "Nombres por confirmar" },
+  familia: { titulo: "Con la bendición de Dios\ny el amor de mi mamá", nombres: ["Aileen Periñan"], porConfirmar: "" },   // Arleen, 2-dic 12:22: solo la mamá, sin papá ni padrinos
+  regalos: { texto: "Tu presencia es el regalo más valioso para mí.\nSi deseas tener un detalle especial, lo recibiré con cariño." },   // Arleen, 2-dic 12:25: tal cual; sin lluvia de sobres
   invitacion: "Tengo el honor\nde invitarte a celebrar mis",
   reserva: "Reserva la fecha",
   faltaPoco: "Falta poco",
@@ -295,11 +296,17 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
     <div class="texto"><h2 class="script revela" id="vest-titulo" style="--tam: 11cqw"></h2><p class="estilo revela" id="vest-estilo"></p><p class="parrafo revela" id="vest-nota" style="margin-top: 2cqw"></p><p class="parrafo revela reservado" id="vest-reservado"></p></div>
   </section>
 
+  <!-- 6b · el regalo: solo su frase (no quieren lluvia de sobres) -->
+  <section class="escena" style="--img: url('recursos/e07-regalo.webp?v=1'); --ty: 17%; --vy: 28%; --vh: 30%; --vo: .7">
+    <div class="velo"></div>
+    <div class="texto"><div class="sep revela" style="margin: 0 auto 4cqw"><i></i></div><p class="parrafo revela" id="reg-texto" style="font-size: 6.2cqw"></p></div>
+  </section>
+
   <!-- 7 · Mi sesión de XV: sus fotos en arcos de plata (se desliza) -->
   <section class="escena" id="sesion-escena" style="--img: url('recursos/e07-arcos.webp?v=1'); --ty: 11%; --vy: 22%; --vh: 18%; --vo: .5; --vo: 0.6">
     <div class="velo"></div>
     <div class="texto"><h2 class="script revela" id="sesion" style="--tam: 13cqw"></h2></div>
-    <div class="carrusel revela" id="carrusel"><figure><img src="recursos/sesion-01.webp?v=1" alt="Idehileen Anely, foto 1 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-02.webp?v=1" alt="Idehileen Anely, foto 2 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-03.webp?v=1" alt="Idehileen Anely, foto 3 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-04.webp?v=1" alt="Idehileen Anely, foto 4 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-05.webp?v=1" alt="Idehileen Anely, foto 5 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-06.webp?v=1" alt="Idehileen Anely, foto 6 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-07.webp?v=1" alt="Idehileen Anely, foto 7 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-08.webp?v=1" alt="Idehileen Anely, foto 8 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-09.webp?v=1" alt="Idehileen Anely, foto 9 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-10.webp?v=1" alt="Idehileen Anely, foto 10 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-11.webp?v=1" alt="Idehileen Anely, foto 11 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-12.webp?v=1" alt="Idehileen Anely, foto 12 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-13.webp?v=1" alt="Idehileen Anely, foto 13 de su sesión de XV" loading="lazy" draggable="false"></figure></div>
+    <div class="carrusel revela" id="carrusel"><figure><img src="recursos/sesion-01.webp?v=1" alt="Idehileen Anely, foto 1 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-02.webp?v=1" alt="Idehileen Anely, foto 2 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-03.webp?v=1" alt="Idehileen Anely, foto 3 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-04.webp?v=1" alt="Idehileen Anely, foto 4 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-05.webp?v=1" alt="Idehileen Anely, foto 5 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-06.webp?v=1" alt="Idehileen Anely, foto 6 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-07.webp?v=1" alt="Idehileen Anely, foto 7 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-08.webp?v=1" alt="Idehileen Anely, foto 8 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-09.webp?v=1" alt="Idehileen Anely, foto 9 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-10.webp?v=1" alt="Idehileen Anely, foto 10 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-11.webp?v=1" alt="Idehileen Anely, foto 11 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-12.webp?v=1" alt="Idehileen Anely, foto 12 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-13.webp?v=1" alt="Idehileen Anely, foto 13 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-14.webp?v=1" alt="Idehileen Anely, foto 14 de su sesión de XV" loading="lazy" draggable="false"></figure></div>
     <p class="caps revela desliza" id="desliza"></p>
   </section>
 
@@ -375,6 +382,7 @@ lugar('recepcion', C.recepcion);
 pon('vest-titulo', C.vestimenta.titulo); pon('vest-estilo', C.vestimenta.estilo); pon('vest-nota', C.vestimenta.nota);
 if (!C.vestimenta.estilo) $('vest-estilo').remove();
 pon('vest-reservado', C.vestimenta.reservado || '');
+pon('reg-texto', C.regalos.texto);
 pon('sesion', C.sesion.titulo); pon('desliza', C.sesion.desliza + '  ›');
 (() => {   // pases: ?p=N en el enlace de cada familia; sin ?p= usa C.pases.n
   const q = parseInt(new URLSearchParams(location.search).get('p'), 10), n = q > 0 && q < 21 ? q : C.pases.n;
