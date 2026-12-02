@@ -17,6 +17,7 @@ export async function onRequest({ request, env, next }) {
   cab.set("Accept-Ranges", "bytes");
   cab.delete("Content-Encoding");
   cab.set("x-medios", "1");
+  cab.set("x-rango-recibido", String(request.headers.get("Range")) + " total=" + total);
 
   const rango = request.headers.get("Range");
   const m = rango && total ? /^bytes=(\d*)-(\d*)$/.exec(rango.trim()) : null;
