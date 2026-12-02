@@ -1,0 +1,44 @@
+# Publica eleganciadeamor.com en Cloudflare Pages en cada push a main (2-dic-2026).
+# Motivo: GitHub Pages solo acepta 1 GB y el sitio pasó de 1,8 GB. Cloudflare no tiene límite de peso total
+# (solo 25 MB por archivo y 20.000 archivos en el plan gratis).
+# Sube la página ya armada (no usa los "builds" de Cloudflare, que en el plan gratis son 500 al mes).
+# Copia lo mismo que publicaba GitHub Pages: todo menos lo que empieza con "." o "_" (como hacía Jekyll),
+# salvo _redirects y _headers de la raíz, que son instrucciones para Cloudflare.
+name: Publicar en Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar la carpeta a publicar
+        run: |
+          mkdir -p ../sitio
+          rsync -a --include='/_redirects' --include='/_headers' --exclude='.*' --exclude='_*' ./ ../sitio/
+          echo "Archivos: $(find ../sitio -type f | wc -l) · Peso: $(du -sh ../sitio | cut -f1)"
+          grande=$(find ../sitio -type f -size +25M)
+          if [ -n "$grande" ]; then echo "::error::Archivos de más de 25 MB (Cloudflare no los acepta): $grande"; exit 1; fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages project create eleganciadeamor --production-branch main 2>/dev/null || true
+          npx --yes wrangler@4 pages deploy ../sitio --project-name eleganciadeamor --branch main \
+            --commit-hash "$GITHUB_SHA" --commit-message "$(git log -1 --format=%s | cut -c1-100)" --commit-dirty=true
