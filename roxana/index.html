@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- FINAL ENTREGADA de borradores/revelacion-roxana-v4-2e1546 · 2026-12-02 11:09 (final.py) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>¿Niño o Niña? · Revelación de Roxana &amp; Rómulo</title>
+<meta name="description" content="Te invitamos a nuestra Revelación de Género · 20 de diciembre de 2026, 13h00">
+<meta property="og:title" content="¿Niño o Niña? · Revelación de Roxana &amp; Rómulo">
+<meta property="og:description" content="Te invitamos a nuestra Revelación de Género · Domingo 20 de diciembre, 13h00">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://eleganciadeamor.com/roxana/recursos/vista-previa.jpg?v=f1796227749">
+<meta property="og:image:secure_url" content="https://eleganciadeamor.com/roxana/recursos/vista-previa.jpg?v=f1796227749">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eleganciadeamor.com/roxana/recursos/vista-previa.jpg?v=f1796227749">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="recursos/vista-previa.jpg?v=f1796227749">
+<link rel="preload" href="recursos/polaroid-fondo.webp" as="image" fetchpriority="high">
+<link rel="preload" href="recursos/foto-sobre.webp" as="image">
+<style>
+@font-face{font-family:'Great Vibes';font-display:swap;src:url('recursos/fuente-great-vibes.woff2') format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:600;font-display:swap;src:url('recursos/fuente-cinzel-600.woff2') format('woff2')}
+@font-face{font-family:'Cormorant';font-weight:500;font-display:swap;src:url('recursos/fuente-cormorant-500.woff2') format('woff2')}
+@font-face{font-family:'Cormorant';font-weight:600;font-display:swap;src:url('recursos/fuente-cormorant-600.woff2') format('woff2')}
+@font-face{font-family:'Cormorant';font-weight:500;font-style:italic;font-display:swap;src:url('recursos/fuente-cormorant-500-italica.woff2') format('woff2')}
+
+:root{--oro:#b88a3e;--oro2:#e6c27a;--cafe:#5a3e26;--cafe2:#7a5a3a;--crema:#fbf5ea;--azul:#8fb4d9;--rosa:#e5a3b6}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#efe4d2;color:var(--cafe);font-family:'Cormorant',Georgia,serif;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.cerrado{overflow:hidden;height:100svh}
+img{display:block;max-width:100%}
+
+/* fondo fijo: pared crema con guirnaldas de globos (Gemini) */
+#fondo-fijo{position:fixed;inset:0;z-index:0;background:#efe4d2 url('recursos/fondo.webp') center/cover no-repeat}
+#fondo-fijo::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(251,245,234,.18),rgba(251,245,234,.30))}
+
+.col{position:relative;z-index:2;width:min(100vw,480px);margin:0 auto;container-type:inline-size}
+
+/* ── MARCA DE AGUA (muestra) ── */
+#marca{position:fixed;inset:0;z-index:300;pointer-events:none;overflow:hidden}
+#marca .rejilla{position:absolute;inset:-50%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:70px 50px;transform:rotate(-28deg);opacity:.16}
+#marca .rejilla span{font-family:'Cinzel',serif;font-weight:600;font-size:26px;letter-spacing:.3em;color:#6b4a2b;white-space:nowrap}
+#marca .cinta{position:absolute;top:0;left:0;right:0;text-align:center;background:rgba(90,62,38,.78);color:#fff3dc;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;padding:5px 0 4px}
+
+/* ── SOBRE: polaroid Amor Capturado ── */
+#apertura{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 16px 30px;background:#efe4d2 url('recursos/polaroid-fondo.webp') center/cover no-repeat;transition:opacity 1.1s ease,visibility 1.1s}
+#apertura.fuera{opacity:0;visibility:hidden}
+.ap-tit{text-align:center;margin-bottom:18px}
+.ap-tit .pre{font-family:'Cinzel',serif;font-size:clamp(11px,3.3vw,14px);letter-spacing:.32em;color:var(--cafe2)}
+.ap-tit .q{font-family:'Great Vibes',cursive;font-size:clamp(44px,13.5vw,64px);line-height:1.15;padding-top:.08em;color:var(--oro);text-shadow:0 2px 10px rgba(255,255,255,.9)}
+.ap-tit .q .ni{color:#7fa6cf}.ap-tit .q .na{color:#d98ea6}
+.pl-wrap{width:min(290px,76vw)}
+.pl-out{transform:rotate(-1.6deg);filter:drop-shadow(0 3px 4px rgba(90,62,38,.25)) drop-shadow(0 18px 34px rgba(90,62,38,.35));cursor:pointer;user-select:none;-webkit-user-select:none}
+.pl-out.shk1{animation:shk1 .52s cubic-bezier(.36,.07,.19,.97) both}
+.pl-out.shk2{animation:shk2 .56s cubic-bezier(.36,.07,.19,.97) both}
+.pl-out.shk3{animation:shk3 .62s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shk1{0%{transform:rotate(-1.6deg)}15%{transform:rotate(-5deg) translate(-9px,-3px)}30%{transform:rotate(4deg) translate(9px,3px)}50%{transform:rotate(-3deg) translate(-5px,-1px)}70%{transform:rotate(2deg) translate(4px,1px)}100%{transform:rotate(-1.6deg)}}
+@keyframes shk2{0%{transform:rotate(-1.6deg)}10%{transform:rotate(-6.5deg) translate(-12px,-5px)}22%{transform:rotate(5deg) translate(12px,5px)}35%{transform:rotate(-4.5deg) translate(-8px,-2px)}50%{transform:rotate(3.5deg) translate(8px,2px)}65%{transform:rotate(-2deg) translate(-4px,0)}100%{transform:rotate(-1.6deg)}}
+@keyframes shk3{0%{transform:rotate(-1.6deg)}8%{transform:rotate(-8deg) translate(-14px,-6px)}18%{transform:rotate(6deg) translate(14px,6px)}28%{transform:rotate(-5.5deg) translate(-10px,-3px)}38%{transform:rotate(5deg) translate(10px,3px)}50%{transform:rotate(-3deg) translate(-6px,-1px)}62%{transform:rotate(2deg) translate(5px,1px)}100%{transform:rotate(-1.6deg)}}
+.pl-cd{background:linear-gradient(170deg,#fffdf8 0%,#fbf5ea 60%,#f3e9d6 100%);padding:11px 11px 0;border-radius:2px}
+.pl-ph{width:100%;aspect-ratio:1/1.05;position:relative;overflow:hidden;background:#e9dcc6}
+.pl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0}
+.pl-dc{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.pl-q{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:clamp(70px,22vw,110px);color:rgba(255,248,232,.92);text-shadow:0 0 22px rgba(230,194,122,.85);pointer-events:none;transition:opacity .6s}
+.pl-cap{height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.pl-cap-names{font-family:'Great Vibes',cursive;font-size:clamp(27px,8vw,34px);color:#3d2a17;line-height:1.15;padding-top:.08em}
+.pl-cap-sub{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.26em;color:var(--oro)}
+.pl-action{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px;transition:opacity .5s}
+.pl-ring{width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(184,138,62,.5);display:flex;align-items:center;justify-content:center;background:rgba(255,250,240,.75);animation:pulso 2.6s ease-in-out infinite;cursor:pointer}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(184,138,62,.35)}50%{box-shadow:0 0 0 11px rgba(184,138,62,0)}}
+.pl-hint{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.18em;color:var(--cafe);text-align:center;line-height:1.7;background:rgba(255,250,240,.7);padding:3px 12px;border-radius:20px}
+.pl-prog{width:min(170px,52vw);height:3px;background:rgba(90,62,38,.12);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .4s}
+.pl-prog-bar{height:100%;width:0;background:linear-gradient(90deg,#b88a3e,#e6c27a);transition:width .5s cubic-bezier(.34,1.1,.64,1)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:250}
+
+/* ── PORTADA ── */
+#portada{position:relative;height:100svh;min-height:600px;overflow:hidden;background:url('recursos/portada-fondo.webp') center/cover no-repeat}
+#portada .p-arriba{position:absolute;top:calc(34px + 2.5cqw);left:0;right:0;text-align:center;z-index:3}
+#portada .p-arriba .pre{font-family:'Cinzel',serif;font-size:3.3cqw;letter-spacing:.2em;color:var(--cafe2)}
+#portada .p-arriba .q{font-family:'Great Vibes',cursive;font-size:15cqw;line-height:1.15;padding-top:.06em;color:var(--oro);text-shadow:0 2px 12px rgba(255,255,255,.95)}
+#portada .p-arriba .q .ni{color:#7fa6cf}#portada .p-arriba .q .na{color:#d98ea6}
+#portada .p-pareja{position:absolute;left:50%;bottom:9svh;transform:translateX(-50%);height:min(66svh,128cqw);width:auto;max-width:none;z-index:2;filter:drop-shadow(0 10px 24px rgba(90,62,38,.22))}
+#portada .p-franja{position:absolute;left:-6cqw;right:-6cqw;bottom:-2svh;width:112cqw;max-width:none;z-index:3}
+#portada .p-abajo{position:absolute;left:0;right:0;bottom:calc(3svh + 1cqw);text-align:center;z-index:4}
+#portada .p-nombres{font-family:'Great Vibes',cursive;font-size:13cqw;line-height:1.1;padding-top:.08em;color:#fff8ea;text-shadow:0 0 3px rgba(122,84,40,.85),0 2px 14px rgba(90,62,38,.75)}
+#portada .p-fecha{display:inline-block;margin-top:1.5cqw;font-family:'Cinzel',serif;font-size:3.6cqw;letter-spacing:.24em;color:#fff;background:linear-gradient(90deg,rgba(150,108,48,.88),rgba(190,146,74,.95),rgba(150,108,48,.88));padding:1.4cqw 5cqw;border-radius:40px;box-shadow:0 4px 14px rgba(90,62,38,.3)}
+.bajar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 0px);transform:translateX(-50%);z-index:5;opacity:.0}
+
+/* ── SECCIONES ── */
+section{position:relative;padding:9cqw 0}
+.revela{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.revela.visto{opacity:1;transform:none}
+.titulo{font-family:'Great Vibes',cursive;font-size:12cqw;line-height:1.15;padding-top:.08em;text-align:center;background:linear-gradient(180deg,#d9b064 0%,#b88a3e 55%,#8c6428 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.caps{font-family:'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase}
+.parrafo{font-size:5.6cqw;line-height:1.45;text-align:center;color:var(--cafe)}
+
+/* marco que se estira con el contenido (Gemini, border-image) */
+.marco{margin:0 auto;width:94cqw;border-style:solid;border-color:transparent;
+  border-width:33.2cqw 10.4cqw 40.5cqw 10.4cqw;
+  border-image:url('recursos/marco-datos.webp') 23% 11% 28% 11% fill / 33.2cqw 10.4cqw 40.5cqw 10.4cqw stretch;
+  filter:drop-shadow(0 8px 20px rgba(90,62,38,.20))}
+.marco.espejo{transform:scaleX(-1)}
+.marco.espejo>.dentro{transform:scaleX(-1)}
+.marco .dentro{padding:0 1.5cqw 4cqw;text-align:center;margin-top:-2cqw}
+
+/* mensaje */
+#mensaje .dentro .titulo{font-size:11.5cqw}
+#mensaje .sub{font-family:'Cinzel',serif;font-size:4.3cqw;letter-spacing:.12em;color:var(--oro);margin:1cqw 0 4cqw;line-height:1.5}
+#mensaje .firma{font-family:'Great Vibes',cursive;font-size:10cqw;color:var(--oro);margin-top:3cqw;line-height:1.2;padding-top:.06em}
+
+/* osito y cuenta regresiva */
+#cuenta{text-align:center;padding-top:4cqw}
+#cuenta .osito{width:70cqw;margin:0 auto -4cqw;animation:flota 5s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2cqw)}}
+.contador{display:flex;justify-content:center;gap:2.6cqw;margin-top:3cqw}
+.contador div{width:19cqw;padding:3cqw 0 2.4cqw;background:rgba(255,251,243,.92);border:1px solid rgba(184,138,62,.55);border-radius:4cqw;box-shadow:0 4px 12px rgba(90,62,38,.12)}
+.contador b{display:block;font-family:'Cinzel',serif;font-size:8cqw;color:var(--oro);line-height:1.1}
+.contador span{font-family:'Cinzel',serif;font-size:2.8cqw;letter-spacing:.12em;color:var(--cafe2)}
+.cuenta-pre{font-family:'Cinzel',serif;font-size:4cqw;letter-spacing:.2em;color:var(--cafe2);background:rgba(255,251,243,.75);display:inline-block;padding:1cqw 4cqw;border-radius:30px}
+
+/* datos */
+.fila{display:flex;align-items:center;gap:4cqw;text-align:left;padding:3.4cqw 0;border-bottom:1px dashed rgba(184,138,62,.55)}
+.fila:last-of-type{border-bottom:0}
+.fila img{width:15cqw;height:15cqw;flex:none;object-fit:contain}
+.fila .et{font-family:'Cinzel',serif;font-size:3.6cqw;letter-spacing:.16em;color:var(--oro)}
+.fila .va{font-size:5.6cqw;line-height:1.25;color:var(--cafe);font-weight:600}
+.fila .va small{display:block;font-size:4.6cqw;font-weight:500;font-style:italic;color:var(--cafe2)}
+.boton-linea{display:inline-flex;align-items:center;gap:2cqw;margin-top:4cqw;padding:2.8cqw 6cqw;border:1.5px solid var(--oro);border-radius:40px;color:var(--cafe);text-decoration:none;font-family:'Cinzel',serif;font-size:3.6cqw;letter-spacing:.14em;background:rgba(255,255,255,.6)}
+.boton-linea svg{width:4.4cqw;height:4.4cqw;fill:var(--oro)}
+/* ubicación (v2) */
+#ubicacion .lugar-nombre{font-size:5.8cqw;line-height:1.3;color:var(--cafe);font-weight:600;margin:1cqw 0 .5cqw}
+#ubicacion .lugar-nombre small{display:block;font-size:4.6cqw;font-weight:500;font-style:italic;color:var(--cafe2)}
+#ubicacion .mapa{position:relative;width:100%;aspect-ratio:4/3;margin-top:4cqw;border-radius:4cqw;overflow:hidden;border:1.5px solid rgba(184,138,62,.7);box-shadow:0 6px 16px rgba(90,62,38,.18);background:#efe4d0}
+#ubicacion .mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* galería */
+#galeria .titulo{margin-bottom:1cqw}
+#galeria .sub{text-align:center;font-family:'Cinzel',serif;font-size:3.8cqw;letter-spacing:.2em;color:var(--cafe2);margin-bottom:5cqw}
+.foto{position:relative;width:76cqw;margin:0 auto 6cqw;filter:drop-shadow(0 10px 20px rgba(90,62,38,.25))}
+.foto:nth-child(odd){transform:rotate(-1.4deg)}.foto:nth-child(even){transform:rotate(1.4deg)}
+.foto .ft{position:absolute;left:11.2%;top:11.38%;width:71.5%;height:76.44%;object-fit:cover}
+.foto .mf{position:relative;width:100%;z-index:2}
+
+/* regalo */
+#regalo .dentro .titulo{font-size:11cqw}
+#regalo .ico{width:17cqw;margin:0 auto 1cqw}
+#regalo .banco{margin:4cqw auto 0;padding:4cqw 3cqw;background:rgba(255,255,255,.55);border:1px solid rgba(184,138,62,.45);border-radius:4cqw}
+#regalo .banco p{font-size:5.4cqw;line-height:1.5}
+#regalo .banco .num{font-family:'Cinzel',serif;font-size:6.4cqw;letter-spacing:.1em;color:var(--oro);font-weight:600}
+#regalo button{margin-top:3cqw;border:0;cursor:pointer;font-family:'Cinzel',serif;font-size:3.6cqw;letter-spacing:.14em;color:#fff;background:linear-gradient(90deg,#a87a36,#d2a95c,#a87a36);padding:2.6cqw 6cqw;border-radius:40px}
+
+/* confirmación */
+#confirmar{text-align:center}
+.tarjeta{width:86cqw;margin:0 auto;padding:7cqw 6cqw;background:rgba(255,251,243,.9);border:1.5px solid rgba(184,138,62,.6);border-radius:6cqw;box-shadow:0 10px 24px rgba(90,62,38,.15);outline:1px solid rgba(184,138,62,.35);outline-offset:-3cqw}
+.boton-oro{display:inline-block;white-space:nowrap;margin-top:5cqw;padding:3.6cqw 6cqw;border-radius:40px;background:linear-gradient(90deg,#a87a36,#e0bb6e,#a87a36);color:#fff;font-family:'Cinzel',serif;font-size:3.4cqw;letter-spacing:.06em;text-decoration:none;box-shadow:0 6px 16px rgba(140,100,40,.35)}
+.boton-oro.apagado{opacity:.85;cursor:default}
+
+/* despedida */
+#despedida{text-align:center;padding-bottom:20cqw}
+#despedida .osito{width:62cqw;margin:0 auto}
+#despedida .te{font-family:'Great Vibes',cursive;font-size:15cqw;line-height:1.1;padding-top:.08em;color:var(--oro);text-shadow:0 2px 10px rgba(255,255,255,.9)}
+#despedida .nom{font-family:'Great Vibes',cursive;font-size:10cqw;color:var(--cafe);line-height:1.2}
+#despedida .fe{margin-top:2cqw;font-family:'Cinzel',serif;font-size:4cqw;letter-spacing:.22em;color:var(--cafe2)}
+.credito{display:block;margin-top:8cqw;font-family:'Cinzel',serif;font-size:2.8cqw;letter-spacing:.16em;color:var(--cafe2);text-decoration:none;opacity:.8}
+
+/* globitos que suben */
+#globos{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#globos i{position:absolute;bottom:-60px;width:var(--t);height:calc(var(--t)*1.18);border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),var(--c) 45%,var(--c2) 100%);opacity:.55;animation:sube var(--d) linear infinite;animation-delay:var(--r)}
+#globos i::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:calc(var(--t)*1.1);background:rgba(150,120,80,.35)}
+@keyframes sube{0%{transform:translate(0,0)}50%{transform:translate(var(--x),-55vh)}100%{transform:translate(0,-115vh)}}
+
+/* música */
+#musica-boton{position:fixed;right:16px;bottom:18px;z-index:150;width:52px;height:52px;border-radius:50%;border:0;display:none;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(135deg,#c79a4c,#a87a36);box-shadow:0 6px 16px rgba(90,62,38,.35)}
+#musica-boton.visible{display:flex}
+#musica-boton svg{width:22px;height:22px;fill:#fff}
+#musica-boton .play{display:none}#musica-boton.pausado .play{display:block}#musica-boton.pausado .pausa{display:none}
+#aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:160;background:rgba(90,62,38,.92);color:#fff;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.1em;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .4s;pointer-events:none}
+#aviso.ver{opacity:1}
+</style>
+<style>#marca,#marca-agua,#lib-marca,.marca-agua{display:none!important}</style>
+</head>
+<body class="cerrado">
+<canvas id="confeti"></canvas>
+
+<!-- SOBRE: polaroid que se revela (plantilla Amor Capturado) -->
+<div id="apertura">
+  <div class="ap-tit">
+    <p class="pre">NUESTRA REVELACIÓN</p>
+    <p class="q">¿<span class="ni">Niño</span> o <span class="na">Niña</span>?</p>
+  </div>
+  <div class="pl-wrap">
+    <div class="pl-out" id="plOut" role="button" aria-label="Toca la polaroid para revelar">
+      <div class="pl-cd">
+        <div class="pl-ph" id="plPh">
+          <img class="pl-img" id="plImg" src="recursos/foto-sobre.webp" alt="Roxana y Rómulo">
+          <canvas class="pl-dc" id="plDc"></canvas>
+          <div class="pl-q" id="plQ">?</div>
+        </div>
+        <div class="pl-cap">
+          <div class="pl-cap-names" id="plNombres"></div>
+          <div class="pl-cap-sub">20 · 12 · 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-action" id="plAction">
+    <div class="pl-ring" id="plRing"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 14V6M10 6l-3 3M10 6l3 3" stroke="#b88a3e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <span class="pl-hint" id="plHint">Toca la polaroid para revelar</span>
+    <div class="pl-prog" id="plProg"><div class="pl-prog-bar" id="plProgBar"></div></div>
+  </div>
+</div>
+
+<div id="fondo-fijo" aria-hidden="true"></div>
+<div id="globos" aria-hidden="true"></div>
+
+<main class="col">
+  <section id="portada" style="padding:0">
+    <div class="p-arriba">
+      <p class="pre">NUESTRA REVELACIÓN DE GÉNERO</p>
+      <p class="q">¿<span class="ni">Niño</span> o <span class="na">Niña</span>?</p>
+    </div>
+    <img class="p-pareja" src="recursos/portada-pareja.webp" alt="Roxana y Rómulo" decoding="async">
+    <img class="p-franja" src="recursos/franja-globos.webp" alt="" decoding="async">
+    <div class="p-abajo">
+      <p class="p-nombres" id="portada-nombres"></p>
+      <p class="p-fecha" id="portada-fecha"></p>
+    </div>
+  </section>
+
+  <section id="mensaje">
+    <div class="marco revela"><div class="dentro">
+      <h2 class="titulo">¿Niño o Niña?</h2>
+      <p class="sub">TE INVITAMOS A NUESTRA<br>REVELACIÓN DE GÉNERO</p>
+      <p class="parrafo" id="mensaje-texto"></p>
+      <p class="firma" id="mensaje-firma"></p>
+    </div></div>
+  </section>
+
+  <section id="cuenta">
+    <img class="osito revela" src="recursos/osito-globos.webp" alt="" decoding="async">
+    <h2 class="titulo revela">Falta poco</h2>
+    <p class="cuenta-pre revela">PARA DESCUBRIRLO JUNTOS</p>
+    <div class="contador revela" id="contador">
+      <div><b id="dias">0</b><span>DÍAS</span></div>
+      <div><b id="horas">00</b><span>HORAS</span></div>
+      <div><b id="minutos">00</b><span>MIN</span></div>
+      <div><b id="segundos">00</b><span>SEG</span></div>
+    </div>
+  </section>
+
+  <section id="datos">
+    <div class="marco revela"><div class="dentro">
+      <h2 class="titulo">Los detalles</h2>
+      <div class="fila"><img src="recursos/icono-calendario.webp" alt=""><div><p class="et">FECHA</p><p class="va" id="d-fecha"></p></div></div>
+      <div class="fila"><img src="recursos/icono-reloj.webp" alt=""><div><p class="et">HORA</p><p class="va" id="d-hora"></p></div></div>
+      <div class="fila"><img src="recursos/icono-lugar.webp" alt=""><div><p class="et">LUGAR</p><p class="va" id="d-lugar"></p></div></div>
+      <div class="fila"><img src="recursos/icono-vestimenta.webp" alt=""><div><p class="et">VESTIMENTA</p><p class="va" id="d-vestimenta"></p></div></div>
+      <a class="boton-linea" id="d-mapa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>CÓMO LLEGAR</a>
+    </div></div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="marco espejo revela"><div class="dentro">
+      <h2 class="titulo">Ubicación</h2>
+      <p class="lugar-nombre" id="u-lugar"></p>
+      <div class="mapa"><iframe id="u-mapa" title="Mapa del lugar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <a class="boton-linea" id="u-boton" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>CÓMO LLEGAR</a>
+    </div></div>
+  </section>
+
+  <section id="galeria">
+    <h2 class="titulo revela">Nuestra dulce espera</h2>
+    <p class="sub revela">UN PEQUEÑO MILAGRO EN CAMINO</p>
+    <div id="fotos"></div>
+  </section>
+
+  <section id="regalo">
+    <div class="marco espejo revela"><div class="dentro">
+      <img class="ico" src="recursos/icono-regalo.webp" alt="">
+      <h2 class="titulo">Un detalle</h2>
+      <p class="parrafo" id="regalo-texto"></p>
+      <div class="banco">
+        <p id="r-banco"></p>
+        <p class="num" id="r-numero"></p>
+        <p id="r-nombre"></p>
+        <button type="button" id="r-copiar">COPIAR NÚMERO</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="confirmar">
+    <div class="tarjeta revela">
+      <h2 class="titulo">Confirma tu asistencia</h2>
+      <p class="parrafo" id="confirmar-texto"></p>
+      <a class="boton-oro" id="confirmar-boton" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+
+  <section id="despedida">
+    <img class="osito revela" src="recursos/osito-globos.webp" alt="" decoding="async">
+    <p class="te revela">¡Te esperamos!</p>
+    <p class="nom revela" id="despedida-nombres"></p>
+    <p class="fe revela">20 · DICIEMBRE · 2026</p>
+    <a class="credito" href="https://eleganciadeamor.com/" target="_blank" rel="noopener">Invitaciones de Amor</a>
+  </section>
+</main>
+
+<div id="aviso"></div>
+<button id="musica-boton" class="pausado" aria-label="Pausar o reanudar la música"><svg class="pausa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+<audio id="musica" loop preload="auto" src="recursos/musica.mp3"></audio>
+
+<script>
+/* ============ CONFIG: datos de la ficha (revelacion-roxana) ============ */
+const C = {
+  mama: "Roxana", papa: "Rómulo",
+  evento: { anio: 2026, mes: 12, dia: 20, hora: 13, minuto: 0, zona: "-05:00" },   // Ecuador
+  fechaLarga: "Domingo 20 de diciembre de 2026",
+  fechaPortada: "20 · DICIEMBRE · 2026",
+  hora: "13h00",
+  lugar: "Urbanización La Joya", lugarDetalle: "Etapa Brillante (Club)",
+  // v2: pin de Google Maps «Etapa Brillante | La Joya» (X33M+3R, -2.0473392,-79.9154433)
+  mapa: "https://www.google.com/maps/place/Etapa+Brillante+%7C+La+Joya/@-2.0473392,-79.9154433,17z/data=!4m6!3m5!1s0x902d13f5149d7c33:0xa417c67562dd6a7d!8m2!3d-2.0473392!4d-79.9154433",
+  mapaEmbed: "https://maps.google.com/maps?q=-2.0473392,-79.9154433&z=16&hl=es&output=embed",
+  vestimenta: "Blanca o beige",
+  mensaje: "Un pequeño osito viene en camino y queremos que seas parte del momento más dulce: descubrir juntos si será niño o niña.",
+  regaloTexto: "Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nuestro bebé, puedes hacerlo aquí:",
+  banco: "Banco Pichincha<br>Cuenta Transaccional", numero: "2203502885", titular: "A nombre de<br>Roxana Moncayo",
+  confirmarTexto: "Nos encantará contar contigo. Por favor confírmanos tu asistencia.",
+  whatsapp: "593997382823",            // confirmaciones al WhatsApp de Roxana (final pagada)
+  fotos: [{"src": "recursos/foto-2.webp", "pos": "center 40%"}, {"src": "recursos/foto-3.webp", "pos": "62% center"}, {"src": "recursos/foto-5.webp", "pos": "38% center"}, {"src": "recursos/foto-4.webp", "pos": "62% center"}, {"src": "recursos/foto-6.webp", "pos": "42% center"}, {"src": "recursos/foto-8.webp", "pos": "center 25%"}, {"src": "recursos/foto-9.webp", "pos": "center 30%"}]
+};
+
+const $ = id => document.getElementById(id);
+const nombres = C.mama + " & " + C.papa;
+$('plNombres').textContent = nombres;
+$('portada-nombres').textContent = nombres;
+$('portada-fecha').textContent = C.fechaPortada;
+$('mensaje-texto').textContent = C.mensaje;
+$('mensaje-firma').textContent = nombres;
+$('d-fecha').textContent = C.fechaLarga;
+$('d-hora').textContent = C.hora;
+$('d-lugar').innerHTML = C.lugar + "<small>" + C.lugarDetalle + "</small>";
+$('d-vestimenta').textContent = C.vestimenta;
+$('d-mapa').href = C.mapa;
+$('u-boton').href = C.mapa; $('u-mapa').src = C.mapaEmbed;
+$('u-lugar').innerHTML = C.lugar + "<small>" + C.lugarDetalle + "</small>";
+$('regalo-texto').textContent = C.regaloTexto;
+$('r-banco').innerHTML = C.banco; $('r-numero').textContent = "N.º " + C.numero; $('r-nombre').innerHTML = C.titular;
+$('confirmar-texto').textContent = C.confirmarTexto;
+$('despedida-nombres').textContent = nombres;
+const cb = $('confirmar-boton');
+if (C.whatsapp) { cb.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent("¡Hola! Confirmo mi asistencia a la revelación de " + nombres + " 🧸"); cb.textContent = "CONFIRMAR POR WHATSAPP"; }
+else { cb.removeAttribute('href'); cb.classList.add('apagado'); cb.textContent = "Se activa en la versión final ✨"; }
+
+/* fotos en portarretratos */
+$('fotos').innerHTML = C.fotos.map((f,i) => '<figure class="foto revela"><img class="ft" src="'+f.src+'" style="object-position:'+(f.pos||'center')+'" alt="Roxana y Rómulo, foto '+(i+1)+'" decoding="async"><img class="mf" src="recursos/marco-foto.webp" alt=""></figure>').join('');
+
+/* copiar número */
+const aviso = t => { const a=$('aviso'); a.textContent=t; a.classList.add('ver'); setTimeout(()=>a.classList.remove('ver'),1800); };
+$('r-copiar').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(C.numero) : Promise.reject()).then(()=>aviso('Número copiado ✓')).catch(()=>aviso(C.numero)); };
+
+/* música */
+const mu = $('musica'), mb = $('musica-boton');
+function sonar(){ mu.currentTime = 0; mu.volume = 0; mu.play().then(()=>{ mb.classList.remove('pausado'); let v=0; const t=setInterval(()=>{ v=Math.min(.8,v+.08); mu.volume=v; if(v>=.8) clearInterval(t); },90); }).catch(()=>mb.classList.add('pausado')); mb.classList.add('visible'); }
+mb.onclick = () => { if (mu.paused) { mu.play(); mb.classList.remove('pausado'); } else { mu.pause(); mb.classList.add('pausado'); } };
+
+/* ── polaroid: 3 toques ── */
+const plOut=$('plOut'), plImg=$('plImg'), plDc=$('plDc'), plPh=$('plPh'), plQ=$('plQ'), plHint=$('plHint'), plProg=$('plProg'), plBar=$('plProgBar'), plAction=$('plAction');
+const ctx = plDc.getContext('2d'); let toques=0, hecho=false, velo=1; const SH=3;
+function tam(){ const r=plPh.getBoundingClientRect(), d=window.devicePixelRatio||1; if(!r.width) return; plDc.width=r.width*d; plDc.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); pintar(velo); }
+function pintar(a){ velo=a; const w=plDc.offsetWidth, h=plDc.offsetHeight; ctx.clearRect(0,0,w,h); if(a<=0) return;
+  const g=ctx.createLinearGradient(0,0,w,h); g.addColorStop(0,'rgba(201,168,118,'+a+')'); g.addColorStop(.5,'rgba(222,196,152,'+a+')'); g.addColorStop(1,'rgba(184,146,94,'+a+')'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+  const r=ctx.createRadialGradient(w*.5,h*.45,0,w*.5,h*.45,w*.6); r.addColorStop(0,'rgba(255,240,210,'+(a*.45)+')'); r.addColorStop(1,'rgba(255,240,210,0)'); ctx.fillStyle=r; ctx.fillRect(0,0,w,h); }
+function revelar(fin){ const a0=velo, o0=parseFloat(plImg.style.opacity)||0; let t0=null;
+  (function paso(ts){ if(!t0) t0=ts; const t=Math.min((ts-t0)/1000,1), e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; pintar(a0*(1-e)); plImg.style.opacity=o0+(1-o0)*e; if(t<1) requestAnimationFrame(paso); else { pintar(0); plImg.style.opacity=1; fin&&fin(); } })(performance.now()); }
+function toque(){ if(hecho) return; toques++;
+  if(toques===1){ plProg.style.opacity=1; sonar(); }
+  const c='shk'+Math.min(toques,3); plOut.classList.remove('shk1','shk2','shk3'); void plOut.offsetWidth; plOut.classList.add(c);
+  plBar.style.width=(toques/SH*100)+'%'; const p=toques/SH*.6; pintar(1-p); plImg.style.opacity=p; plQ.style.opacity=1-toques/SH;
+  const resta=SH-toques; if(resta>0) plHint.textContent = resta===1 ? 'Falta 1 toque' : 'Faltan '+resta+' toques';
+  if(toques>=SH){ hecho=true; setTimeout(()=>{ plAction.style.opacity=0; revelar(()=>{ confeti(); setTimeout(abrir,1900); }); },350); } }
+function abrir(){ $('apertura').classList.add('fuera'); document.body.classList.remove('cerrado'); window.scrollTo(0,0); }
+plOut.addEventListener('click', toque);
+$('plRing').addEventListener('click', toque);
+addEventListener('load',tam); addEventListener('resize',tam); plImg.addEventListener('load',tam); setTimeout(tam,100); setTimeout(tam,600);
+
+/* confeti dorado */
+const cc=$('confeti'), cx=cc.getContext('2d');
+function confeti(){ cc.width=innerWidth; cc.height=innerHeight; const P=['#e8c870','#f0d890','#fffaec','#e0c4a0','#d4a840','#f3e6cc','#9fc0e0','#eab1c2']; const ps=[];
+  for(let i=0;i<110;i++) ps.push({x:Math.random()*cc.width,y:-20-Math.random()*120,vx:(Math.random()-.5)*.9,vy:Math.random()*.8+.5,w:Math.random()*9+3,h:Math.random()*4+2,r:Math.random()*360,vr:(Math.random()-.5)*2,c:P[i%P.length],s:Math.random()*6.28,ss:.015+Math.random()*.01,o:Math.random()>.5});
+  let f=0; (function d(){ f++; cx.clearRect(0,0,cc.width,cc.height); const fa=f>350?1-(f-350)/150:1;
+    ps.forEach(p=>{ p.s+=p.ss; p.x+=p.vx+Math.sin(p.s)*.5; p.y+=p.vy; p.r+=p.vr; cx.save(); cx.globalAlpha=.85*fa; cx.translate(p.x,p.y); cx.rotate(p.r*Math.PI/180); cx.fillStyle=p.c; if(p.o){cx.beginPath();cx.arc(0,0,p.w/3,0,6.28);cx.fill();} else cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+    if(f<500) requestAnimationFrame(d); else cx.clearRect(0,0,cc.width,cc.height); })(); }
+
+/* globitos que suben (beige, perla, dorado) */
+(function(){ const G=[['#f1e3cc','#cdb08a'],['#fffaf2','#e2d6c4'],['#f0d48e','#b98a3c'],['#ead7bd','#c2a47c']]; let h='';
+  for(let i=0;i<9;i++){ const g=G[i%G.length]; h+='<i style="left:'+(4+Math.random()*90)+'%;--t:'+(18+Math.random()*16)+'px;--c:'+g[0]+';--c2:'+g[1]+';--d:'+(18+Math.random()*14)+'s;--r:-'+(Math.random()*30)+'s;--x:'+((Math.random()-.5)*60)+'px"></i>'; }
+  $('globos').innerHTML=h; })();
+
+/* cuenta regresiva */
+const E=C.evento, meta=new Date(E.anio+'-'+String(E.mes).padStart(2,'0')+'-'+String(E.dia).padStart(2,'0')+'T'+String(E.hora).padStart(2,'0')+':'+String(E.minuto).padStart(2,'0')+':00'+E.zona).getTime();
+function cuenta(){ let s=Math.max(0,Math.floor((meta-Date.now())/1000)); $('dias').textContent=Math.floor(s/86400); s%=86400; $('horas').textContent=String(Math.floor(s/3600)).padStart(2,'0'); s%=3600; $('minutos').textContent=String(Math.floor(s/60)).padStart(2,'0'); $('segundos').textContent=String(s%60).padStart(2,'0'); }
+cuenta(); setInterval(cuenta,1000);
+
+/* aparecer al bajar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visto'); io.unobserve(e.target); } }),{threshold:.12});
+document.querySelectorAll('.revela').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
