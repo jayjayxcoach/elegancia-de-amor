@@ -29,6 +29,10 @@ jobs:
           echo "Archivos: $(find ../sitio -type f | wc -l) · Peso: $(du -sh ../sitio | cut -f1)"
           grande=$(find ../sitio -type f -size +25M)
           if [ -n "$grande" ]; then echo "::error::Archivos de más de 25 MB (Cloudflare no los acepta): $grande"; exit 1; fi
+          # la función de .github/cloudflare/functions (videos por partes para iPhone) solo corre con video y audio
+          cat > ../sitio/_routes.json <<'JSON'
+          {"version": 1, "include": ["/*.mp4", "/*.m4v", "/*.mov", "/*.webm", "/*.mp3", "/*.m4a", "/*.aac", "/*.ogg", "/*.wav"], "exclude": []}
+          JSON
 
       - uses: actions/setup-node@v4
         with:
@@ -39,6 +43,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          cd .github/cloudflare
           npx --yes wrangler@4 pages project create eleganciadeamor --production-branch main 2>/dev/null || true
-          npx --yes wrangler@4 pages deploy ../sitio --project-name eleganciadeamor --branch main \
+          npx --yes wrangler@4 pages deploy ../../../sitio --project-name eleganciadeamor --branch main \
             --commit-hash "$GITHUB_SHA" --commit-message "$(git log -1 --format=%s | cut -c1-100)" --commit-dirty=true
