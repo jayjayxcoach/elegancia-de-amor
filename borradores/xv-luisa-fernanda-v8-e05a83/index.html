@@ -937,7 +937,7 @@ body { background: #f6eedf; }
 /* ===================== v8 (Jenny, 3-dic): sin pasaporte ni boleto; UNA hoja de papel pergamino quemado en blanco, dorado y verde ===================== */
 #hoja { padding: 16cqw 0 6cqw !important; }
 .hoja { width: 90cqw !important; padding: 25cqw 11cqw 25cqw !important; border-radius: 0 !important; box-shadow: none !important;
-  background: url("recursos/hoja-pergamino.webp") center / 100% 100% no-repeat !important;
+  background: center / 100% 100% no-repeat !important;
   filter: drop-shadow(0 8px 14px rgba(70, 45, 15, .28)); }
 .hoja::before { display: none !important; }
 .h-datos b, .h-adultos-top b { color: #2f5f3c !important; }
@@ -947,6 +947,16 @@ body { background: #f6eedf; }
 .h-dos i { background: rgba(47, 95, 60, .55) !important; }
 .h-nota { color: #3d6b47 !important; }
 .hoja .h-mapa { box-shadow: 0 0 0 1.4px #b98a2e, 0 0 0 3px rgba(47, 95, 60, .35) !important; color: #2f5f3c !important; }
+
+/* v8: varias hojas, una debajo de otra (sin giro: con la sombra, Chrome dejaba hojas sin pintar el texto) */
+.hoja + .hoja { margin-top: 9cqw !important; }
+.hoja.h1 { background-image: url("recursos/hoja-1.webp") !important; }
+.hoja.h2 { background-image: url("recursos/hoja-2.webp") !important; }
+.hoja.h3 { background-image: url("recursos/hoja-3.webp") !important; }
+.hoja.h4 { background-image: url("recursos/hoja-4.webp") !important; }
+.hoja.h5 { background-image: url("recursos/hoja-5.webp") !important; }
+.hoja .h-titulo { margin-top: 0; }
+.hoja.h3 .h-datos li { border-top: 0; }
 </style>
 </head>
 
@@ -988,7 +998,8 @@ body { background: #f6eedf; }
        v8 (Jenny, 3-dic): sin pasaporte ni boleto. UNA sola hoja de pergamino quemado (blanco, dorado y verde)
        ============================================================ -->
   <section id="hoja">
-    <div class="hoja revela">
+    <!-- v8 (Jenny, 3-dic): «información hoja por hoja» — cada parte en su propia hoja de pergamino quemado -->
+    <div class="hoja h1 revela">
       <div class="h-padres">
         <p class="h-script">Sus padres,</p>
         <p class="h-script h-grande">Any Ruiz y<br>Marcos Góngora,</p>
@@ -997,14 +1008,23 @@ body { background: #f6eedf; }
         <p class="h-honor">tienen el honor de invitarlos<br>a este gran momento.</p>
       </div>
       <div class="h-corazon">♥</div>
+    </div>
+    <div class="hoja h2 revela">
+      <p class="h-script h-titulo">El gran día</p>
       <ul class="h-datos">
         <li><img src="recursos/icono-calendario.webp" alt=""><div><b>Fecha</b><span>Sábado 20 · 02 · 2027</span></div></li>
         <li><img src="recursos/ic-reloj.webp" alt=""><div><b>Recepción</b><span>6:00 p. m.</span></div></li>
         <li><img src="recursos/ic-estrella.webp" alt=""><div><b>Entrada de la quinceañera</b><span>7:00 p. m.</span></div></li>
+      </ul>
+    </div>
+    <div class="hoja h3 revela">
+      <p class="h-script h-titulo">El lugar</p>
+      <ul class="h-datos">
         <li><img src="recursos/ic-ubicacion.webp" alt=""><div><b>Dirección</b><span>Salón Boreal</span><small>Conjunto Parque Central de Fontibón #2<br>Calle 16F # 99-59, Bogotá</small></div></li>
       </ul>
       <a class="boton-linea h-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Conjunto+Parque+Central+de+Fontib%C3%B3n+2%2C+Calle+16F+%2399-59%2C+Bogot%C3%A1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Cómo llegar</span></a>
-      <div class="h-linea"></div>
+    </div>
+    <div class="hoja h4 revela">
       <div class="h-vestuario">
         <p class="h-script h-titulo">Código de vestuario</p>
         <div class="h-dos"><div><img src="recursos/ic-vestido.webp" alt=""><p>Mujeres<br>de blanco</p></div><i></i><div><img src="recursos/ic-traje.webp" alt=""><p>Hombres<br>de negro</p></div></div>
@@ -1019,6 +1039,10 @@ body { background: #f6eedf; }
       <div class="h-linea"></div>
       <ul class="h-datos h-final">
         <li><img src="recursos/ic-sobre2.webp" alt=""><div><b>Lluvia de sobres</b><small>Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá lluvia de sobres.</small></div></li>
+      </ul>
+    </div>
+    <div class="hoja h5 revela">
+      <ul class="h-datos h-final">
         <li><img src="recursos/ic-check.webp" alt=""><div><b>Confirmar asistencia</b><small>Más abajo, en el botón «Confirmar» 💛</small></div></li>
       </ul>
       <p class="h-script h-esperamos">¡Los esperamos!</p>
