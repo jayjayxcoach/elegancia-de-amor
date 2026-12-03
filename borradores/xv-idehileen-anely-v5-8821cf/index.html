@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#e9e4ef">
+<title>Mis XV Años · Idehileen</title>
+<meta name="description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Mis XV Años · Idehileen">
+<meta property="og:description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación ✨">
+<meta property="og:url" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v5-8821cf/">
+<meta property="og:image" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v5-8821cf/recursos/vista-previa.jpg?v=5">
+<meta property="og:image:secure_url" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v5-8821cf/recursos/vista-previa.jpg?v=5">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Sobre blanco perla con sello de plata XV y mariposas de cristal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eleganciadeamor.com/borradores/xv-idehileen-anely-v5-8821cf/recursos/vista-previa.jpg?v=5">
+<link rel="preload" href="recursos/sobre.webp?v=5" as="image" fetchpriority="high">
+<!--
+  INVITACIÓN DE XV · Idehileen Anely · "El castillo de cristal" en blanco perla y plata, con detalles lila y mariposas (v2: Arleen pidió menos morado, menos flores, más mariposas)
+  Escenas de cine a pantalla completa (Gemini), cada una sigue a la anterior (modelo Kimberly v2 / Castillo de Cristal):
+  sobre lila → portada (su foto de las glicinias) → claro de glicinias (mensaje) → escalinata (papás) → puertas abiertas (15 años) →
+  terraza con luna (fecha y cuenta) → salón (fiesta) → vestidor (vestimenta) → galería en arcos (Mi sesión de XV) → escritorio con el sobre (confirmar + pase) → castillo de noche (te espero).
+  TODOS LOS DATOS ESTÁN EN CONFIG. «Por confirmar» = falta que lo dé la clienta. Pases: ?p=1 … ?p=5.
+-->
+<script>
+const CONFIG = {
+  nombre: "Idehileen Anely",
+  nombrePortada: "Idehileen",   // Arleen, 3-dic: «Solo idehileen», blanco más vivo
+  fecha: { anio: 2027, mes: 1, dia: 2, hora: 19, minuto: 0 },   // Arleen, 2-dic 12:48: «7:00 pm a 2:00 am»
+  zonaUTC: -5,                                    // Panamá
+  textoAbrir: "Toca el sello para abrir",
+  videoSobre: "",                       // el sobre abriéndose (Gemini Video); "" = acercamiento con destello
+  velocidadSobre: 1.25,
+  princesa: { antes: "La princesa", despues: "te invita a compartir una noche", texto: "preparada con mucho amor, entusiasmo y alegría, pensando en cada detalle." },   // Arleen, 3-dic (audio): como su ejemplo «La princesa … te invita…», sin «las personas que más quiero»
+  reino: "El reino encantado se prepara para celebrar este día tan especial",   // Arleen, 3-dic: en lugar de «Con la bendición de Dios…», con la coronita
+  mensaje: ["",
+            "Será una noche para reír, bailar y guardar recuerdos hermosos, y nada me haría más feliz que celebrarla contigo."],   // Arleen, 2-dic 13:41: tal cual
+  familia: { titulo: "Con la bendición de Dios\ny el amor de mi mamá:", nombres: ["Aileen Periñan"], porConfirmar: "" },   // Arleen, 2-dic 12:22: solo la mamá, sin papá ni padrinos
+  regalos: { texto: "Tu presencia es el regalo más valioso para mí.\nSi deseas tener un detalle especial, lo recibiré con cariño." },   // Arleen, 2-dic 12:25: tal cual; sin lluvia de sobres
+  invitacion: "te invito a celebrar mis",   // Arleen, 2-dic 13:41 («…mis Quince Años»): debajo va el «15 Años» grande de la escena
+  reserva: "",   // Arleen, 3-dic: «Quitar el reserva la fecha todo»
+  faltaPoco: "Falta poco",
+  recepcion: { titulo: "",   /* Arleen, 3-dic: «Quitar la palabra fiesta», «Solo poner 7pm», en un espejo */ lugar: "Salón Celebra Eventos", direccion: "Arraiján, Panamá Oeste", hora: "7:00", ampm: "PM",
+               mapa: "https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n%20Celebra%20Eventos%20Arraij%C3%A1n%20Panam%C3%A1%20Oeste", boton: "Cómo llegar" },
+  vestimenta: { titulo: "Código de Vestimenta", estilo: "Semi formal", nota: "Te pedimos venir cómodo para disfrutar y bailar con nosotros toda la noche.",   /* Arleen, 3-dic: «Semi forma», el párrafo empieza «Te pedimos venir cómodo», «Color lila» */
+                reservado: "Nota: El color morado está reservado para la quinceañera, por favor evitarlo.", colores: [] },   // Arleen, 2-dic 13:50
+  sesion: { titulo: "Mi sesión de XV", desliza: "Desliza para ver más" },
+  pases: { n: 5 },   // Arleen, 3-dic 15:13: «Quitar todo» lo de los puestos → sin pase, sin bolitas, sin la asignación de lugares (?p= solo limita acompañantes del formulario)
+  confirmacion: { titulo: "Confirma tu Asistencia", texto: "Hemos reservado un lugar muy especial para ti.\nAgradecemos nos confirmes tu asistencia antes del 22 de diciembre para una mejor organización.",   // Arleen, 2-dic 13:45
+                  boton: "Confirmar asistencia", whatsapp: "",
+                  hoja: "",   // URL /exec del puente a la hoja de confirmaciones; se pone en la versión final
+                  formulario: { titulo: "Confirma tu asistencia", nombre: "Tu nombre", asistira: "¿Asistirás?", si: "Sí, asistiré", no: "No podré",
+                    acompanantes: "¿Cuántas personas van contigo?", nombresAcomp: "Nombres de quienes te acompañan", whatsapp: "Tu WhatsApp",
+                    mensaje: "Un mensaje para Idehileen Anely (opcional)", enviar: "Enviar confirmación",
+                    gracias: "¡Gracias por confirmar!", graciasTexto: "Tu respuesta ya le llegó a la familia de Idehileen Anely 💜" },
+                  mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Idehileen Anely 💜" },
+  despedida: { frase: "Gracias por ser parte de mi cuento" },
+  musica: "recursos/musica.mp3?v=5",           // Arleen, 3-dic: «Que no sea instrumental sino la música en inglés… See you ligth» → «I See the Light» (Mandy Moore y Zachary Levi, Enredados), cantada; tiene derechos de autor
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" }   // al pagar: activa: false
+};
+</script>
+<style>
+@font-face { font-family: 'Great Vibes'; font-display: swap; src: url('recursos/fuente-great-vibes.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-weight: 500; font-style: italic; font-display: swap; src: url('recursos/fuente-cormorant-500-italica.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-weight: 600; font-display: swap; src: url('recursos/fuente-cormorant-600.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 600; font-display: swap; src: url('recursos/fuente-cinzel-600.woff2') format('woff2'); }
+:root { --script: 'Great Vibes', cursive; --caps: 'Cinzel', Georgia, serif; --sombra: 40, 36, 52; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #281f2f; overflow-x: hidden; }
+body { -webkit-font-smoothing: antialiased; }
+body.cerrado { overflow: hidden; height: 100svh; }
+a { color: inherit; text-decoration: none; }
+.inv { position: relative; width: 100%; max-width: 440px; margin: 0 auto; container-type: inline-size; overflow: hidden; background: #382c41; box-shadow: 0 0 70px rgba(20, 14, 24, .5); }
+
+/* ---------- Sobre: imagen fija; al tocar, video de Gemini si hay, o acercamiento con destello plateado ---------- */
+#apertura { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; background: #e9e4ed; transition: opacity 1s ease; -webkit-tap-highlight-color: transparent; }
+#apertura .fondo { position: absolute; inset: -40px; background: url('recursos/sobre.webp?v=5') center / cover; filter: blur(22px); opacity: .85; }
+#apertura .caja { position: relative; width: min(100vw, 56.25svh); aspect-ratio: 9 / 16; overflow: hidden; }
+#apertura .caja img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 2.2s cubic-bezier(.5, 0, .3, 1); transform-origin: 52% 47%; }
+#apertura .sello { position: absolute; left: 51.7%; top: 46.7%; width: 17%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; transition: opacity .5s; }
+#apertura .sello::before, #apertura .sello::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .95); box-shadow: 0 0 16px rgba(233, 226, 239, .95); animation: onda 2.2s ease-out infinite; }
+#apertura .sello::after { animation-delay: 1.1s; }
+@keyframes onda { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+#apertura .luz { position: absolute; left: 51.7%; top: 46.7%; width: 6%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgba(245, 242, 248, .95) 35%, rgba(229, 219, 236, 0) 70%); opacity: 0; pointer-events: none; }
+#apertura .toca { position: absolute; left: 50%; bottom: max(7%, env(safe-area-inset-bottom) + 18px); transform: translateX(-50%); padding: .6em 1.5em; border-radius: 99px; white-space: nowrap; background: rgba(73, 57, 85, .9); color: #f8f7f9;
+  box-shadow: 0 4px 16px rgba(46, 35, 55, .3); font: 600 clamp(12px, 3.4vw, 15px) var(--caps); letter-spacing: .16em; text-transform: uppercase; animation: pulso 2.2s 1s ease-in-out infinite; }
+@keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+#apertura.abierto .sello, #apertura.abierto .toca { opacity: 0; animation: none; }
+#apertura.acerca .caja img { transform: scale(2.6); }
+#apertura.acerca .luz { animation: destello 1.6s .7s ease-out forwards; }
+@keyframes destello { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1); } 35% { opacity: 1; } 100% { opacity: 1; transform: translate(-50%, -50%) scale(40); } }
+#apertura video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+#apertura.con-video video { opacity: 1; }
+#apertura.sale { opacity: 0; pointer-events: none; }
+
+/* ---------- Portada: su foto frente al castillo, letras encima ---------- */
+#portada { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; background: url('recursos/portada.webp?v=5') center / cover no-repeat; }
+#portada .arriba { position: absolute; left: 0; right: 0; top: 6.5%; text-align: center; }
+#portada .abajo { position: absolute; left: 0; right: 0; top: 64%; text-align: center; }
+#portada .abajo::before { content: ""; position: absolute; left: 6cqw; right: 6cqw; top: -4cqw; bottom: -5cqw; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--sombra), .55), rgba(var(--sombra), .25) 60%, transparent); }
+#portada .abajo { z-index: 1; isolation: isolate; }
+.pt-xv { font: 600 5.4cqw/1 var(--caps); letter-spacing: .34em; padding-left: .34em; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .8); }
+/* v7: «Mis XV Años» más elegante (pedido de la clienta 29-nov): cursiva + XV en plata + filete con rombo */
+.pt-xv { display: inline-flex; align-items: baseline; justify-content: center; gap: 2.2cqw; letter-spacing: 0; padding-left: 0; }
+.pt-xv .mis, .pt-xv .anos { font: 400 10.5cqw/1 var(--script); letter-spacing: 0; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .8); }
+.pt-xv .num { font: 600 13cqw/1 var(--caps); letter-spacing: .12em; padding-left: .12em; color: #faf8fb; text-shadow: 0 1px 0 #cfc9d3, 0 2px 0 #b1a9b7, 0 3px 4px rgba(var(--sombra), .9), 0 0 16px rgba(var(--sombra), .55); }
+.pt-filete { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; margin: 2.2cqw auto 0; width: 46cqw; }
+.pt-filete::before, .pt-filete::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.9)); filter: drop-shadow(0 0 2px rgba(var(--sombra), .9)); }
+.pt-filete::after { background: linear-gradient(270deg, transparent, rgba(255,255,255,.9)); }
+.pt-filete i { width: 1.8cqw; height: 1.8cqw; background: #fff; transform: rotate(45deg); box-shadow: 0 0 6px rgba(var(--sombra), .9); }
+.pt-fecha { margin-top: 1.5cqw; font: 600 3.8cqw/1 var(--caps); letter-spacing: .28em; padding-left: .28em; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .8); }
+.pt-anim { opacity: 0; transform: translateY(4cqw); filter: blur(4px); transition: opacity 1.4s ease, transform 1.4s ease, filter 1.4s ease; }
+#portada.visible .pt-anim { opacity: 1; transform: none; filter: none; }
+#portada.visible .pt-anim:nth-child(2) { transition-delay: .4s; } #portada.visible .pt-anim:nth-child(3) { transition-delay: .8s; }
+
+/* ---------- Escenas: imagen de cine de borde a borde; cada una se funde sobre el final de la anterior ---------- */
+.escena { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; margin-top: -26cqw; background: var(--img) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 100%); }
+.escena .velo { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(74% var(--vh, 34%) at 50% var(--vy, 46%), rgba(var(--sombra), var(--vo, .46)) 0%, rgba(var(--sombra), calc(var(--vo, .46) * .45)) 58%, transparent 100%); }
+.escena .texto { position: absolute; left: 7cqw; right: 7cqw; top: var(--ty, 30%); text-align: center; color: #fff; }
+
+/* ---------- Letras: nombre y títulos en dorado ---------- */
+.script { display: inline-block; font: 400 var(--tam, 13cqw)/1.15 var(--script); padding: .15em .25em; margin: -.15em -.25em;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f2f6 28%, #c5bdcb 52%, #f9f8fa 70%, #9e96a5 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 2px rgba(243, 239, 246, .7)) drop-shadow(0 3px 5px rgba(var(--sombra), .9)); }
+.parrafo { font: italic 500 5.6cqw/1.45 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 16px rgba(var(--sombra), .75); white-space: pre-line; }
+.caps { font: 600 3.7cqw/1.55 var(--caps); letter-spacing: .14em; padding-left: .14em; text-transform: uppercase; color: #fff; white-space: pre-line;
+  text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .7); }
+.y { display: block; font: italic 500 6cqw/1 'Cormorant', Georgia, serif; color: #f5f2f8; text-shadow: 0 1px 3px rgba(var(--sombra), .9); margin: 1cqw 0; }
+.sep { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; width: 50cqw; margin: 5cqw auto; }
+.sep::before, .sep::after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #e7e2eb); filter: drop-shadow(0 1px 1px rgba(var(--sombra), .8)); }
+.sep::after { background: linear-gradient(270deg, transparent, #e7e2eb); }
+.sep i { width: 2.4cqw; aspect-ratio: 1; rotate: 45deg; background: linear-gradient(135deg, #ffffff, #b4abba); box-shadow: 0 1px 3px rgba(var(--sombra), .8); }
+.quince { display: block; font: 600 42cqw/1 'Cormorant', Georgia, serif; margin-top: 2cqw; letter-spacing: -.02em;
+  background: linear-gradient(180deg, #ffffff 0%, #f0edf3 35%, #bcb4c2 60%, #f8f7f9 80%, #948b9a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 10px rgba(236, 229, 241, .9)) drop-shadow(0 4px 8px rgba(var(--sombra), .7)); }
+.anios { display: block; margin-top: -4cqw; font: 600 7cqw/1 var(--caps); letter-spacing: .4em; padding-left: .4em; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .8); }
+.fecha { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 3cqw; margin: 3cqw auto 0; width: 78cqw; }
+.fecha .n { font: 600 19cqw/1 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 2px 6px rgba(var(--sombra), .9), 0 0 22px rgba(221, 210, 231, .55); }
+.fecha .l { font: 600 3.6cqw/1 var(--caps); letter-spacing: .2em; color: #fff; padding: 2.2cqw 0; border-top: 1.5px solid rgba(242, 237, 245, .85); border-bottom: 1.5px solid rgba(242, 237, 245, .85); text-shadow: 0 1px 3px rgba(var(--sombra), .9); }
+.contador { display: flex; justify-content: center; gap: 3cqw; margin-top: 4cqw; }
+.contador div { width: 17cqw; text-align: center; }
+.contador b { display: block; font: 600 11cqw/1 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 2px 6px rgba(var(--sombra), .9), 0 0 18px rgba(221, 210, 231, .6); }
+.contador small { display: block; margin-top: 1.5cqw; font: 600 2.6cqw/1 var(--caps); letter-spacing: .18em; color: #f3eff6; text-shadow: 0 1px 3px rgba(var(--sombra), .9); }
+.boton { display: inline-flex; align-items: center; gap: 2cqw; margin-top: 5cqw; padding: 3cqw 7cqw; border-radius: 99px; font: 600 3.5cqw/1 var(--caps); letter-spacing: .14em; text-transform: uppercase; color: #493955;
+  background: linear-gradient(180deg, #ffffff 0%, #efebf2 45%, #c9c1cf 100%); box-shadow: 0 4px 14px rgba(var(--sombra), .5), inset 0 1px 0 #fff; cursor: pointer; border: 0; }
+.boton svg { width: 4.4cqw; height: 4.4cqw; fill: currentColor; }
+.lugar b { display: block; font: 600 6.6cqw/1.25 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .7); }
+.hora { margin-top: 3cqw; font: 600 5cqw/1 var(--caps); letter-spacing: .12em; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95); }
+.estilo { margin-top: 2cqw; font: 600 8cqw/1 var(--caps); letter-spacing: .22em; padding-left: .22em; color: #fff; text-shadow: 0 2px 4px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .7); }
+.colores { display: flex; justify-content: center; gap: 3cqw; margin-top: 4cqw; }
+.colores i { width: 8cqw; aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff6e4; box-shadow: 0 2px 6px rgba(var(--sombra), .6); }
+.linea { list-style: none; margin: 5cqw auto 0; width: 70cqw; position: relative; text-align: left; }
+.linea::before { content: ""; position: absolute; left: 4cqw; top: 2cqw; bottom: 2cqw; width: 1.5px; background: linear-gradient(#e7e2eb, rgba(231, 226, 235, .2)); }
+.linea li { position: relative; padding: 0 0 5cqw 12cqw; }
+.linea li::before { content: ""; position: absolute; left: 2.6cqw; top: 1.6cqw; width: 3cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff, #cbc3d1 60%, #928999); box-shadow: 0 0 10px rgba(229, 219, 236, .9); }
+.linea b { display: block; font: 600 4.2cqw/1.2 var(--caps); letter-spacing: .12em; color: #ebe6ef; text-shadow: 0 1px 3px rgba(var(--sombra), .95); }
+.linea span { display: block; font: italic 500 6cqw/1.2 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .8); }
+#cierre .fecha-corta { margin-top: 4cqw; font-size: 4.2cqw; letter-spacing: .24em; }
+#credito { display: block; padding: 7cqw 6cqw 16cqw; text-align: center; background: #281f2f; }
+#credito span { display: block; font: 600 2.8cqw/1.5 var(--caps); letter-spacing: .18em; color: #ddd7e2; text-transform: uppercase; }
+#credito b { display: block; margin: 1cqw 0 3cqw; font: 400 8cqw/1.2 var(--script); color: #fff; }
+#credito em { display: inline-block; padding: 1.6cqw 4cqw; border: 1px solid rgba(255, 255, 255, .6); border-radius: 99px; font: 600 2.6cqw/1 var(--caps); letter-spacing: .16em; font-style: normal; color: #efebf2; text-transform: uppercase; }
+
+/* ---------- Aparecer al bajar ---------- */
+.revela { opacity: 0; transform: translateY(6cqw); filter: blur(4px); transition: opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease; }
+.revela.visible { opacity: 1; transform: none; filter: none; }
+.texto > :nth-child(2) { transition-delay: .2s; } .texto > :nth-child(3) { transition-delay: .4s; } .texto > :nth-child(4) { transition-delay: .6s; }
+.texto > :nth-child(5) { transition-delay: .8s; } .texto > :nth-child(6) { transition-delay: 1s; } .texto > :nth-child(7) { transition-delay: 1.2s; }
+
+/* ---------- Pétalos y chispas de linterna ---------- */
+#petalos { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; max-width: 440px; margin: 0 auto; }
+#petalos i { position: absolute; top: -6%; width: var(--w); aspect-ratio: 1; border-radius: 50%; opacity: .8; background: radial-gradient(circle, var(--c1) 0%, var(--c2) 45%, transparent 72%); box-shadow: 0 0 6px var(--c1); animation: cae var(--d) var(--r) linear infinite; }
+@keyframes cae { 0% { transform: translate(0, 0) rotate(0); } 100% { transform: translate(var(--x), 112vh) rotate(540deg); } }
+
+/* ---------- Música ---------- */
+#musica-boton { position: fixed; right: 18px; bottom: 18px; z-index: 102; width: 54px; height: 54px; border-radius: 50%; border: 0; display: none; align-items: center; justify-content: center; cursor: pointer;
+  background: linear-gradient(145deg, #ffffff, #c1b9c7); box-shadow: 0 4px 12px rgba(var(--sombra), .45); }
+#musica-boton.visible { display: flex; }
+#musica-boton svg { width: 24px; height: 24px; fill: #493955; }
+#musica-boton .play { display: none; } #musica-boton.pausado .play { display: block; } #musica-boton.pausado .pausa { display: none; }
+
+/* ---------- Modo muestra ---------- */
+#marca-agua { position: fixed; inset: 0; z-index: 101; pointer-events: none; background: var(--marca) 0 0 / 260px 200px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra img { pointer-events: none; -webkit-user-drag: none; }
+@media print { body.muestra > * { display: none !important; } }
+#aviso { position: fixed; left: 50%; bottom: 88px; z-index: 106; translate: -50% 0; padding: 10px 18px; border-radius: 99px; background: rgba(73, 57, 85, .95); color: #f8f7f9; font: 600 15px/1.2 'Cormorant', serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); opacity: 0; transition: opacity .3s; pointer-events: none; }
+#aviso.ver { opacity: 1; }
+#recepcion .lugar b { font-size: 8.4cqw; }
+#recepcion .hora { font-size: 6.2cqw; }
+/* ---------- v8: correcciones de Alba Luz (28-nov) ---------- */
+#familia .script { white-space: nowrap; font: 400 var(--tam, 11cqw)/1.25 var(--script); }
+#familia .y { font-size: 7cqw; }
+.figuritas { display: block; width: 50cqw; height: auto; margin: 2cqw auto 0; filter: drop-shadow(0 3px 6px rgba(var(--sombra), .75)) drop-shadow(0 0 10px rgba(238, 232, 243, .35)); }
+.reservado { margin-top: 3cqw; font-size: 4.8cqw; }
+.pases { margin: 4cqw auto 0; width: 76cqw; padding: 4cqw 4cqw 4.4cqw; border-radius: 4cqw; border: 1.5px solid rgba(242, 237, 245, .8); background: rgba(var(--sombra), .38); box-shadow: 0 4px 16px rgba(var(--sombra), .45), inset 0 0 18px rgba(229, 219, 236, .18); }
+.pases p { font: italic 500 5.4cqw/1.35 'Cormorant', Georgia, serif; color: #fff; white-space: pre-line; text-shadow: 0 1px 3px rgba(var(--sombra), .95); }
+.pases p b { font-style: normal; font-weight: 600; font-size: 1.25em; }
+.circulos { display: flex; justify-content: center; flex-wrap: wrap; gap: 2.6cqw; margin-top: 3cqw; }
+.circulos i { width: 7cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #e9e5ec 35%, #b4abba 75%, #928899); box-shadow: 0 0 8px rgba(233, 226, 239, .85), 0 2px 4px rgba(var(--sombra), .7); }
+body.con-ventana { overflow: hidden; }
+#ventana-confirma { position: fixed; inset: 0; z-index: 104; display: none; overflow-y: auto; background: rgba(25, 18, 30, .74); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+#ventana-confirma.abierta { display: block; }
+body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { -webkit-user-select: text; user-select: text; }
+#ventana-confirma .caja { position: relative; width: min(92vw, 420px); margin: 7vh auto 12vh; padding: 30px 22px 26px; border-radius: 22px; background: linear-gradient(180deg, #544361, #33283c); border: 1.5px solid rgba(234, 228, 238, .8); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); color: #f5f2f7; font-family: 'Cormorant', Georgia, serif; }
+#ventana-confirma h2 { font: 400 40px/1.1 var(--script); color: #fff; text-align: center; margin-bottom: 6px; text-shadow: 0 0 10px rgba(229, 219, 236, .6); }
+#ventana-confirma .cerrar { position: absolute; top: 8px; right: 12px; width: 40px; height: 40px; border: 0; background: none; color: #ebe6ee; font: 30px/1 Georgia, serif; cursor: pointer; }
+#ventana-confirma label, #ventana-confirma .etq { display: block; margin-top: 16px; font: 600 13px/1.3 var(--caps); letter-spacing: .12em; text-transform: uppercase; color: #e8e2ec; }
+#ventana-confirma input[type=text], #ventana-confirma input[type=tel], #ventana-confirma select, #ventana-confirma textarea { display: block; width: 100%; margin-top: 7px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(234, 228, 238, .6); background: rgba(253, 252, 253, .97); color: #382c41; font: 600 17px/1.3 'Cormorant', Georgia, serif; text-transform: none; letter-spacing: 0; font-variant-numeric: lining-nums; }
+#ventana-confirma .falta { border-color: #ff9a9a; box-shadow: 0 0 0 2px rgba(255, 154, 154, .5); }
+#ventana-confirma .dos { display: flex; gap: 10px; margin-top: 8px; }
+#ventana-confirma .op { flex: 1; margin: 0; }
+#ventana-confirma .op input { position: absolute; opacity: 0; }
+#ventana-confirma .op span { display: block; padding: 12px 6px; border-radius: 12px; border: 1px solid rgba(234, 228, 238, .65); text-align: center; font: 600 16px/1.2 'Cormorant', Georgia, serif; letter-spacing: 0; text-transform: none; color: #f5f2f7; cursor: pointer; }
+#ventana-confirma .op input:checked + span { background: linear-gradient(180deg, #ffffff, #c9c1cf); color: #382c41; border-color: transparent; }
+#ventana-confirma .enviar { display: block; width: 100%; margin-top: 22px; padding: 15px; border: 0; border-radius: 99px; background: linear-gradient(180deg, #ffffff 0%, #efebf2 45%, #c9c1cf 100%); color: #493955; font: 600 15px/1 var(--caps); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+#ventana-confirma .gracias { display: none; text-align: center; padding: 26px 0 8px; }
+#ventana-confirma .gracias b { display: block; font: 400 38px/1.1 var(--script); color: #fff; }
+#ventana-confirma .gracias p { margin-top: 8px; font-size: 17px; }
+#ventana-confirma form.enviado > :not(.gracias):not(.cerrar) { display: none; }
+#ventana-confirma form.enviado .gracias { display: block; }
+
+@media (prefers-reduced-motion: reduce) { .revela, .pt-anim { transition: none; opacity: 1; transform: none; filter: none; } #petalos { display: none; } }
+</style>
+<style>
+.pc { margin-top: 3cqw; font: italic 500 4.6cqw/1.4 'Cormorant', Georgia, serif; color: #f3eff6; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .8); }
+#portada .abajo::before { left: 2cqw; right: 2cqw; }
+</style>
+<style>
+/* ---------- Mi sesión de XV: galería en arcos de plata y lila ---------- */
+.carrusel { position: absolute; left: 0; right: 0; top: 21.5%; display: flex; gap: 5cqw; padding: 0 19cqw 3cqw; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.carrusel::-webkit-scrollbar { display: none; }
+.carrusel figure { flex: 0 0 62cqw; scroll-snap-align: center; aspect-ratio: 3 / 4; padding: 1.6cqw; border-radius: 31cqw 31cqw 3.5cqw 3.5cqw / 27cqw 27cqw 3.5cqw 3.5cqw;
+  background: linear-gradient(160deg, #ffffff 0%, #dbd6e1 30%, #aea6ba 55%, #f4f3f6 78%, #968ea3 100%); box-shadow: 0 8px 24px rgba(var(--sombra), .6), 0 0 18px rgba(228, 223, 235, .55); }
+.carrusel figure img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 29.6cqw 29.6cqw 2.4cqw 2.4cqw / 25.6cqw 25.6cqw 2.4cqw 2.4cqw; -webkit-user-drag: none; user-select: none; }
+#sesion-escena .desliza { position: absolute; left: 0; right: 0; top: 72.5%; text-align: center; font-size: 3.2cqw; letter-spacing: .22em; opacity: .95; }
+</style>
+<style>
+/* ---------- v5 (Arleen, 3-dic): letras de plata con brillantina como su imagen de referencia ---------- */
+.script.brillo { background: url('recursos/brillo.webp?v=5') 0 50% / 70cqw auto repeat, #f4f1f7; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .95)) drop-shadow(0 0 7px rgba(236, 226, 248, .75)) drop-shadow(0 3px 5px rgba(var(--sombra), .95)); animation: titila 3.5s ease-in-out infinite; }
+@keyframes titila { 0%, 100% { background-position: 0 50%; } 50% { background-position: 14cqw 50%; } }
+#portada #pt-nombre { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px rgba(255, 255, 255, .85)) drop-shadow(0 3px 6px rgba(var(--sombra), 1)) drop-shadow(0 0 18px rgba(var(--sombra), .7)); }
+#portada .abajo { top: 69%; }
+/* coronita + «El reino encantado…» */
+.corona { display: block; width: 46cqw; height: auto; margin: 0 auto; filter: drop-shadow(0 0 10px rgba(242, 236, 250, .8)) drop-shadow(0 4px 8px rgba(var(--sombra), .8)); }
+.frase-reino { margin-top: 4cqw; font: 600 8cqw/1.3 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 0 2px #fff, 0 0 12px rgba(236, 226, 248, .9), 0 2px 4px rgba(var(--sombra), .95), 0 0 22px rgba(var(--sombra), .8); }
+/* fecha, hora y lugar en el espejo de plata */
+#recepcion .espejo { position: relative; width: 80cqw; margin: 0 auto; }
+#recepcion .espejo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgba(var(--sombra), .7)); }
+#recepcion .dentro { position: absolute; left: 23%; right: 23%; top: var(--dt, 33.5%); text-align: center; color: #5a3f6e; }
+#recepcion .dos-col { display: grid; grid-template-columns: 1fr 1.5px 1fr; align-items: center; column-gap: 3cqw; }
+#recepcion .dos-col i { align-self: stretch; background: linear-gradient(transparent, #a993bd, transparent); }
+#recepcion .dos-col small { display: block; font: 600 3cqw/1.25 var(--caps); letter-spacing: .12em; text-transform: uppercase; color: #7d6591; }
+#recepcion .dos-col b { display: block; font: 600 11cqw/1.05 'Cormorant', Georgia, serif; color: #8a5fae; }
+#recepcion .raya { display: block; height: 1.5px; margin: 3cqw auto 2.6cqw; width: 80%; background: linear-gradient(90deg, transparent, #a993bd, transparent); }
+#recepcion .sl { font: 600 4.7cqw/1.2 'Cormorant', Georgia, serif; color: #5a3f6e; }
+#recepcion .dir { margin-top: .8cqw; font: italic 500 3.7cqw/1.2 'Cormorant', Georgia, serif; color: #7d6591; }
+#recepcion .boton { margin-top: 3cqw; }
+/* vestimenta: «Semi formal» en lila */
+.estilo.lila { color: #e7cdfb; text-shadow: 0 0 2px #fff, 0 0 12px rgba(214, 170, 248, .9), 0 2px 4px rgba(var(--sombra), .95); letter-spacing: .16em; padding-left: .16em; }
+/* regalo: letra más llamativa */
+.regalo-letra { font: 600 7.4cqw/1.35 'Cormorant', Georgia, serif; color: #fff; white-space: pre-line; text-shadow: 0 0 2px #fff, 0 0 12px rgba(236, 226, 248, .9), 0 2px 4px rgba(var(--sombra), .95), 0 0 22px rgba(var(--sombra), .85); }
+/* confirmación: «te hemos reservado N puestos» con la letra de su referencia */
+.reservado-pz { margin: 3cqw auto 0; }
+.reservado-pz p { font: italic 500 6cqw/1.3 'Cormorant', Georgia, serif; color: #fff; white-space: pre-line; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .8); }
+.reservado-pz b { display: inline-block; margin-top: 1cqw; }
+</style>
+</head>
+<body class="cerrado">
+<div id="apertura" role="button" aria-label="Toca el sello para abrir la invitación">
+  <div class="fondo"></div>
+  <div class="caja"><img src="recursos/sobre.webp?v=5" alt="Sobre blanco perla con sello de plata, listón lila y mariposas"><video id="sobre-video" playsinline webkit-playsinline muted preload="auto"></video><div class="sello"></div><div class="luz"></div></div>
+  <div class="toca"></div>
+</div>
+
+<div class="inv">
+  <!-- portada: su foto de frente en el jardín de glicinias, con su corona -->
+  <section id="portada">
+    <div class="arriba"><div class="pt-anim"><p class="pt-xv" aria-label="Mis XV Años"><span class="mis">Mis</span><span class="num">XV</span><span class="anos">Años</span></p><div class="pt-filete" aria-hidden="true"><i></i></div></div></div>
+    <div class="abajo"><h1 class="script brillo pt-anim" id="pt-nombre" style="--tam: 21cqw; line-height: 1.05"></h1><p class="pt-fecha pt-anim" id="pt-fecha"></p></div>
+  </section>
+
+  <!-- 1 · el camino al castillo: coronita + «El reino encantado…» (Arleen, 3-dic: en lugar de la bendición) -->
+  <section class="escena" style="--img: url('recursos/e01-jardin.webp?v=5'); --ty: 17%; --vy: 28%; --vh: 40%; --vo: .55; --vo: 0.74; --vh: 44%">
+    <div class="velo"></div>
+    <div class="texto" id="reino"><img class="corona revela" src="recursos/corona.webp?v=5" alt="Tiara de plata con corazón lila"><p class="frase-reino revela" id="reino-texto"></p></div>
+  </section>
+
+  <!-- 3 · las puertas abiertas: «La princesa Idehileen te invita…» (Arleen, 3-dic) -->
+  <section class="escena" style="--img: url('recursos/e03-puertas.webp?v=5'); --ty: 16.5%; --vy: 38%; --vh: 30%; --vo: .62; --vo: 0.66">
+    <div class="velo"></div>
+    <div class="texto"><p class="caps revela" id="pr-antes" style="font-size: 4.6cqw; letter-spacing: .3em"></p><h2 class="script brillo revela" id="pr-nombre" style="--tam: 19cqw; margin-top: 1cqw"></h2><p class="caps revela" id="pr-despues" style="margin-top: 2cqw; font-size: 4cqw"></p><p class="parrafo revela" id="pr-texto" style="margin-top: 2cqw"></p></div>
+  </section>
+
+  <!-- 3b · la escalinata con faroles: su texto de invitación (Arleen, 2-dic 13:41, tal cual) -->
+  <section class="escena" style="--img: url('recursos/e02-escalinata.webp?v=5'); --ty: 18.5%; --vy: 26%; --vh: 30%; --vo: 0.72; --vh: 42%">
+    <div class="velo"></div>
+    <div class="texto"><p class="parrafo revela" id="m2" style="font-size: 6.2cqw"></p></div>
+  </section>
+
+  <!-- 4 · la gran escalera con la luna: fecha y cuenta regresiva -->
+  <section class="escena" style="--img: url('recursos/e04-gran-escalera.webp?v=5'); --ty: 14%; --vy: 34%; --vh: 40%; --vo: 0.62; --vh: 48%">
+    <div class="velo"></div>
+    <div class="texto">
+      <h2 class="script brillo revela" id="falta" style="--tam: 16cqw"></h2>
+      <div class="contador revela"><div><b id="dias">0</b><small>Días</small></div><div><b id="horas">0</b><small>Horas</small></div><div><b id="minutos">0</b><small>Min</small></div><div><b id="segundos">0</b><small>Seg</small></div></div>
+    </div>
+  </section>
+
+  <!-- 5 · el salón de baile: fecha, hora y lugar dentro de un espejo de plata (Arleen, 3-dic: sin «Fiesta», solo 7 pm, «estilo un espejo más llamativo») -->
+  <section class="escena" style="--img: url('recursos/e05-salon.webp?v=5'); --ty: 9%; --vy: 42%; --vh: 34%; --vo: .5; --vo: 0.62; --vh: 36%">
+    <div class="velo"></div>
+    <div class="texto" id="recepcion"></div>
+  </section>
+
+  <!-- 6 · el vestidor con su vestido: vestimenta -->
+  <section class="escena" style="--img: url('recursos/e06-vestidor.webp?v=5'); --ty: 14.5%; --vy: 40%; --vh: 42%; --vo: .55; --vo: 0.78; --vh: 44%">
+    <div class="velo"></div>
+    <div class="texto"><h2 class="script brillo revela" id="vest-titulo" style="--tam: 12cqw"></h2><p class="estilo lila revela" id="vest-estilo"></p><p class="parrafo revela" id="vest-nota" style="margin-top: 2cqw"></p><p class="parrafo revela reservado" id="vest-reservado"></p></div>
+  </section>
+
+  <!-- 6b · el regalo: solo su frase (no quieren lluvia de sobres) -->
+  <section class="escena" style="--img: url('recursos/e07-regalo.webp?v=5'); --ty: 17%; --vy: 28%; --vh: 30%; --vo: .7">
+    <div class="velo"></div>
+    <div class="texto"><div class="sep revela" style="margin: 0 auto 4cqw"><i></i></div><p class="regalo-letra revela" id="reg-texto"></p></div>
+  </section>
+
+  <!-- 7 · Mi sesión de XV: sus fotos en arcos de plata (se desliza) -->
+  <section class="escena" id="sesion-escena" style="--img: url('recursos/e07-arcos.webp?v=5'); --ty: 11%; --vy: 22%; --vh: 18%; --vo: .5; --vo: 0.6">
+    <div class="velo"></div>
+    <div class="texto"><h2 class="script brillo revela" id="sesion" style="--tam: 14cqw"></h2></div>
+    <div class="carrusel revela" id="carrusel"><figure><img src="recursos/sesion-01.webp?v=5" alt="Idehileen Anely, foto 1 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-02.webp?v=5" alt="Idehileen Anely, foto 2 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-03.webp?v=5" alt="Idehileen Anely, foto 3 de su sesión de XV" loading="lazy" draggable="false"></figure><figure><img src="recursos/sesion-04.webp?v=5" alt="Idehileen Anely, foto 4 de su sesión de XV" loading="lazy" draggable="false"></figure></div>
+    <p class="caps revela desliza" id="desliza"></p>
+  </section>
+
+  <!-- 8 · el escritorio con el sobre: confirmar -->
+  <section class="escena" style="--img: url('recursos/e08-escritorio.webp?v=5'); --ty: 18%; --vy: 30%; --vh: 36%; --vo: .6; --vo: 0.76; --vh: 40%">
+    <div class="velo"></div>
+    <div class="texto"><h2 class="script brillo revela" id="conf-titulo" style="--tam: 12cqw"></h2><p class="parrafo revela" id="conf-texto" style="margin-top: 3cqw"></p>
+      <p class="revela"><button class="boton" id="confirmar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg><span></span></button></p></div>
+  </section>
+
+  <!-- 9 · el castillo de noche: nombre grande y «Te espero» pequeño debajo, como en la versión lila (Arleen, 3-dic 15:14 + «Sii si») -->
+  <section class="escena" id="cierre" style="--img: url('recursos/e09-castillo-noche.webp?v=5'); --ty: 17%; --vy: 30%; --vh: 30%; --vo: .4; --vo: 0.55; --vh: 34%">
+    <div class="velo"></div>
+    <div class="texto"><p class="parrafo revela" id="frase"></p><h2 class="script brillo revela" id="cierre-nombre" style="--tam: 15cqw; margin-top: 3cqw; white-space: nowrap"></h2><p class="script revela" style="--tam: 10cqw; margin-top: 1cqw">Te espero</p><p class="caps revela fecha-corta" id="fecha-corta"></p></div>
+  </section>
+  <a id="credito" href="https://eleganciadeamor.com/#nuestros-trabajos" target="_blank" rel="noopener"><span>Página hecha con amor por</span><b>Invitaciones de Amor</b><em>Ver nuestros trabajos ›</em></a>
+</div>
+
+<div id="petalos" aria-hidden="true"></div>
+<button id="musica-boton" aria-label="Pausar o reanudar la música"><svg class="pausa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+<audio id="musica" loop preload="auto"></audio>
+<div id="ventana-confirma" role="dialog" aria-modal="true" aria-labelledby="vf-titulo">
+  <form class="caja" id="vf-form" novalidate>
+    <button type="button" class="cerrar" id="vf-cerrar" aria-label="Cerrar">×</button>
+    <h2 id="vf-titulo"></h2>
+    <label><span data-t="nombre"></span><input type="text" name="nombre" autocomplete="name" required></label>
+    <p class="etq" data-t="asistira"></p>
+    <div class="dos">
+      <label class="op"><input type="radio" name="asiste" value="Sí" checked><span data-t="si"></span></label>
+      <label class="op"><input type="radio" name="asiste" value="No"><span data-t="no"></span></label>
+    </div>
+    <div id="vf-solo-si">
+      <label><span data-t="acompanantes"></span><select name="acompanantes" id="vf-acomp"></select></label>
+      <label id="vf-nombres"><span data-t="nombresAcomp"></span><input type="text" name="nombres_acompanantes"></label>
+    </div>
+    <label><span data-t="whatsapp"></span><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel"></label>
+    <label><span data-t="mensaje"></span><textarea name="mensaje" rows="3"></textarea></label>
+    <button type="submit" class="enviar" data-t="enviar"></button>
+    <div class="gracias"><b data-t="gracias"></b><p data-t="graciasTexto"></p></div>
+  </form>
+</div>
+<div id="aviso" role="status"></div>
+
+<script>
+const C = CONFIG, $ = id => document.getElementById(id);
+const pon = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+const el = (tag, cls, txt, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (css) e.style.cssText = css; return e; };
+const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const fe = C.fecha, MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIA = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const corta = String(fe.dia).padStart(2, '0') + ' · ' + String(fe.mes).padStart(2, '0') + ' · ' + fe.anio;
+pon('pt-nombre', C.nombrePortada);  pon('pt-fecha', corta);
+pon('pr-antes', C.princesa.antes); pon('pr-nombre', C.nombrePortada); pon('pr-despues', C.princesa.despues); pon('pr-texto', C.princesa.texto);
+pon('m2', C.mensaje[1] || '');
+pon('reino-texto', C.reino);
+pon('falta', C.faltaPoco);
+function lugar(id, d) {
+  const t = $(id), dia = DIA[new Date(fe.anio, fe.mes - 1, fe.dia).getDay()];
+  const e = el('div', 'espejo revela');
+  e.innerHTML = '<img src="recursos/espejo.webp?v=5" alt="" aria-hidden="true"><div class="dentro"><div class="dos-col"><div><small></small><b></b><small></small></div><i></i><div><small>Hora</small><b></b><small></small></div></div><span class="raya"></span><p class="sl"></p><p class="dir"></p></div>';
+  const c = e.querySelectorAll('.dos-col small'), b = e.querySelectorAll('.dos-col b');
+  c[0].textContent = dia; b[0].textContent = fe.dia; c[1].textContent = MES[fe.mes - 1] + ' ' + fe.anio; b[1].textContent = d.hora; c[3].textContent = d.ampm;
+  e.querySelector('.sl').textContent = d.lugar; e.querySelector('.dir').textContent = d.direccion; t.appendChild(e);
+  if (d.mapa) { const p = el('p', 'revela'); const a = el('a', 'boton'); a.href = d.mapa; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = PIN; a.appendChild(el('span', null, d.boton)); p.appendChild(a); t.appendChild(p); }
+}
+lugar('recepcion', C.recepcion);
+pon('vest-titulo', C.vestimenta.titulo); pon('vest-estilo', C.vestimenta.estilo); pon('vest-nota', C.vestimenta.nota);
+if (!C.vestimenta.estilo) $('vest-estilo').remove();
+pon('vest-reservado', C.vestimenta.reservado || '');
+pon('reg-texto', C.regalos.texto);
+pon('sesion', C.sesion.titulo); pon('desliza', C.sesion.desliza + '  ›');
+(() => {   // pases: ?p=N en el enlace de cada familia; sin ?p= usa C.pases.n
+  const q = parseInt(new URLSearchParams(location.search).get('p'), 10), n = q > 0 && q < 21 ? q : C.pases.n;
+  document.body.dataset.pases = n;
+  const sel = $('vf-acomp'); for (let i = 0; i < n; i++) sel.appendChild(el('option', null, String(i)));
+})();
+pon('conf-titulo', C.confirmacion.titulo); pon('conf-texto', C.confirmacion.texto); $('confirmar').querySelector('span').textContent = C.confirmacion.boton;
+pon('frase', C.despedida.frase); pon('cierre-nombre', C.nombre); pon('fecha-corta', corta);
+// ---- cuenta regresiva (hora de Panamá) ----
+const evento = new Date(Date.UTC(fe.anio, fe.mes - 1, fe.dia, fe.hora - C.zonaUTC, fe.minuto));
+function contar() {
+  let r = Math.max(0, evento - new Date()); const d = Math.floor(r / 864e5); r -= d * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const m = Math.floor(r / 6e4); const s = Math.floor((r - m * 6e4) / 1e3);
+  pon('dias', d); pon('horas', String(h).padStart(2, '0')); pon('minutos', String(m).padStart(2, '0')); pon('segundos', String(s).padStart(2, '0'));
+}
+contar(); setInterval(contar, 1000);
+// ---- aparecer al bajar ----
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .2 });
+const observar = () => document.querySelectorAll('.revela').forEach(x => io.observe(x));
+// ---- destellos de plata ----
+const PE = $('petalos'), CO = [['#ffffff', '#dcdce4'], ['#f7f7fb', '#c9c9d4'], ['#ffffff', '#e4e4ec'], ['#f3ecfb', '#c6b4e0']];   // destellos de plata (uno de cada 4 con toque lila)
+for (let i = 0; i < 12; i++) { const e = document.createElement('i'), c = CO[i % 4];
+  e.style.cssText = `left:${Math.random() * 100}%;--w:${4 + Math.random() * 5}px;--c1:${c[0]};--c2:${c[1]};--d:${11 + Math.random() * 9}s;--r:${-Math.random() * 18}s;--x:${-40 + Math.random() * 80}px`; PE.appendChild(e); }
+// ---- música: arranca al tocar el sobre, desde el inicio ----
+const mu = $('musica'), mb = $('musica-boton'); mu.src = C.musica;
+function sonar() { mu.currentTime = 0; mu.volume = .7; mu.play().then(() => mb.classList.remove('pausado')).catch(() => mb.classList.add('pausado')); }
+mb.addEventListener('click', e => { e.stopPropagation(); if (mu.paused) mu.play().then(() => mb.classList.remove('pausado')).catch(() => {}); else { mu.pause(); mb.classList.add('pausado'); } });
+// ---- sobre ----
+const ap = $('apertura'); ap.querySelector('.toca').textContent = C.textoAbrir;
+const sv = $('sobre-video'); if (C.videoSobre) { sv.src = C.videoSobre; sv.poster = 'recursos/sobre.webp?v=5'; }
+let pidio = false, termino = false;
+function terminar() { if (termino) return; termino = true; ap.remove(); document.body.classList.remove('cerrado'); $('portada').classList.add('visible'); observar(); }
+function salir() { ap.classList.add('sale'); $('portada').classList.add('visible'); setTimeout(terminar, 1000); }
+function acercar() { if (ap.classList.contains('acerca')) return; ap.classList.add('acerca'); setTimeout(salir, 2200); }
+ap.addEventListener('click', () => {
+  if (pidio) return; pidio = true; ap.classList.add('abierto');
+  sonar(); mb.classList.add('visible');
+  if (!C.videoSobre) { acercar(); return; }
+  sv.playbackRate = sv.defaultPlaybackRate = C.velocidadSobre || 1;
+  sv.addEventListener('playing', () => ap.classList.add('con-video'), { once: true });
+  sv.addEventListener('timeupdate', () => { if (sv.duration && sv.currentTime >= sv.duration - .45 && !ap.classList.contains('sale')) salir(); });
+  sv.addEventListener('ended', () => { if (!ap.classList.contains('sale')) salir(); }); sv.addEventListener('error', acercar);
+  sv.play().catch(acercar);
+  setTimeout(() => { if (sv.currentTime < .1) acercar(); }, 3500);
+});
+if (location.search.includes('directo')) { pidio = true; terminar(); }
+// ---- aviso flotante ----
+let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 2600); }
+// ---- confirmar por WhatsApp (en la prueba: solo avisa) ----
+// ---- confirmar: formulario dentro de la invitación → hoja de Google (lista ordenada que eligió Alba Luz) ----
+(() => {
+  const co = C.confirmacion, FT = co.formulario, vf = $('ventana-confirma'), fm = $('vf-form');
+  pon('vf-titulo', FT.titulo);
+  vf.querySelectorAll('[data-t]').forEach(x => x.textContent = FT[x.dataset.t] || '');
+  const cerrar = () => { vf.classList.remove('abierta'); document.body.classList.remove('con-ventana'); };
+  $('confirmar').addEventListener('click', () => { vf.classList.add('abierta'); document.body.classList.add('con-ventana'); });
+  $('vf-cerrar').addEventListener('click', cerrar);
+  vf.addEventListener('click', e => { if (e.target === vf) cerrar(); });
+  fm.addEventListener('change', () => {
+    const si = fm.asiste.value === 'Sí';
+    $('vf-solo-si').style.display = si ? '' : 'none';
+    $('vf-nombres').style.display = (si && fm.acompanantes.value !== '0') ? '' : 'none';
+  });
+  fm.dispatchEvent(new Event('change'));
+  fm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!fm.nombre.value.trim()) { fm.nombre.focus(); fm.nombre.classList.add('falta'); return; }
+    // muestra: no envía (avisa); ?prueba con la hoja puesta = confirmación de prueba con Alba Luz
+    if (!co.hoja || (C.muestra.activa && !location.search.includes('prueba'))) { aviso(C.muestra.aviso); return; }
+    const datos = new URLSearchParams(new FormData(fm)); datos.append('pases', document.body.dataset.pases); datos.append('fecha', new Date().toISOString());
+    fetch(co.hoja, { method: 'POST', mode: 'no-cors', body: datos }).catch(() => {});
+    fm.classList.add('enviado');
+  });
+})();
+// ---- modo prueba: marca de agua desde el sobre y protección ----
+if (C.muestra.activa && !location.search.includes('sinmarca')) {
+  document.body.classList.add('muestra');
+  const t = C.muestra.texto, tinta = ['rgba(24, 6, 38, .45)', 'rgba(255,255,255,.3)'];
+  const fila = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' letter-spacing='2.5' fill='" + tinta[0] + "' stroke='" + tinta[1] + "' stroke-width='.5'>" + t + "</text>";
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><g transform='rotate(-28 130 100)'>" + fila(130, 70) + fila(0, 160) + fila(260, 160) + "</g></svg>";
+  const capa = el('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden', 'true');
+  capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.appendChild(capa);
+  ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => { if (!e.target.closest || !e.target.closest('#ventana-confirma')) e.preventDefault(); }));
+  document.addEventListener('keydown', e => { const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey; if (e.key === 'F12' || (mod && ['s', 'u', 'p', 'c', 'a'].includes(k))) e.preventDefault(); });
+}
+</script>
+</body>
+</html>
