@@ -753,7 +753,7 @@ const CONFIG = {
   // ---------- Precios (en dólares) ----------
   moneda: "$",
   precios: {
-    reservaFecha: 35, reservaFechaAntes: 50,
+    reservaFecha: 49, reservaFechaAntes: null,
     // Precio único (regla de Jay, 24-nov-2026): 49 USD plantilla o invitación nueva. Sin precio tachado.
     plantilla: 49,    plantillaAntes: null,
     personalizada: 49, personalizadaAntes: null
@@ -762,20 +762,20 @@ const CONFIG = {
   // Tarjetas de precios. "mensaje" es el texto con el que se abre WhatsApp.
   planes: {
     std: {
-      insignia: "✨ Nuevo · Precio de lanzamiento", nombre: "Reserva la fecha",
+      insignia: "✨ Nuevo", nombre: "Reserva la fecha",
       texto: "Anuncia tu fecha con una experiencia interactiva espectacular.",
-      nota: "<b>Por tiempo limitado · precio de lanzamiento</b>",
-      entrega: "Listo en 2–4 días", expres: "⚡ Exprés: 24 h",
+      nota: "<b>Precio único</b> · o su equivalente en tu moneda<br>EE.UU. y fuera de Latinoamérica: $89",
+      entrega: "Listo en 2–4 días",
       incluyeTitulo: "Siempre incluido",
       incluye: ["Página interactiva totalmente personalizada", "Sus nombres, la fecha y el lugar", "Compártelo con invitados ilimitados", "Disponible en cualquier idioma"],
       boton: "Quiero mi Reserva la fecha", miniTitulo: "3 diseños para elegir",
-      mensaje: "¡Hola! Vengo de la página de pedidos. Quiero una invitación *Reserva la fecha* ($35). ¿Me ayudan a elegir el diseño?"
+      mensaje: "¡Hola! Vengo de la página de pedidos. Quiero una invitación *Reserva la fecha* ($49). ¿Me ayudan a elegir el diseño?"
     },
     template: {
       insignia: "⭐ El más popular", nombre: "Invitación con plantilla",
       texto: "Elige entre 9 diseños hermosos. Ajustamos los colores, los textos y las fotos a los tuyos.",
       nota: "<b>Precio único</b> · o su equivalente en tu moneda<br>EE.UU. y fuera de Latinoamérica: $89",
-      entrega: "Lista en 4–7 días", expres: "⚡ Exprés: 24–48 h",
+      entrega: "Lista en 4–7 días",
       incluyeTitulo: "Siempre incluido",
       incluye: ["Diseñador personal a tu lado", "5 secciones a tu elección", "Confirmación de asistencia inteligente", "Animación de apertura", "3 fotos a tu elección", "Cambios ilimitados e invitados ilimitados"],
       boton: "Quiero la invitación con plantilla", miniTitulo: "9 plantillas para elegir",
@@ -785,7 +785,7 @@ const CONFIG = {
       cinta: "Única", insignia: "✦ 100 % a tu medida", nombre: "Invitación personalizada",
       texto: "Una invitación completamente única, creada desde cero: sin plantillas, pura imaginación.",
       nota: "<b>Mismo precio que la plantilla</b> · o su equivalente en tu moneda<br>EE.UU. y fuera de Latinoamérica: $89",
-      entrega: "Lista en 1–2 semanas", expres: "⚡ Exprés: 2–4 días",
+      entrega: "Lista en 1–2 semanas",
       incluyeTitulo: "Todo lo de la plantilla, más",
       incluye: ["Diseño 100 % original desde cero", "Concepto único acorde a tu temática", "Animaciones e interacciones personalizadas", "Atención prioritaria del diseñador"],
       boton: "Quiero una invitación única",
@@ -817,7 +817,7 @@ const CONFIG = {
     { p: "¿Plantilla o diseño único?", r: "<p><strong>Diseño con plantilla ($49):</strong> elige entre 9 estilos prediseñados hermosos. Lo personalizamos con tus colores, tus fotos y tus textos.</p><p><strong>Diseño personalizado único (también $49):</strong> creamos un diseño completamente nuevo desde cero, exclusivo para ustedes. Totalmente único y a la medida de su visión.</p>" },
     { p: "¿Qué se puede cambiar en la plantilla sin costo?", r: "<p>Podemos actualizar textos, fotos e imágenes y colores, y personalizar el formulario de confirmación agregando o quitando preguntas según lo que necesites. Los cambios pequeños de diseño, como agregar o quitar un elemento, también son gratis.</p>" },
     { p: "¿Y si no me gusta el diseño?", r: "<p>Ofrecemos cambios ilimitados hasta que estés 100 % feliz con tu invitación. Recibes el primer borrador para revisarlo y lo afinamos tantas veces como haga falta. Tu satisfacción es nuestra prioridad.</p>" },
-    { p: "¿Cuánto tarda mi invitación?", r: "<p>El tiempo de entrega depende del tipo de diseño:</p><ul><li><strong>Invitación con plantilla:</strong> 4–7 días hábiles (o 1–2 días con entrega urgente por +$30)</li><li><strong>Invitación personalizada única:</strong> 1–2 semanas según la complejidad (exprés en 2–4 días, bajo pedido)</li></ul><p>Cuando confirmas el pago, te pedimos los datos de tu evento. Con todo en mano, nuestro diseñador empieza a crear tu invitación.</p>" },
+    { p: "¿Cuánto tarda mi invitación?", r: "<p>El tiempo de entrega depende del tipo de diseño:</p><ul><li><strong>Invitación con plantilla:</strong> 4–7 días hábiles</li><li><strong>Invitación personalizada única:</strong> 1–2 semanas según la complejidad</li></ul><p>Cuando confirmas el pago, te pedimos los datos de tu evento. Con todo en mano, nuestro diseñador empieza a crear tu invitación.</p>" },
     { p: "¿Cómo se paga?", r: "<p>Coordinamos todo por WhatsApp y te enviamos un enlace de pago seguro. Puedes pagar con tarjeta de crédito o débito; el pago se confirma al instante y ahí mismo empezamos.</p>" },
     { p: "¿Hacen devoluciones?", r: "<p>Una vez que empezamos a diseñar tu invitación, no hay devoluciones. Sin embargo, ofrecemos cambios ilimitados para asegurarnos de que ames el resultado final. Si tienes dudas antes de pedir, escríbenos con confianza.</p>" },
     { p: "¿Puedo actualizar la información después de publicar la invitación?", r: "<p>¡Sí! Una de las mejores cosas de las invitaciones digitales es que puedes actualizarlas en cualquier momento. Si cambia tu cronograma o necesitas agregar información, avísanos y lo actualizamos gratis.</p>" }
@@ -912,7 +912,7 @@ function tarjeta(tipo,cls,p,extra){
     +'<div class="wgf-cname">'+p.nombre+'</div><p class="wgf-ctag">'+p.texto+'</p>'
     +'<div class="wgf-price-row"><span class="wgf-price"'+(oro?' style="color:#8a7030"':'')+'>'+precio(extra.precio)+'</span>'+(extra.antes?'<span class="wgf-price-was"'+(oro?' style="color:#c8b888"':'')+'>'+precio(extra.antes)+'</span>':'')+'</div>'
     +'<p class="wgf-price-note"'+(oro?' style="color:#a09070"':'')+'>'+p.nota+'</p>'
-    +'<div class="wgf-delivery"><span class="wgf-del-standard'+(oro?' wgf-del-gold':'')+'">'+p.entrega+'</span><span class="wgf-del-express'+(oro?' wgf-del-gold-exp':'')+'">'+p.expres+'</span></div>'
+    +'<div class="wgf-delivery"><span class="wgf-del-standard'+(oro?' wgf-del-gold':'')+'">'+p.entrega+'</span>'+(p.expres?'<span class="wgf-del-express'+(oro?' wgf-del-gold-exp':'')+'">'+p.expres+'</span>':'')+'</div>'
     +'<div class="wgf-cdiv"></div><span class="wgf-incl-label">'+p.incluyeTitulo+'</span>'
     +'<ul class="wgf-incl">'+p.incluye.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
     +'<a class="wgf-cbtn" href="'+href+'"'+(href==='#'?'':' target="_blank" rel="noopener"')+' data-plan="'+tipo+'">'+FLECHA+' '+p.boton+'</a>'
