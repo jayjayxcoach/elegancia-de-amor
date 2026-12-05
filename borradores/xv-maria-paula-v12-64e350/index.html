@@ -194,6 +194,7 @@ body.cerrado #luces { display: none; }
 #sobre .sobre-fondo { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(22px); opacity: .85; }
 #sobre .sobre-caja { position: relative; width: min(100vw, 100svh * 9 / 16); aspect-ratio: 9 / 16; overflow: hidden; }
 #sobre .sobre-caja video { width: 100%; height: 100%; display: block; object-fit: cover; background: center / cover no-repeat; }
+@media (max-aspect-ratio: 10/16) { #sobre .sobre-caja { width: 100vw; height: 100svh; aspect-ratio: auto; } }   /* celulares altos: a pantalla completa, sin franjas borrosas */
 #sobre .sello { position: absolute; z-index: 2; width: 13%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; transition: opacity .5s ease; }
 #sobre .sello::before, #sobre .sello::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(255, 236, 200, .95); box-shadow: 0 0 16px rgba(255, 220, 170, .9); animation: sello-onda 2.2s ease-out infinite; }
 #sobre .sello::after { animation-delay: 1.1s; }
