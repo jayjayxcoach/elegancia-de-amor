@@ -55,7 +55,7 @@ const CONFIG = {
   sesion: { titulo: "Mi sesión de XV", desliza: "Desliza para ver más" },
   pases: { n: 5 },   // Arleen, 3-dic 15:13: «Quitar todo» lo de los puestos → sin pase, sin bolitas, sin la asignación de lugares (?p= solo limita acompañantes del formulario)
   confirmacion: { titulo: "Confirma tu Asistencia", texto: "Hemos reservado un lugar muy especial para ti.\nAgradecemos nos confirmes tu asistencia antes del 22 de diciembre para una mejor organización.",   // Arleen, 2-dic 13:45
-                  boton: "Confirmar asistencia", whatsapp: "50763205126",
+                  boton: "Confirmar asistencia", whatsapp: "50765857928",
                   hoja: "",   // URL /exec del puente a la hoja de confirmaciones; se pone en la versión final
                   formulario: { titulo: "Confirma tu asistencia", nombre: "Tu nombre", asistira: "¿Asistirás?", si: "Sí, asistiré", no: "No podré",
                     acompanantes: "¿Cuántas personas van contigo?", nombresAcomp: "Nombres de quienes te acompañan", whatsapp: "Tu WhatsApp",
@@ -361,7 +361,7 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
   <section class="escena" style="--img: url('recursos/e08-escritorio.webp?v=6'); --ty: 18%; --vy: 30%; --vh: 36%; --vo: .6; --vo: 0.76; --vh: 40%">
     <div class="velo"></div>
     <div class="texto"><h2 class="script brillo revela" id="conf-titulo" style="--tam: 12cqw"></h2><p class="parrafo revela" id="conf-texto" style="margin-top: 3cqw"></p>
-      <p class="revela"><button class="boton" id="confirmar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg><span></span></button></p></div>
+      <p class="revela"><a class="boton" id="confirmar" href="https://wa.me/50765857928?text=%C2%A1Hola%21%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Idehileen%20Anely%20%F0%9F%92%9C" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4-8-5.4zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg><span></span></a></p></div>
   </section>
 
   <!-- 9 · el castillo de noche: nombre grande y «Te espero» pequeño debajo, como en la versión lila (Arleen, 3-dic 15:14 + «Sii si») -->
@@ -478,7 +478,7 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
   pon('vf-titulo', FT.titulo);
   vf.querySelectorAll('[data-t]').forEach(x => x.textContent = FT[x.dataset.t] || '');
   const cerrar = () => { vf.classList.remove('abierta'); document.body.classList.remove('con-ventana'); };
-  $('confirmar').addEventListener('click', () => { vf.classList.add('abierta'); document.body.classList.add('con-ventana'); });
+  // final pagada: «Confirmar asistencia» abre directo el WhatsApp de la mamá (Arleen, 4-dic 23:19); el enlace va fijo en el botón
   $('vf-cerrar').addEventListener('click', cerrar);
   vf.addEventListener('click', e => { if (e.target === vf) cerrar(); });
   fm.addEventListener('change', () => {
