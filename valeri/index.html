@@ -39,7 +39,6 @@ const CONFIG = {
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Valeri Alejandra Segura Díaz ✨" },
   musica: "recursos/musica.mp3",                 // "A Thousand Years" (Christina Perri), la que pidió Valeri
   sobre: { imagen: "recursos/sobre-cerrado.webp?v=5", video: "recursos/sobre-video.mp4?v=5", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir", texto2: "Luego desliza hacia arriba para ver toda la información del evento" },
-  muestra: { activa: false, texto: "MUESTRA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" },
   credito: { texto: "Invitación hecha con amor por", marca: "Invitaciones de Amor", enlace: "https://eleganciadeamor.com/#nuestros-trabajos", boton: "Ver nuestros trabajos" }
 };
 </script>
@@ -192,15 +191,8 @@ body.cerrado #petalos { display: none; }
 @media (max-width: 440px) { #desliza { left: calc(50% - 32px); letter-spacing: .1em; padding-inline: 1.2em; } }   /* que no toque el botón de música */
 #desliza svg { width: 20px; height: 12px; fill: none; stroke: #b9705a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: desliza-rebota 1.4s ease-in-out infinite; }
 @keyframes desliza-rebota { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
-#aviso { position: fixed; left: 50%; bottom: 88px; translate: -50% 0; z-index: 120; padding: .8em 1.4em; border-radius: 99px; background: rgba(110, 36, 64, .92); color: #fff4ec;
-  font-family: "Cormorant", serif; font-weight: 600; font-size: 17px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; }
-#aviso.ver { opacity: 1; }
 footer { padding: 26px 16px 34px; text-align: center; font-size: 15px; color: rgba(255, 240, 246, .8); }
 footer a { color: #f1c6ab; text-decoration: none; }
-#marca-agua { position: fixed; inset: 0; z-index: 110; pointer-events: none; background: var(--marca) 0 0 / 260px 200px repeat; }
-body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: none; }
-@media print { body.muestra > * { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } #petalos { display: none; } }
 /* nombre completo bajo el nombre dorado (pedido de Kelly) */
 #lluvia { width: 80cqw; top: 1425cqw; }
@@ -285,7 +277,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   <div class="capa recuadro noche revela" id="confirma">
     <div class="titulo script oro sombra-oro-noche">Confirma tu Asistencia</div>
     <p class="dato oscuro">Me encantaría compartir este sueño contigo</p>
-    <a class="boton" id="confirmacion-boton" target="_blank" rel="noopener">Confirmar</a>
+    <a class="boton" id="confirmacion-boton" href="https://wa.me/573213541011?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Valeri%20Alejandra%20Segura%20D%C3%ADaz%20%E2%9C%A8" target="_blank" rel="noopener">Confirmar</a>
   </div>
 
   <!-- 10. LA NOCHE EN EL CASTILLO: te espero -->
@@ -305,7 +297,6 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   <svg class="icono-play" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
 </button>
 <audio id="musica" loop preload="auto"></audio>
-<div id="aviso"></div>
 <div id="desliza" aria-hidden="true"><span>Desliza hacia arriba</span><svg viewBox="0 0 20 12"><polyline points="2,10 10,2 18,10"/></svg></div>
 
 <script>
@@ -315,31 +306,10 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
   $('invitacion').innerHTML = C.invitacion;
   $('fiesta-lugar').textContent = C.fiesta.lugar; $('fiesta-direccion').textContent = C.fiesta.direccion;
-  $('fiesta-mapa').href = C.fiesta.mapa; $('fiesta-mapa').textContent = C.fiesta.boton;   // el mapa SÍ funciona en la muestra
+  $('fiesta-mapa').href = C.fiesta.mapa; $('fiesta-mapa').textContent = C.fiesta.boton;
   $('vestimenta-estilo').textContent = C.vestimenta.estilo; $('vestimenta-nota').textContent = C.vestimenta.nota;
   const cr = C.credito;
   $('credito').innerHTML = cr.texto + '<br><a href="' + cr.enlace + '" target="_blank" rel="noopener">' + cr.marca + ' · ' + cr.boton + ' ›</a>';
-
-  /* WhatsApp: solo se activa en la versión final pagada */
-  const aviso = $('aviso'); aviso.textContent = C.muestra.aviso; let tA;
-  const mostrarAviso = e => { e.preventDefault(); aviso.classList.add('ver'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ver'), 2200); };
-  const boton = $('confirmacion-boton');
-  if (C.confirmacion.whatsapp && !C.muestra.activa) boton.href = 'https://wa.me/' + C.confirmacion.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.confirmacion.mensaje);
-  else { boton.removeAttribute('href'); boton.addEventListener('click', mostrarAviso); }
-
-  /* marca de agua (antes del pago); ?sinmarca solo la quita para revisar */
-  if (C.muestra.activa && !location.search.includes('sinmarca')) {
-    document.body.classList.add('muestra');
-    const t = C.muestra.texto;
-    const fila = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' letter-spacing='2.5' fill='rgba(15,8,8,.45)' stroke='rgba(255,255,255,.3)' stroke-width='.5'>" + t + "</text>";
-    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><g transform='rotate(-28 130 100)'>" + fila(130, 70) + fila(0, 160) + fila(260, 160) + "</g></svg>";
-    const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden', 'true');
-    capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
-    document.body.appendChild(capa);
-    ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
-    document.addEventListener('keydown', e => { const k = (e.key || '').toLowerCase(), m = e.ctrlKey || e.metaKey;
-      if (e.key === 'F12' || (m && ['s', 'u', 'p', 'c', 'a'].includes(k)) || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) e.preventDefault(); });
-  }
 
   /* cuenta regresiva (hora de Colombia) */
   const meta = new Date(C.cuentaHasta).getTime(), dos = n => String(n).padStart(2, '0');
