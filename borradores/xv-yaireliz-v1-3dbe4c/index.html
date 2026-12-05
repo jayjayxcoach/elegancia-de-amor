@@ -55,7 +55,7 @@ const CONFIG = {
   // ---------- Mensaje dentro del espejo ovalado ----------
   mensaje: {
     texto: "Acompáñanos a celebrar los\n15 Años de",
-    padres: "Yaireliz Meléndez Arroyo",
+    padres: "Yaireliz\nMeléndez Arroyo",
     despues: "Un sueño hecho realidad..."
   },
 
@@ -255,8 +255,8 @@ body.esperando #fondo-fijo, body.esperando .invitacion { display: none; }   /* p
 /* ------------------------------------------------------------
    2. PORTADA
    ------------------------------------------------------------ */
-#portada { min-height: 100svh; aspect-ratio: 720 / 1290; background: linear-gradient(#f3cfc6, #e3aab0); }
-#portada .portada-img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 76% 30%; transform: scale(1.02); transform-origin: 45% 40%; }
+#portada { min-height: 100svh; width: 100%; aspect-ratio: auto; background: linear-gradient(#f3cfc6, #e3aab0); }
+#portada .portada-img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; transform: scale(1.02); transform-origin: 45% 40%; }
 #portada.visible .portada-img { animation: acerca 9s ease-out forwards; }
 @keyframes acerca { to { transform: scale(1); } }
 #portada .velo { position: absolute; inset: 0 0 auto; z-index: 1; height: 50cqw; background: linear-gradient(rgba(255, 244, 238, .45), transparent); }
@@ -279,16 +279,15 @@ body.esperando #fondo-fijo, body.esperando .invitacion { display: none; }   /* p
 #mensaje .fondo-jardin { position: absolute; inset: 0; z-index: 0; background: var(--img, linear-gradient(#f4d6cf, #e8bdb3)) 50% 0 / cover no-repeat;
   -webkit-mask-image: linear-gradient(transparent 0, #000 38cqw, #000 calc(100% - 34cqw), transparent);
           mask-image: linear-gradient(transparent 0, #000 38cqw, #000 calc(100% - 34cqw), transparent); }
-.oval { position: relative; z-index: 2; width: 106cqw; margin-left: -3cqw; }
+.oval { position: relative; z-index: 2; width: 100cqw; margin-left: 0; }
 .oval .relleno { position: absolute; z-index: 1; border-radius: 50%; background: radial-gradient(ellipse at 50% 45%, rgba(255, 252, 249, .97) 55%, rgba(250, 236, 230, .96) 100%); box-shadow: inset 0 0 5cqw rgba(214, 150, 140, .35); }
 .oval .marco-img { position: relative; z-index: 2; width: 100%; height: auto; filter: drop-shadow(0 10px 16px rgba(90, 30, 40, .3)); }
 .oval .texto::before { content: "Y"; position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); z-index: -1; font: 400 66cqw/1 var(--script); color: rgba(196, 120, 150, .13); pointer-events: none; }
-.oval .texto { position: absolute; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 3cqw 5.6cqw; }
-#mensaje-texto { white-space: pre-line; font-size: 4.6cqw !important; }
+.oval .texto { position: absolute; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 7cqw 3cqw 2cqw; }
+#mensaje-texto { white-space: pre-line; font-size: 4cqw !important; }
 .oval .texto p { font: 600 4.1cqw/1.4 var(--serif); font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; color: var(--texto); }
-.oval .texto .padres { margin-top: 2.6cqw; font: 400 9cqw/1.1 var(--script); color: var(--rosa-texto); }
-.oval .texto .despues { margin-top: 3cqw; white-space: nowrap; font: italic 600 4.3cqw/1.3 var(--serif); color: #a77a3c; letter-spacing: .01em; }
-.oval .texto .despues::before, .oval .texto .despues::after { content: '~'; display: inline-block; margin: 0 .5em; color: #c49a55; transform: scaleX(2.2); }
+.oval .texto .padres { margin-top: 2.2cqw; white-space: pre-line; font: 400 8cqw/1.15 var(--script); color: var(--rosa-texto); }
+.oval .texto .despues { margin-top: 3cqw; white-space: nowrap; font: italic 600 3.9cqw/1.3 var(--serif); color: #a77a3c; letter-spacing: .01em; }
 /* Sin imagen del marco: borde ovalado dorado con código */
 .oval.sin-marco { width: 86cqw; margin: 0 auto; aspect-ratio: 3 / 4.2; }
 .oval.sin-marco .relleno { inset: 0; border: 2.4cqw solid #d9a596; box-shadow: 0 0 0 1cqw #f3d2c4, 0 10px 24px rgba(90, 30, 40, .25); }
@@ -299,6 +298,7 @@ body.esperando #fondo-fijo, body.esperando .invitacion { display: none; }   /* p
    ------------------------------------------------------------ */
 [hidden] { display: none !important; }
 #cuando .tarjeta, #vestimenta .tarjeta { padding-top: 21cqw; }
+#recepcion, #vestimenta { padding-top: 22cqw; }
 .bloque { padding: 14cqw 0 0; }
 .tarjeta { position: relative; width: 86cqw; margin: 0 auto; padding: 13cqw 7cqw 14cqw; border-radius: 5cqw; background: var(--tarjeta); box-shadow: 0 12px 34px rgba(110, 40, 50, .18); }
 .tarjeta::before, .tarjeta::after { content: ""; position: absolute; z-index: 0; width: 34cqw; aspect-ratio: 420 / 324; background: var(--img-esquina) center / contain no-repeat; pointer-events: none; }
