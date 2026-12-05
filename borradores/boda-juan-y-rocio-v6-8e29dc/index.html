@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Juan & Rocío · Nuestra boda</title>
+<meta name="description" content="Juan & Rocío te invitan a su boda · 19 de diciembre de 2026 · Zurmi">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Juan & Rocío · Nuestra boda">
+<meta property="og:description" content="19 de diciembre de 2026 · Zurmi. Toca para abrir tu invitación ✨">
+<meta property="og:image" content="https://eleganciadeamor.com/borradores/boda-juan-y-rocio-v6-8e29dc/recursos/vista-previa.jpg">
+<meta property="og:image:secure_url" content="https://eleganciadeamor.com/borradores/boda-juan-y-rocio-v6-8e29dc/recursos/vista-previa.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Sello dorado J & R 19.12.2026 sobre fondo rojo vino con lucecitas">
+<meta property="og:url" content="https://eleganciadeamor.com/borradores/boda-juan-y-rocio-v6-8e29dc/">
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN DE LA INVITACIÓN · Boda Juan & Rocío (plantilla Oro Real en rojo vino)
+   ============================================================ */
+const CONFIG = {
+
+  // ---------- Novios ----------
+  noviosTexto: "Juan & Rocío",
+  noviosDespedida: "Juan y Rocío",
+
+  // ---------- Fecha y hora (hora de Ecuador, UTC-5) ----------
+  fecha: { anio: 2026, mes: 12, dia: 19, hora: 17, minuto: 0 },
+  zonaHoraria: -5,
+  fechaTexto: "19.12.2026",
+
+  // ---------- Pantalla de carga y cortinas ----------
+  carga: {
+    logo: "recursos/carga-logo.png",
+    texto: "Cargando",
+    esperarToque: true,
+    textoToque: "Toca para comenzar"
+  },
+
+  // ---------- Portada ----------
+  portada: {
+    video: "recursos/portada-video.mp4",
+    foto: "recursos/portada-foto.jpg",
+    desliza: "Desliza hacia abajo"
+  },
+
+  // ---------- Mensaje (frase de los novios, tal cual) ----------
+  mensaje: {
+    titulo: "Queridos familia\ny amigos",
+    texto1: "Más que invitarlos a nuestro enlace matrimonial, queremos que sean testigos de este Amor que crece, cambia y hoy decide celebrarse… con quienes forman parte de nuestra historia.",
+    adorno: "recursos/mensaje-adorno.png"
+  },
+
+  // ---------- Cuenta regresiva ----------
+  cuentaRegresiva: {
+    titulo: "Disfrutemos de este día en",
+    etiquetas: ["Días", "Horas", "Minutos", "Segundos"],
+    terminado: "¡Llegó el gran día!"
+  },
+
+  // ---------- Programa ----------
+  lugar: {
+    foto: "recursos/lugar-foto.webp",
+    adorno: "recursos/lugar-adorno.png",
+    titulo: "Programa del evento",
+    fecha: "Sábado 19 de diciembre de 2026",
+    eventos: [
+      { hora: "17:00", nombre: "Misa", lugar: "Iglesia Matriz de Zurmi", mapa: "https://www.google.com/maps/place/Iglesia/data=!4m7!3m6!1s0x91cb09d8e29cc671:0xc3911fe8561b591f!8m2!3d-4.1022466!4d-78.6656482!16s%2Fg%2F11n84wqzbd" },
+      { hora: "19:00", nombre: "Recepción", lugar: "Lugar por confirmar", mapa: "" }
+    ],
+    boton: "Cómo llegar"
+  },
+
+  // ---------- Vestimenta ----------
+  vestimenta: {
+    titulo: "Código de vestimenta",
+    texto: "Por confirmar",
+    foto: "recursos/vestimenta-foto.webp",
+    celebremos: "¡A celebrar!",
+    adorno: "recursos/celebrar-adorno.png"
+  },
+
+  // ---------- Frase (tal cual) ----------
+  frase: {
+    texto: "Este día no es solo una fecha en el calendario, es el reflejo de todo lo que fuimos, somos y elegimos ser… y nos encantaría que seas parte de él",
+    adorno: "recursos/detalles-adorno.png"
+  },
+
+  // ---------- Confirmación de asistencia ----------
+  confirmacion: {
+    foto: "recursos/confirmacion-foto.webp",
+    titulo: "Por favor confirma tu asistencia",
+    texto: "Tu presencia es nuestro mejor regalo. Confírmanos por WhatsApp:",
+    boton: "Confirmar asistencia",
+    whatsapp: "",            // muestra: sin número hasta la versión final
+    mensaje: "¡Hola! Confirmo mi asistencia a la boda de Juan & Rocío 💍"
+  },
+
+  // ---------- Mapa ----------
+  mapa: {
+    titulo: "La ubicación",
+    enlace: "https://maps.google.com/maps?q=-4.1022466,-78.6656482&hl=es&z=17&output=embed",
+    lugar: "Iglesia Matriz de Zurmi · Misa 17:00",
+    boton: "Abrir en Google Maps",
+    abrir: "https://www.google.com/maps/place/Iglesia/data=!4m7!3m6!1s0x91cb09d8e29cc671:0xc3911fe8561b591f!8m2!3d-4.1022466!4d-78.6656482!16s%2Fg%2F11n84wqzbd"
+  },
+
+  // ---------- Despedida ----------
+  despedida: {
+    frase: "Gracias por estar aquí, por acompañarnos y formar parte de un recuerdo que guardaremos para siempre.",
+    titulo: "Esperamos verte ahí",
+    corazon: "recursos/despedida-corazon.png"
+  },
+
+  // ---------- Música ----------
+  musica: "recursos/musica.mp3",   // I Get to Love You - Ruelle (la mandó la clienta)
+
+  // ---------- Modo muestra ----------
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" },   // al pagar: activa: false
+  credito: { texto: "Invitación hecha con amor por", marca: "Invitaciones de Amor", enlace: "https://eleganciadeamor.com/#nuestros-trabajos", boton: "Ver nuestros trabajos" }
+};
+</script>
+
+<style>
+@font-face { font-family: 'Qwitcher Grypen'; font-weight: 400; font-display: swap; src: url('recursos/fuente-qwitcher.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 400 700; font-display: swap; src: url('recursos/fuente-playfair.woff2') format('woff2'); }
+@font-face { font-family: 'Beau Rivage'; font-weight: 400; font-display: swap; src: url('recursos/fuente-beau-rivage.woff2') format('woff2'); }
+
+:root {
+  --vino: #230a10;           /* fondo rojo vino profundo (sale del video de portada) */
+  --vino-mapa: #2f0e17;
+  --vino-medio: #5e1626;     /* botones */
+  --oro: #e2cd96;
+  --crema: #f8f0ed;
+  --texto: #3b1520;          /* texto sobre las tarjetas claras */
+  --script: 'Qwitcher Grypen', cursive;
+  --serif: 'Playfair Display', Georgia, serif;
+  --numeros: 'Times New Roman', Times, serif;
+  --ancho: 440px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: var(--vino); color: var(--oro); font-family: var(--serif); font-size: 17px; line-height: 1.15; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.bloqueado { overflow: hidden; height: 100vh; }
+img { display: block; max-width: 100%; }
+
+.pagina { width: 100%; overflow-x: hidden; overflow-x: clip; }
+.invitacion { position: relative; width: 100%; max-width: var(--ancho); margin: 0 auto; }
+section { position: relative; }
+.pos { position: absolute; left: calc(50% - 220px + var(--x, 0px)); }
+.centrado { --x: 0px; width: 440px; text-align: center; }
+.script { font-family: var(--script); font-weight: 400; line-height: 1.15; }
+.tarjeta { background: var(--crema); border-radius: 10px; color: var(--texto); }
+.foto { background: no-repeat center / cover; border-radius: 10px; }
+
+.aparece { opacity: 0; transition: opacity 1s ease; }
+.aparece-izq { opacity: 0; transform: translateX(-100px); transition: opacity 1s ease, transform 1s ease; }
+.aparece-der { opacity: 0; transform: translateX(100px);  transition: opacity 1s ease, transform 1s ease; }
+.aparece-sub { opacity: 0; transform: translateY(100px);  transition: opacity 1s ease, transform 1s ease; }
+.aparece.visible, .aparece-izq.visible, .aparece-der.visible, .aparece-sub.visible { opacity: 1; transform: none; }
+
+/* botón dorado (Cómo llegar / Confirmar) */
+.boton-oro { display: inline-block; padding: 11px 26px; border-radius: 99px; background: linear-gradient(145deg, #f1dca5, #c9a45c); color: var(--vino); font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: .4px; text-decoration: none; box-shadow: 0 3px 10px rgba(35, 10, 16, .35); cursor: pointer; border: 0; }
+.tarjeta, .foto { max-width: calc(100vw - 20px); }
+.boton-vino { display: inline-block; padding: 12px 26px; border-radius: 99px; background: var(--vino-medio); color: #fbeee6; font-family: var(--serif); font-size: 15px; font-weight: 600; letter-spacing: .4px; text-decoration: none; cursor: pointer; border: 0; }
+
+/* 1. CARGA Y CORTINAS */
+#carga { position: fixed; inset: 0; z-index: 100; background: var(--vino); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .5s ease; }
+#carga.fuera { opacity: 0; pointer-events: none; }
+#carga .logo { width: 170px; height: 170px; background: no-repeat right center / 100%; margin-bottom: 18px; }
+#carga .texto { font-family: 'Beau Rivage', cursive; font-size: 29px; color: var(--oro); white-space: nowrap; position: relative; text-align: center; }
+#carga.listo { cursor: pointer; }
+#carga.listo .puntos { display: none; }
+#carga.listo .texto { animation: latido 1.6s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+#carga .puntos { position: absolute; left: 100%; top: 0; width: 1.5em; text-align: left; overflow: hidden; }
+#carga .puntos::before { content: ""; display: inline-block; animation: puntos 1.2s steps(4, end) infinite; white-space: nowrap; }
+@keyframes puntos { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } 100% { content: ""; } }
+#cortinas { position: fixed; inset: 0; z-index: 99; overflow: hidden; pointer-events: none; }
+#cortinas .cortina { position: absolute; top: -15vh; width: 94%; height: 120vh; background-size: cover; background-repeat: no-repeat; transition: transform 3s ease; }
+#cortinas .izquierda { left: 0; z-index: 2; background-image: url('recursos/cortina-izquierda.png'); background-position: right center; }
+#cortinas .derecha { right: 0; z-index: 1; background-image: url('recursos/cortina-derecha.png'); background-position: left center; }
+#cortinas.abiertas .izquierda { transform: translateX(-120%) rotate(10deg); }
+#cortinas.abiertas .derecha { transform: translateX(120%) rotate(-10deg); }
+
+/* 2. PORTADA */
+#portada { height: 811px; overflow: hidden; }
+#portada .video { --x: 0px; top: 0; width: 440px; height: 693px; overflow: hidden; }
+#portada .video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#portada .velo { --x: 0px; top: 0; width: 440px; height: 790px; opacity: .3; background: linear-gradient(to top, rgba(35, 10, 16, 1) 0%, rgba(35, 10, 16, 0) 100%); }
+#portada .degradado { --x: 0px; top: 650px; width: 440px; height: 161px; background: linear-gradient(to top, rgba(35, 10, 16, 1) 0%, rgba(30, 9, 13, 1) 50%, rgba(14, 4, 6, 0) 99%); }
+#portada .nombres { --x: 0px; top: 150px; width: 440px; font-size: 80px; color: var(--oro); text-align: center; white-space: nowrap; text-shadow: 0 2px 14px rgba(20, 4, 8, .55); }
+#portada .fecha { top: 240px; font-size: 30px; text-shadow: 0 2px 10px rgba(20, 4, 8, .6); }
+#portada .desliza { top: 438px; font-size: 35px; }
+#portada .chevron { --x: 207px; top: 478px; width: 25px; animation: chevron-baja 1.1s ease-in-out infinite; }
+@keyframes chevron-baja { 0%, 100% { transform: translateY(0); } 55% { transform: translateY(5px); } }
+
+/* 3. MENSAJE */
+#mensaje { padding: 30px 0 60px; }
+#mensaje .tarjeta { position: relative; left: auto; margin: 0 auto; width: 370px; padding: 36px 22px 44px; }
+#mensaje h2 { font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.2; margin: 0 0 22px; text-align: center; white-space: pre-line; }
+#mensaje p { font-size: 19px; line-height: 1.3; text-align: center; font-style: italic; padding: 0 5px; }
+#mensaje .adorno { --x: 297px; bottom: 6px; width: 203px; z-index: 2; }
+
+/* 4. CUENTA REGRESIVA */
+#cuenta { height: 210px; }
+#cuenta .titulo { top: 30px; font-size: 45px; }
+#cuenta #contador { --x: 0px; top: 102px; width: 440px; display: flex; justify-content: center; align-items: flex-start; gap: 6px; padding: 0 20px; }
+#cuenta .bloque { text-align: center; }
+#cuenta .numero { font-family: var(--numeros); font-size: 52px; line-height: 1.15; color: var(--oro); }
+#cuenta .etiqueta { font-size: 18px; margin-top: 8px; color: var(--oro); }
+#cuenta .separador { font-family: var(--numeros); font-size: 52px; line-height: 1; margin-top: 4px; color: var(--oro); }
+#cuenta .terminado { font-family: var(--script); font-size: 40px; color: var(--oro); }
+
+/* 5. PROGRAMA */
+#lugar { padding: 94px 0 50px; }
+#lugar .adorno { --x: -88px; top: 6px; width: 193px; transform: rotate(-1deg); z-index: 2; }
+#lugar .foto { position: relative; left: auto; margin: 0 auto; width: 370px; height: 254px; border-radius: 0; }
+#lugar .tarjeta { position: relative; left: auto; margin: -43px auto 0; width: 370px; padding: 70px 30px 38px; }
+#lugar h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 0 0 14px 4px; white-space: nowrap; }
+#lugar .fechadia { font-size: 18px; margin: 0 0 22px 4px; font-style: italic; }
+#lugar .evento { padding: 0 0 24px 4px; }
+#lugar .evento + .evento { border-top: 1px solid rgba(94, 22, 38, .18); padding-top: 22px; }
+#lugar .evento .linea { font-size: 20px; line-height: 1.4; }
+#lugar .evento .hora { font-weight: 600; }
+#lugar .evento .lugar-evento { display: block; font-size: 16px; line-height: 1.5; padding-left: 64px; }
+#lugar .evento .boton-vino { margin: 12px 0 0 64px; font-size: 14px; padding: 9px 20px; }
+
+/* 6. VESTIMENTA + FRASE */
+#vestimenta { padding: 30px 0 60px; }
+#vestimenta .titulo { position: relative; left: auto; text-align: center; font-size: 26px; color: #f9f1ed; }
+#vestimenta .texto { position: relative; left: auto; text-align: center; color: #f9f1ed; font-size: 19px; font-style: italic; margin-top: 14px; }
+#vestimenta .foto-v { position: relative; left: auto; margin: 26px auto 0; width: 353px; height: 240px; }
+#vestimenta .celebrar { position: relative; height: 150px; }
+#vestimenta .celebremos { --x: 46px; top: 46px; width: 260px; font-size: 52px; color: var(--oro); }
+#vestimenta .celebrar-adorno { --x: 274px; top: 0; width: 214px; }
+#vestimenta .tarjeta { position: relative; left: auto; margin: 0 auto; width: 370px; padding: 38px 28px 46px; }
+#vestimenta .tarjeta p { font-size: 19px; line-height: 1.32; text-align: center; font-style: italic; }
+#vestimenta .detalles-adorno { --x: -47px; bottom: -6px; width: 186px; z-index: 2; }
+
+/* 7. CONFIRMACIÓN */
+#confirmacion { padding: 18px 0 50px; }
+#confirmacion .foto { position: relative; left: auto; margin: 0 auto; width: 371px; height: 258px; border-radius: 0; }
+#confirmacion .tarjeta { position: relative; left: auto; margin: -29px auto 0; width: 370px; padding: 64px 36px 46px; text-align: center; }
+#confirmacion h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; width: 240px; margin: 0 auto 22px; }
+#confirmacion p { font-size: 17px; line-height: 1.35; margin-bottom: 24px; }
+
+/* 8. MAPA */
+#mapa-titulo { height: 100px; }
+#mapa-titulo .titulo { top: 29px; font-size: 45px; }
+#mapa { background: var(--vino-mapa); }
+#mapa iframe { width: 100%; height: 360px; border: 0; display: block; }
+#mapa .pie { text-align: center; padding: 18px 16px 24px; }
+#mapa .pie .lugar { font-size: 17px; margin-bottom: 14px; color: #f6e7d7; }
+
+/* 9. DESPEDIDA */
+#despedida { padding: 46px 0 30px; text-align: center; }
+#despedida .frase { width: 340px; margin: 0 auto 26px; font-size: 19px; line-height: 1.32; font-style: italic; color: #f6e7d7; }
+#despedida .titulo { font-family: var(--script); font-size: 46px; }
+#despedida .nombres { font-size: 27px; margin-top: 8px; }
+#despedida .corazon { width: 38px; margin: 22px auto 0; }
+
+/* música, aviso, pie, marca de agua */
+#musica-boton { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; z-index: 150; background: var(--oro); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transition: opacity .4s; }
+#musica-boton.visible { opacity: 1; visibility: visible; }
+#musica-boton svg { width: 26px; height: 26px; fill: var(--vino); }
+#musica-boton .play { display: none; }
+#musica-boton.pausado .play { display: block; }
+#musica-boton.pausado .pausa { display: none; }
+#aviso { position: fixed; left: 50%; bottom: 92px; translate: -50% 0; z-index: 160; padding: .8em 1.4em; border-radius: 99px; background: rgba(94, 22, 38, .95); color: #fbeee6; font-family: var(--serif); font-size: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; }
+#aviso.ver { opacity: 1; }
+footer { padding: 26px 16px 90px; text-align: center; font-size: 15px; color: rgba(246, 231, 215, .8); }
+footer a { color: var(--oro); text-decoration: none; }
+#marca-agua { position: fixed; inset: 0; z-index: 140; pointer-events: none; background: var(--marca) 0 0 / 260px 200px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: none; }
+@media print { body.muestra > * { display: none !important; } }
+</style>
+</head>
+
+<body class="bloqueado">
+
+<div id="carga">
+  <div class="logo" id="carga-logo"></div>
+  <div class="texto"><span id="carga-texto"></span><span class="puntos"></span></div>
+</div>
+<div id="cortinas">
+  <div class="cortina izquierda"></div>
+  <div class="cortina derecha"></div>
+</div>
+
+<div class="pagina">
+<div class="invitacion">
+
+  <section id="portada">
+    <div class="pos video"><video id="video-portada" autoplay muted loop playsinline preload="auto"></video></div>
+    <div class="pos velo"></div>
+    <div class="pos degradado"></div>
+    <div class="pos nombres script aparece" id="portada-nombres"></div>
+    <div class="pos centrado fecha aparece" id="portada-fecha" style="transition-delay:.2s"></div>
+    <div class="pos centrado desliza script" id="portada-desliza"></div>
+    <svg class="pos chevron" viewBox="0 0 25 15.86"><path d="M1 1l11.5 13L24 1" fill="none" stroke="#e2cd96" stroke-width="1" stroke-linecap="round"/></svg>
+  </section>
+
+  <section id="mensaje">
+    <div class="tarjeta aparece">
+      <h2 id="mensaje-titulo"></h2>
+      <p id="mensaje-texto-1"></p>
+    </div>
+    <img class="pos adorno aparece-izq" id="mensaje-adorno" alt="">
+  </section>
+
+  <section id="cuenta">
+    <div class="pos centrado titulo script" id="cuenta-titulo"></div>
+    <div class="pos" id="contador">
+      <div class="bloque"><div class="numero" id="dias">00</div><div class="etiqueta" id="etq-dias"></div></div>
+      <div class="separador">:</div>
+      <div class="bloque"><div class="numero" id="horas">00</div><div class="etiqueta" id="etq-horas"></div></div>
+      <div class="separador">:</div>
+      <div class="bloque"><div class="numero" id="minutos">00</div><div class="etiqueta" id="etq-minutos"></div></div>
+      <div class="separador">:</div>
+      <div class="bloque"><div class="numero" id="segundos">00</div><div class="etiqueta" id="etq-segundos"></div></div>
+    </div>
+  </section>
+
+  <section id="lugar">
+    <img class="pos adorno aparece-der" id="lugar-adorno" alt="">
+    <div class="foto" id="lugar-foto" role="img" aria-label="Ilustración de los novios caminando hacia la iglesia"></div>
+    <div class="tarjeta">
+      <h2 id="lugar-titulo"></h2>
+      <div class="fechadia" id="lugar-fecha"></div>
+      <div id="lugar-eventos"></div>
+    </div>
+  </section>
+
+  <section id="vestimenta">
+    <div class="titulo" id="vestimenta-titulo"></div>
+    <div class="texto" id="vestimenta-texto"></div>
+    <div class="foto foto-v aparece" id="vestimenta-foto" role="img" aria-label="Ilustración de invitados elegantes"></div>
+    <div class="celebrar">
+      <div class="pos celebremos script" id="vestimenta-celebremos"></div>
+      <img class="pos celebrar-adorno aparece-izq" id="vestimenta-adorno" alt="">
+    </div>
+    <div class="tarjeta aparece">
+      <p id="frase-texto"></p>
+    </div>
+    <img class="pos detalles-adorno aparece-der" id="frase-adorno" alt="">
+  </section>
+
+  <section id="confirmacion">
+    <div class="foto" id="confirmacion-foto" role="img" aria-label="Ilustración del primer baile de los novios"></div>
+    <div class="tarjeta">
+      <h2 id="confirmacion-titulo"></h2>
+      <p id="confirmacion-texto"></p>
+      <a class="boton-vino" id="confirmacion-boton"></a>
+    </div>
+  </section>
+
+  <section id="mapa-titulo">
+    <div class="pos centrado titulo script" id="mapa-titulo-texto"></div>
+  </section>
+  <section id="mapa">
+    <iframe id="mapa-iframe" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe>
+    <div class="pie"><div class="lugar" id="mapa-lugar"></div><a class="boton-oro" id="mapa-abrir" target="_blank" rel="noopener"></a></div>
+  </section>
+
+  <section id="despedida">
+    <p class="frase aparece" id="despedida-frase"></p>
+    <div class="titulo aparece" id="despedida-titulo"></div>
+    <div class="nombres aparece" id="despedida-nombres" style="transition-delay:.2s"></div>
+    <img class="corazon aparece" id="despedida-corazon" alt="" style="transition-delay:.4s">
+  </section>
+
+  <footer id="credito"></footer>
+
+</div>
+</div>
+
+<audio id="musica" loop preload="auto"></audio>
+<div id="musica-boton" class="pausado" aria-label="Música">
+  <svg class="pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  <svg class="play" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+</div>
+<div id="aviso"></div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const C = CONFIG;
+
+  $('carga-logo').style.backgroundImage = 'url("' + C.carga.logo + '")';
+  $('carga-texto').textContent = C.carga.texto;
+
+  $('video-portada').src = C.portada.video;
+  $('video-portada').poster = C.portada.foto;
+  $('portada-nombres').textContent = C.noviosTexto;
+  $('portada-fecha').textContent = C.fechaTexto;
+  $('portada-desliza').textContent = C.portada.desliza;
+
+  $('mensaje-titulo').textContent = C.mensaje.titulo;
+  $('mensaje-texto-1').textContent = C.mensaje.texto1;
+  $('mensaje-adorno').src = C.mensaje.adorno;
+
+  $('cuenta-titulo').textContent = C.cuentaRegresiva.titulo;
+  ['dias', 'horas', 'minutos', 'segundos'].forEach((k, i) => { $('etq-' + k).textContent = C.cuentaRegresiva.etiquetas[i]; });
+
+  $('lugar-adorno').src = C.lugar.adorno;
+  $('lugar-foto').style.backgroundImage = 'url("' + C.lugar.foto + '")';
+  $('lugar-titulo').textContent = C.lugar.titulo;
+  $('lugar-fecha').textContent = C.lugar.fecha;
+  C.lugar.eventos.forEach((ev, i) => {
+    const e = document.createElement('div'); e.className = 'evento aparece'; e.style.transitionDelay = (i * .1) + 's';
+    const l = document.createElement('div'); l.className = 'linea';
+    const h = document.createElement('span'); h.className = 'hora'; h.textContent = ev.hora; l.appendChild(h);
+    l.appendChild(document.createTextNode(' - ' + ev.nombre)); e.appendChild(l);
+    const s = document.createElement('span'); s.className = 'lugar-evento'; s.textContent = ev.lugar; e.appendChild(s);
+    if (ev.mapa) { const a = document.createElement('a'); a.className = 'boton-vino'; a.href = ev.mapa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = C.lugar.boton; e.appendChild(a); }
+    $('lugar-eventos').appendChild(e);
+  });
+
+  const v = C.vestimenta;
+  $('vestimenta-titulo').textContent = v.titulo;
+  $('vestimenta-texto').textContent = v.texto;
+  $('vestimenta-foto').style.backgroundImage = 'url("' + v.foto + '")';
+  $('vestimenta-celebremos').textContent = v.celebremos;
+  $('vestimenta-adorno').src = v.adorno;
+  $('frase-texto').textContent = C.frase.texto;
+  $('frase-adorno').src = C.frase.adorno;
+
+  $('confirmacion-foto').style.backgroundImage = 'url("' + C.confirmacion.foto + '")';
+  $('confirmacion-titulo').textContent = C.confirmacion.titulo;
+  $('confirmacion-texto').textContent = C.confirmacion.texto;
+  $('confirmacion-boton').textContent = C.confirmacion.boton;
+
+  $('mapa-titulo-texto').textContent = C.mapa.titulo;
+  $('mapa-iframe').src = C.mapa.enlace;
+  $('mapa-lugar').textContent = C.mapa.lugar;
+  $('mapa-abrir').href = C.mapa.abrir; $('mapa-abrir').textContent = C.mapa.boton;   // el mapa SÍ funciona en la muestra
+
+  $('despedida-frase').textContent = C.despedida.frase;
+  $('despedida-titulo').textContent = C.despedida.titulo;
+  $('despedida-nombres').textContent = C.noviosDespedida;
+  $('despedida-corazon').src = C.despedida.corazon;
+
+  const cr = C.credito;
+  $('credito').innerHTML = cr.texto + '<br><a href="' + cr.enlace + '" target="_blank" rel="noopener">' + cr.marca + ' · ' + cr.boton + ' ›</a>';
+
+  /* WhatsApp: solo se activa en la versión final pagada */
+  const aviso = $('aviso'); aviso.textContent = C.muestra.aviso; let tA;
+  const mostrarAviso = e => { e.preventDefault(); aviso.classList.add('ver'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ver'), 2200); };
+  const boton = $('confirmacion-boton');
+  if (C.confirmacion.whatsapp && !C.muestra.activa) boton.href = 'https://wa.me/' + C.confirmacion.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.confirmacion.mensaje);
+  else { boton.removeAttribute('href'); boton.addEventListener('click', mostrarAviso); }
+
+  /* marca de agua (antes del pago); ?sinmarca solo la quita para revisar */
+  if (C.muestra.activa && !location.search.includes('sinmarca')) {
+    document.body.classList.add('muestra');
+    const t = C.muestra.texto;
+    const fila = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' letter-spacing='2.5' fill='rgba(255,240,225,.32)' stroke='rgba(20,4,8,.35)' stroke-width='.5'>" + t + "</text>";
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><g transform='rotate(-28 130 100)'>" + fila(130, 70) + fila(0, 160) + fila(260, 160) + "</g></svg>";
+    const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden', 'true');
+    capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    document.body.appendChild(capa);
+    ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+    document.addEventListener('keydown', e => { const k = (e.key || '').toLowerCase(), m = e.ctrlKey || e.metaKey;
+      if (e.key === 'F12' || (m && ['s', 'u', 'p', 'c', 'a'].includes(k)) || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) e.preventDefault(); });
+  }
+
+  /* Música */
+  const musica = $('musica');
+  const musicaBoton = $('musica-boton');
+  if (C.musica) musica.src = C.musica;
+  function reproducirMusica() {
+    if (!C.musica) return;
+    const intento = musica.play();
+    if (intento && intento.then) intento.then(() => musicaBoton.classList.remove('pausado')).catch(() => musicaBoton.classList.add('pausado'));
+  }
+  function arranqueConToque() { if (comenzado && musica.paused && !musica.dataset.pausadoPorUsuario) reproducirMusica(); }
+  document.addEventListener('touchend', arranqueConToque, { passive: true });
+  document.addEventListener('click', arranqueConToque);
+  musicaBoton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (musica.paused) { delete musica.dataset.pausadoPorUsuario; reproducirMusica(); }
+    else { musica.pause(); musica.dataset.pausadoPorUsuario = '1'; musicaBoton.classList.add('pausado'); }
+  });
+
+  /* Carga (2,2 s) → toque → cortinas */
+  let comenzado = false;
+  function comenzar() {
+    if (comenzado) return; comenzado = true;
+    musica.currentTime = 0;
+    reproducirMusica();
+    $('carga').classList.add('fuera');
+    setTimeout(() => { $('carga').remove(); document.body.classList.remove('bloqueado'); }, 500);
+    setTimeout(() => { $('cortinas').classList.add('abiertas'); if (musica.paused) reproducirMusica(); }, 1000);
+    setTimeout(() => { $('cortinas').remove(); if (C.musica) musicaBoton.classList.add('visible'); }, 4200);
+    setTimeout(() => document.querySelectorAll('#portada .aparece').forEach(e => e.classList.add('visible')), 1200);
+  }
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (C.carga.esperarToque && C.musica) {
+        $('carga-texto').textContent = C.carga.textoToque;
+        $('carga').classList.add('listo');
+        $('carga').addEventListener('click', comenzar);
+        $('carga').addEventListener('touchend', (e) => { e.preventDefault(); comenzar(); }, { passive: false });
+      } else comenzar();
+    }, 2200);
+  });
+  $('video-portada').play().catch(() => {});
+
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.aparece, .aparece-izq, .aparece-der, .aparece-sub').forEach(el => { if (!el.closest('#portada')) observador.observe(el); });
+
+  /* Cuenta regresiva con la hora de Ecuador (no la del celular) */
+  const fe = C.fecha;
+  const fechaEvento = Date.UTC(fe.anio, fe.mes - 1, fe.dia, fe.hora - C.zonaHoraria, fe.minuto, 0);
+  function actualizarCuenta() {
+    const resta = fechaEvento - Date.now();
+    if (resta <= 0) { $('contador').innerHTML = '<div class="terminado">' + C.cuentaRegresiva.terminado + '</div>'; clearInterval(reloj); return; }
+    const p = (n) => String(n).padStart(2, '0');
+    $('dias').textContent = p(Math.floor(resta / 86400000));
+    $('horas').textContent = p(Math.floor(resta % 86400000 / 3600000));
+    $('minutos').textContent = p(Math.floor(resta % 3600000 / 60000));
+    $('segundos').textContent = p(Math.floor(resta % 60000 / 1000));
+  }
+  const reloj = setInterval(actualizarCuenta, 1000); actualizarCuenta();
+})();
+</script>
+</body>
+</html>
