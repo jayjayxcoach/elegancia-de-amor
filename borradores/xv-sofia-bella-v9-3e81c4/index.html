@@ -92,9 +92,9 @@ a { color: inherit; text-decoration: none; }
 #portada { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; background: url('recursos/portada.webp?v=9') center / cover no-repeat; }
 #portada .arriba { position: absolute; left: 0; right: 0; top: 6.5%; text-align: center; }
 /* v9: capa del centro (entre el fondo y el texto). recursos/centro.png, PNG transparente 1000x1020, pies abajo al centro */
-#pt-centro { position: absolute; left: 0; top: 13%; width: 100%; height: 57%; object-fit: contain; object-position: center bottom; z-index: 0; pointer-events: none; }
+#pt-centro { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
 #portada .arriba { z-index: 1; }
-#portada .abajo { position: absolute; left: 0; right: 0; top: 70%; text-align: center; }
+#portada .abajo { position: absolute; left: 0; right: 0; top: 76.5%; text-align: center; }
 #portada .abajo::before { content: ""; position: absolute; left: 6cqw; right: 6cqw; top: -4cqw; bottom: -5cqw; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(var(--sombra), .55), rgba(var(--sombra), .25) 60%, transparent); }
 #portada .abajo { z-index: 1; isolation: isolate; }
@@ -212,7 +212,7 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
 <div class="inv">
   <!-- portada: ella de espaldas, con su vestido, frente al castillo -->
   <section id="portada">
-    <img id="pt-centro" src="recursos/centro.png?v=10" alt="" aria-hidden="true">
+    <img id="pt-centro" src="recursos/centro.png?v=11" alt="" aria-hidden="true">
     <div class="arriba"><p class="pt-xv pt-anim">Mis XV Años</p></div>
     <div class="abajo"><h1 class="script pt-anim" id="pt-nombre" style="--tam: 16cqw"></h1><p class="pt-fecha pt-anim" id="pt-fecha"></p></div>
   </section>
