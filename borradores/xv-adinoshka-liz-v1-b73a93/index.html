@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>Mis XV Años · Adinoshka Liz</title>
+<meta name="theme-color" content="#3b2860">
+<meta name="description" content="Estás invitado a mis XV años. Toca el sello de la mariposa para abrir tu invitación 🦋">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Mis XV Años · Adinoshka Liz">
+<meta property="og:description" content="Estás invitado a mis XV años. Toca el sello de la mariposa para abrir tu invitación 🦋">
+<meta property="og:url" content="https://eleganciadeamor.com/borradores/xv-adinoshka-liz-v1-b73a93/">
+<meta property="og:image" content="https://eleganciadeamor.com/borradores/xv-adinoshka-liz-v1-b73a93/recursos/vista-previa.jpg?v=1">
+<meta property="og:image:secure_url" content="https://eleganciadeamor.com/borradores/xv-adinoshka-liz-v1-b73a93/recursos/vista-previa.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Sobre blanco perla con sello lila de mariposa plateada entre flores lilas: XV años de Adinoshka Liz">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://eleganciadeamor.com/borradores/xv-adinoshka-liz-v1-b73a93/recursos/vista-previa.jpg?v=1">
+<link rel="icon" href="recursos/vista-previa.jpg">
+<link rel="preload" href="recursos/sobre.webp" as="image" fetchpriority="high">
+<link rel="preload" href="recursos/t1.webp" as="image">
+
+<!--
+  XV AÑOS · Adinoshka Liz Ayala Clemente · "Jardín de mariposas" (03A, ilustración contada como cuento)
+  Lila, blanco y plateado. UN SOLO DIBUJO de arriba abajo: tramos t1..t8 que se funden. Se abre tocando el sello.
+  CÓMO EDITAR: cambia solo lo que está entre comillas en el CONFIG. ?directo = sin el sobre · ?sinmarca = sin marca de agua.
+-->
+
+<script>
+const CONFIG = {
+  nombre: "Adinoshka Liz",
+  fecha: { anio: 2027, mes: 2, dia: 20, hora: 19, minuto: 0, zona: -4 },   // Puerto Rico UTC-4 · sábado 20-feb-2027 · HORA POR CONFIRMAR (cuenta hasta las 7:00 p. m.)
+  fechaTexto: "Sábado 20 de febrero de 2027",
+  fechaGrande: { semana: "Sábado", dia: "20", mes: "Febrero", anio: "2027" },
+  espejo: {
+    titulo: "Érase una vez",
+    texto: "una pequeña oruga que soñaba con volar. Hoy, a mis quince años, despliego mis alas de mariposa y quiero que vueles conmigo en este día tan especial."
+  },
+  bendicion: ["Con la bendición de Dios", "y el amor de mi familia"],
+  padres: "",        // por confirmar
+  padrinos: "",      // por confirmar
+  honor: { arriba: "Tengo el honor de invitarte a celebrar mis", grande: "XV Años" },
+  reloj: "Falta poco",
+  fiesta: { titulo: "Mi fiesta", hora: "", lugar: "", direccion: "Puerto Rico", enlace: "" },   // hora y lugar por confirmar
+  vestimenta: { titulo: "Vestimenta", estilo: "", nota: "" },                                  // por confirmar
+  confirmacion: {
+    titulo: "Confirma tu asistencia",
+    texto: "Tu compañía hará que mi noche vuele aún más alto.",
+    boton: "Confirmar por WhatsApp",
+    whatsapp: "",            // muestra: sin número; se activa en la versión final
+    mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Adinoshka Liz 🦋"
+  },
+  cierre: { titulo: "Te espero", frase: "Gracias por ser parte de mi cuento de mariposas" },
+  credito: { texto: "Página hecha con amor por", marca: "Invitaciones de Amor", boton: "Ver nuestros trabajos", enlace: "https://eleganciadeamor.com/#nuestros-trabajos" },
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" },
+  musica: "recursos/musica.mp3?v=1"     // "Claro de luna" (Debussy), dominio público · canción por confirmar
+};
+</script>
+
+<style>
+@font-face { font-family: "Great Vibes"; src: url(recursos/fuente-great-vibes.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Cinzel"; src: url(recursos/fuente-cinzel-600.woff2) format("woff2"); font-weight: 600 700; font-display: block; }
+@font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500-italica.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+
+:root { --lila: #4a2a78; --lila2: #7a5aa8; --oro: #b8bcc8; --champana: #eef0f6; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #2a1d45; }
+body { font-family: "Cormorant", Georgia, serif; color: var(--lila); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.cerrada { overflow: hidden; height: 100svh; }
+
+/* ---------- El dibujo largo (tramos que se funden) ---------- */
+#escena { position: relative; width: 100%; max-width: 480px; margin: 0 auto; container-type: inline-size; overflow: hidden; background: #2a1d45; }
+.tramo { position: relative; width: 100%; aspect-ratio: 768 / 1376; }
+.tramo > img:first-of-type { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tramo + .tramo { margin-top: calc(-1 * var(--funde, 22cqw)); }
+.tramo + .tramo > img:first-of-type { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--funde, 22cqw)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--funde, 22cqw)); }
+.zona { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 3; }
+.cinzel { font-family: "Cinzel", serif; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.script { font-family: "Great Vibes", cursive; font-weight: 400; line-height: 1.05; padding-top: .15em; }
+.lila-claro { color: #4a2a78; text-shadow: 0 0 .5cqw #fff, 0 0 1.4cqw rgba(255,255,255,.95), 0 0 2.8cqw rgba(255,255,255,.75); }
+.oro { display: inline-block; padding: .18em .45em .05em; margin: 0 -.45em; background: linear-gradient(180deg, #ffffff, #e9ebf2 30%, #a7abba 55%, #f7f8fc 80%, #9a9eae); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 1.2cqw rgba(235,225,255,.6)) drop-shadow(0 .3cqw .5cqw rgba(40,20,70,.8)); }
+.blanco { color: #fff8e6; text-shadow: 0 .2cqw .5cqw rgba(40,20,70,.85), 0 0 1.6cqw rgba(40,20,70,.55); }
+.pend { font-style: italic; font-weight: 500; opacity: .9; }
+.divisor { width: 30cqw; height: 2cqw; margin: .6cqw auto; background:
+  radial-gradient(circle, var(--oro) 45%, transparent 50%) 50% 50% / 1.8cqw 1.8cqw no-repeat,
+  linear-gradient(90deg, transparent, #c9ccd8 42%, transparent 42% 58%, #c9ccd8 58%, transparent) 50% 50% / 100% .3cqw no-repeat; }
+.boton { display: inline-block; margin-top: 1.6cqw; padding: 2cqw 5.5cqw; border-radius: 10cqw; font-family: "Cinzel", serif; font-weight: 600; font-size: 3.1cqw; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  color: #4a2a78; background: linear-gradient(180deg, #ffffff, #d9dce6 45%, #a9adbb); border: .3cqw solid #ffffff; box-shadow: 0 .8cqw 2.4cqw rgba(50,28,90,.35), inset 0 0 0 .3cqw rgba(255,255,255,.4); }
+
+.guirnalda { position: absolute; left: -3%; width: 106%; height: auto; z-index: 3; pointer-events: none; filter: drop-shadow(0 .6cqw 1cqw rgba(50,28,90,.22)); }
+.guirnalda.volteada { transform: scaleX(-1); }
+/* zonas: se llenan desde armar.py */
+#z-portada { left: 4%; width: 92%; top: 5%; height: 30%; gap: .4cqw; }
+#p-mis { font-size: 4.6cqw; letter-spacing: .3em; }
+#p-nombre { font-size: 17cqw; line-height: .95; text-wrap: balance; }
+#p-fecha { font-size: 4.2cqw; letter-spacing: .18em; }
+#z-espejo { left: 31%; width: 38%; top: 35%; height: 27%; gap: .8cqw; }
+#z-espejo h2 { font-size: 8.4cqw; }
+#z-espejo p { font-size: 3.55cqw; line-height: 1.22; font-style: italic; font-weight: 600; color: #4a2a78; text-wrap: balance; }
+#z-estandarte { left: 30%; width: 40%; top: 22%; height: 30%; gap: .4cqw; }
+#z-estandarte .script { font-size: 5.6cqw; color: #4a2a78; line-height: 1.02; text-wrap: balance; }
+#z-estandarte h3 { font-size: 2.9cqw; color: #7a5aa8; margin-top: .6cqw; }
+#z-estandarte #padres, #z-estandarte #padrinos { font-size: 4cqw; color: #4a2a78; font-weight: 600; }
+#z-honor { left: 8%; width: 84%; top: 61%; height: 17%; gap: 0; }
+#z-honor #honor-arriba { font-size: 4.8cqw; font-style: italic; font-weight: 600; line-height: 1.25; max-width: 70cqw; text-wrap: balance; }
+#z-honor h2 { font-size: 15cqw; }
+#z-fecha { left: 10%; width: 80%; top: 63%; height: 25%; gap: .2cqw; }
+#z-fecha h3 { font-size: 9cqw; }
+#z-fecha .fila-fecha { display: flex; align-items: center; gap: 3cqw; }
+#z-fecha .fila-fecha span { font-size: 4cqw; color: #4a2a78; padding: .6cqw 0; border-top: .3cqw solid #b8bcc8; border-bottom: .3cqw solid #b8bcc8; min-width: 19cqw; text-shadow: 0 0 1cqw #fff, 0 0 2cqw #fff; }
+#z-fecha b { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 17cqw; line-height: 1; color: #5b2f98; padding-top: .12em; text-shadow: 0 0 1cqw #fff, 0 0 2.4cqw #fff; }
+#z-fecha #ff-anio { font-size: 4.4cqw; color: #4a2a78; letter-spacing: .3em; text-shadow: 0 0 1cqw #fff, 0 0 2cqw #fff; }
+#z-reloj { left: 6%; width: 88%; top: 6%; height: 14%; gap: .2cqw; }
+#z-reloj span { font-size: 13cqw; line-height: 1.05; }
+#z-reloj p { font-size: 4cqw; font-style: italic; font-weight: 600; }
+#z-cuenta { left: 6%; width: 88%; top: 71%; height: 10%; flex-direction: row; gap: 2.4cqw; }
+#z-fiesta { left: 10%; width: 80%; top: 66%; height: 22%; gap: .4cqw; }
+#z-fiesta h2 { font-size: 15cqw; }
+#z-fiesta p { font-size: 4.6cqw; font-weight: 600; color: #4a2a78; line-height: 1.15; text-wrap: balance; text-shadow: 0 0 1cqw #fff, 0 0 2cqw #fff; }
+#z-fiesta #fiesta-lugar { font-family: "Cinzel", serif; font-size: 4cqw; letter-spacing: .06em; }
+#z-confirma { left: 20%; width: 60%; top: 12%; height: 22%; gap: .8cqw; }
+#z-confirma h2 { font-size: 10.5cqw; text-wrap: balance; line-height: 1.1; }
+#z-confirma p { font-size: 4.6cqw; font-style: italic; font-weight: 600; text-wrap: balance; }
+#z-confirma .boton { font-size: 2.9cqw; padding: 2.2cqw 4.4cqw; }
+#z-vestimenta { left: 54%; width: 42%; top: 33%; height: 12%; gap: .2cqw; }
+#z-vestimenta h3 { font-size: 3.8cqw; }
+#z-vestimenta .script { font-size: 8cqw; }
+#z-vestimenta .pend { font-family: "Cormorant", serif; font-size: 4.8cqw; font-weight: 600; color: #fff; text-shadow: 0 .2cqw .5cqw rgba(40,20,70,.85); }
+#z-vestimenta p { font-size: 3.4cqw; font-style: italic; }
+#z-cierre { left: 8%; width: 84%; top: 29%; height: 15%; gap: 0; }
+#z-cierre #cierre-titulo { font-size: 11cqw; line-height: 1; }
+#z-cierre .nombre-cierre { font-size: 11cqw; line-height: 1.05; }
+#z-cierre p { font-size: 4cqw; font-style: italic; font-weight: 600; margin-top: .6cqw; text-wrap: balance; }
+
+.caja { min-width: 15.5cqw; padding: 1.4cqw 1cqw 1cqw; border-radius: 2.4cqw; background: rgba(252,250,255,.8); border: .3cqw solid rgba(212,215,226,.9); box-shadow: 0 .6cqw 2cqw rgba(50,28,90,.22); }
+.caja b { display: block; font-family: "Cinzel", serif; font-size: 6.4cqw; font-weight: 600; color: var(--lila); line-height: 1.05; }
+.caja small { display: block; font-family: "Cinzel", serif; font-size: 2.3cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--lila2); }
+
+.aparece { opacity: 0; transform: translateY(3cqw); transition: opacity 1.2s ease, transform 1.2s ease; }
+.aparece.visto { opacity: 1; transform: none; }
+
+/* ---------- Vida: mariposas, destellos, polvo mágico que sube ---------- */
+#capa-vida { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mariposa { position: absolute; width: 8cqw; aspect-ratio: 360/255; pointer-events: none; will-change: transform; perspective: 30cqw; }
+.mariposa i { position: absolute; inset: 0; background: center / contain no-repeat; }
+.mariposa .ai { clip-path: inset(0 50% 0 0); animation: alaI var(--vel, .32s) ease-in-out infinite alternate; }
+.mariposa .ad { clip-path: inset(0 0 0 50%); animation: alaD var(--vel, .32s) ease-in-out infinite alternate; }
+@keyframes alaI { to { transform: rotateY(68deg); } }
+@keyframes alaD { to { transform: rotateY(-68deg); } }
+.destello { position: absolute; width: 1.4cqw; height: 1.4cqw; background: radial-gradient(circle, #fff 0 18%, rgba(235,228,255,.8) 30%, transparent 70%); animation: titila 3s ease-in-out infinite; }
+@keyframes titila { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
+.linterna { position: absolute; width: 2.6cqw; height: 3.4cqw; border-radius: 30% 30% 40% 40%; border-radius: 50%; background: radial-gradient(circle, #fff 0 15%, #efe6ff 32%, rgba(190,170,230,.7) 55%, transparent 72%);
+  box-shadow: 0 0 2cqw .6cqw rgba(220,210,255,.5); animation: sube var(--d, 18s) linear infinite; opacity: 0; }
+@keyframes sube { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .95; } 85% { opacity: .9; } 100% { transform: translate(var(--x, 3cqw), -60cqw); opacity: 0; } }
+
+/* ---------- Sobre (objeto, se abre tocando el sello) ---------- */
+#sobre { position: fixed; inset: 0; z-index: 50; cursor: pointer; background: #e9e2f3; overflow: hidden; }
+#sobre .img { position: absolute; inset: 0; background: url(recursos/sobre.webp) center / cover; transition: transform 2.2s cubic-bezier(.6,0,.3,1), opacity 1.2s ease 1.3s, filter 1.6s ease; }
+#sobre video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+#sobre.video video { opacity: 1; }
+#sobre.abierto { pointer-events: none; }
+#sobre.abierto .img { transform: scale(1.9); filter: brightness(1.6) blur(2px); opacity: 0; }
+#sobre.abierto video { opacity: 0; transition: opacity 1.2s ease; }
+#sobre .sello-brillo { position: absolute; left: 50%; top: var(--sy, 49.6%); width: 46vmin; height: 46vmin; transform: translate(-50%, -50%) scale(.3); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0 12%, rgba(236,228,255,.9) 30%, rgba(190,170,235,.45) 55%, transparent 72%); pointer-events: none; }
+#sobre.abierto .sello-brillo { animation: brilla 1.6s ease forwards; }
+#sobre.video .sello-brillo { display: none; }
+@keyframes brilla { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.4); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(5); } }
+#sobre .toca { position: absolute; left: 50%; bottom: calc(5% + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); white-space: nowrap; max-width: 92vw; padding: 2.4vmin 4.5vmin; border-radius: 40px;
+  font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(11px, 3.1vmin, 16px); letter-spacing: .08em; text-transform: uppercase; color: #4a2a78;
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(240,236,250,.96)); border: 1.5px solid #c9ccd8; box-shadow: 0 4px 18px rgba(50,28,90,.3); animation: latido 2.2s ease-in-out infinite; }
+#sobre.abierto .toca { opacity: 0; transition: opacity .4s; }
+@keyframes latido { 0%, 100% { box-shadow: 0 4px 18px rgba(50,28,90,.3), 0 0 0 0 rgba(201,204,216,0); } 50% { box-shadow: 0 4px 18px rgba(50,28,90,.3), 0 0 0 9px rgba(201,204,216,.45); } }
+#luz { position: fixed; inset: 0; z-index: 49; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.97), rgba(232,224,250,.6) 40%, transparent 78%); }
+#luz.ver { animation: destella 2.6s ease forwards; }
+@keyframes destella { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+/* nombres sobre cielo claro: violeta profundo con brillo blanco */
+.violeta { display: inline-block; padding: .18em .45em .05em; margin: 0 -.45em; background: linear-gradient(180deg, #8d63c9, #5b2f98 45%, #7b4fb8 75%, #4a2380); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 .25cqw #fff) drop-shadow(0 0 1cqw rgba(255,255,255,.95)) drop-shadow(0 0 2.2cqw rgba(255,255,255,.7)); }
+.plata-borde { color: #5b2f98; text-shadow: 0 0 .4cqw #fff, 0 0 1.2cqw #fff, 0 0 2.4cqw rgba(255,255,255,.85); }
+
+
+/* ---------- Pie ---------- */
+#pie { max-width: 480px; margin: 0 auto; padding: 26px 16px 34px; text-align: center; background: #2a1d45; color: #f3ead7; font-family: "Cormorant", serif; }
+#pie p { font-size: 15px; font-style: italic; } #pie b { display: block; font-family: "Cinzel", serif; font-weight: 600; letter-spacing: .12em; margin: 4px 0 12px; color: var(--champana); }
+#pie a { display: inline-block; padding: 9px 20px; border-radius: 30px; border: 1px solid #d4d7e2; color: var(--champana); text-decoration: none; font-family: "Cinzel", serif; font-size: 12px; letter-spacing: .12em; }
+
+/* ---------- Música ---------- */
+#musica-boton { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; border-radius: 50%; z-index: 60; display: none; justify-content: center; align-items: center; cursor: pointer;
+  background: linear-gradient(145deg, #ffffff, #c9ccd8); box-shadow: 0 4px 14px rgba(50,28,90,.35); border: 2px solid #d9dce6; }
+#musica-boton.visible { display: flex; }
+#musica-boton svg { width: 22px; height: 22px; fill: #4a2a78; }
+#musica-boton .play { display: none; } #musica-boton.pausado .play { display: block; } #musica-boton.pausado .pausa { display: none; }
+
+/* ---------- Muestra ---------- */
+#marca-agua { position: fixed; inset: 0; z-index: 101; pointer-events: none; background: var(--marca) 0 0 / 260px 200px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra img { pointer-events: none; -webkit-user-drag: none; }
+#aviso { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); opacity: 0; z-index: 102; padding: 12px 20px; border-radius: 30px; background: rgba(16,26,61,.94); color: #ffffff; font-family: "Cormorant", serif; font-size: 17px; font-weight: 600; transition: all .4s ease; pointer-events: none; white-space: nowrap; }
+#aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+@media print { body.muestra > * { display: none !important; } }
+</style>
+</head>
+<body class="cerrada">
+
+<div id="sobre" role="button" aria-label="Toca el sello para abrir">
+  <div class="img"></div>
+  <video src="recursos/sobre.mp4" muted playsinline preload="auto" poster="recursos/sobre.webp"></video>
+  <div class="sello-brillo"></div>
+  <div class="toca">Toca el sello para abrir</div>
+</div>
+<div id="luz"></div>
+
+<main id="escena">
+  <section class="tramo" id="t1" style="aspect-ratio:1080/1935;--funde:22cqw">
+    <img src="recursos/t1.webp" alt="Adinoshka Liz de espaldas, con su vestido lila de mariposas plateadas y su tiara, camina bajo arcos de glicinas entre cientos de mariposas" fetchpriority="high">
+    <div class="zona aparece visto" id="z-portada"><p class="cinzel plata-borde" id="p-mis">Mis XV Años</p><h1 class="script violeta" id="p-nombre"></h1><div class="divisor" style="width:34cqw"></div><p class="cinzel plata-borde" id="p-fecha">20 · Febrero · 2027</p></div>
+  </section>
+  <section class="tramo" id="t2" style="aspect-ratio:1080/1935;--funde:26cqw">
+    <img src="recursos/t2.webp" alt="Un espejo ovalado de plata con mariposas entre lilas y glicinas">
+    <img class="guirnalda volteada" src="recursos/guirnalda.webp" alt="" style="top:-12cqw">
+    <div class="zona aparece" id="z-espejo"><h2 class="script violeta" id="espejo-titulo"></h2><p id="espejo-texto"></p></div>
+  </section>
+  <section class="tramo" id="t3" style="aspect-ratio:1080/1935;--funde:26cqw">
+    <img src="recursos/t3.webp" alt="Pérgola blanca con glicinas y un estandarte de seda blanca con mariposas plateadas">
+    <img class="guirnalda" src="recursos/guirnalda.webp" alt="" style="top:-12cqw">
+    <div class="zona aparece" id="z-estandarte"><p class="script" id="bend-1"></p><p class="script" id="bend-2"></p><div class="divisor" style="width:16cqw"></div><h3 class="cinzel">Mis padres</h3><p id="padres"></p><h3 class="cinzel">Mis padrinos</h3><p id="padrinos"></p></div>
+    <div class="zona aparece" id="z-honor"><p class="plata-borde" id="honor-arriba"></p><h2 class="script violeta" id="honor-grande"></h2></div>
+  </section>
+  <section class="tramo" id="t4" style="aspect-ratio:1080/1935;--funde:26cqw">
+    <img src="recursos/t4.webp" alt="Una fuente de mármol blanco con un ramo de lilas y rosas blancas lleno de mariposas">
+    <div class="zona aparece" id="z-fecha"><h3 class="script violeta" id="ff-titulo">Reserva la fecha</h3><div class="fila-fecha"><span class="cinzel" id="ff-semana"></span><b id="ff-dia"></b><span class="cinzel" id="ff-mes"></span></div><span class="cinzel" id="ff-anio"></span></div>
+  </section>
+  <section class="tramo" id="t5" style="aspect-ratio:1080/1429;--funde:18cqw">
+    <img src="recursos/t5.webp" alt="El jardín al caer la tarde con un reloj de plata entre glicinas y un sendero con faroles">
+    <div class="zona aparece" id="z-reloj"><span class="script oro" id="reloj-texto"></span><p class="blanco" id="fecha-texto"></p></div>
+    <div class="zona aparece" id="z-cuenta"><div class="caja"><b id="c-dias">0</b><small>Días</small></div><div class="caja"><b id="c-horas">0</b><small>Horas</small></div><div class="caja"><b id="c-min">0</b><small>Min</small></div><div class="caja"><b id="c-seg">0</b><small>Seg</small></div></div>
+  </section>
+  <section class="tramo" id="t6" style="aspect-ratio:1080/1491;--funde:18cqw">
+    <img src="recursos/t6.webp" alt="Un pabellón de cristal blanco iluminado con candelabros y glicinas, listo para la fiesta">
+    <div class="zona aparece" id="z-fiesta"><h2 class="script violeta" id="fiesta-titulo"></h2><p id="fiesta-lugar"></p><p id="fiesta-hora"></p><a class="boton" id="fiesta-boton" target="_blank" rel="noopener">Cómo llegar</a></div>
+  </section>
+  <section class="tramo" id="t7" style="aspect-ratio:1080/1935;--funde:26cqw">
+    <img src="recursos/t7.webp" alt="El jardín de noche con faroles plateados, el vestido lila de mariposas colgado y mariposas que brillan">
+    <div class="zona aparece" id="z-confirma"><h2 class="script oro" id="conf-titulo"></h2><p class="blanco" id="conf-texto"></p><a class="boton" id="conf-boton" href="#"></a></div>
+    <div class="zona aparece" id="z-vestimenta"><h3 class="cinzel oro" id="vest-titulo"></h3><span class="script blanco" id="vest-estilo"></span><p class="blanco" id="vest-nota"></p></div>
+  </section>
+  <section class="tramo" id="t8" style="aspect-ratio:1080/1935;--funde:26cqw">
+    <img src="recursos/t8.webp" alt="De noche, Adinoshka Liz de espaldas en un balcón mira la luna llena mientras cientos de mariposas plateadas suben al cielo">
+    <img class="guirnalda volteada" src="recursos/guirnalda.webp" alt="" style="top:-12cqw">
+    <div class="zona aparece" id="z-cierre"><span class="script oro" id="cierre-titulo"></span><span class="script oro nombre-cierre">Adinoshka Liz</span><p class="blanco" id="cierre-frase"></p></div>
+  </section>
+  <div id="capa-vida"></div>
+</main>
+
+<footer id="pie"><p id="cr-texto"></p><b id="cr-marca"></b><a id="cr-boton" target="_blank" rel="noopener"></a></footer>
+
+<audio id="musica" loop preload="auto"></audio>
+<div id="musica-boton" class="pausado" role="button" aria-label="Música">
+  <svg class="pausa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+  <svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+</div>
+<div id="aviso"></div>
+
+<script>
+(() => {
+  const C = CONFIG, $ = id => document.getElementById(id);
+  const txt = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+  const qs = new URLSearchParams(location.search);
+
+  /* ---------- Textos ---------- */
+  txt('p-nombre', C.nombre); txt('espejo-titulo', C.espejo.titulo); txt('espejo-texto', C.espejo.texto);
+  txt('bend-1', C.bendicion[0]); txt('bend-2', C.bendicion[1]);
+  const ff = C.fechaGrande; txt('ff-semana', ff.semana); txt('ff-dia', ff.dia); txt('ff-mes', ff.mes); txt('ff-anio', ff.anio);
+  const pend = (id, v) => { const e = $(id); if (!e) return; if (v) e.textContent = v; else { e.textContent = 'Por confirmar'; e.classList.add('pend'); } };
+  pend('padres', C.padres); pend('padrinos', C.padrinos);
+  txt('honor-arriba', C.honor.arriba); txt('honor-grande', C.honor.grande); txt('fecha-texto', C.fechaTexto);
+  txt('reloj-texto', C.reloj);
+  const fi = C.fiesta; txt('fiesta-titulo', fi.titulo);
+  txt('fiesta-lugar', fi.lugar ? fi.lugar + (fi.direccion ? ' · ' + fi.direccion : '') : 'Lugar por confirmar');
+  txt('fiesta-hora', fi.hora ? fi.hora : 'Hora por confirmar');
+  if (!fi.lugar) $('fiesta-lugar').classList.add('pend'); if (!fi.hora) $('fiesta-hora').classList.add('pend');
+  if (fi.enlace) $('fiesta-boton').href = fi.enlace; else $('fiesta-boton').remove();
+  txt('vest-titulo', C.vestimenta.titulo);
+  if (C.vestimenta.estilo) txt('vest-estilo', C.vestimenta.estilo); else { txt('vest-estilo', 'Por confirmar'); $('vest-estilo').className = 'pend'; }
+  if (C.vestimenta.nota) txt('vest-nota', C.vestimenta.nota); else $('vest-nota').remove();
+  const co = C.confirmacion; txt('conf-titulo', co.titulo); txt('conf-texto', co.texto); txt('conf-boton', co.boton);
+  if (co.whatsapp) $('conf-boton').href = 'https://wa.me/' + co.whatsapp + '?text=' + encodeURIComponent(co.mensaje);
+  txt('cierre-titulo', C.cierre.titulo); txt('cierre-frase', C.cierre.frase);
+  txt('cr-texto', C.credito.texto); txt('cr-marca', C.credito.marca); txt('cr-boton', C.credito.boton + ' ›'); $('cr-boton').href = C.credito.enlace;
+
+  /* ---------- Cuenta regresiva (hora del evento) ---------- */
+  const f = C.fecha, meta = Date.UTC(f.anio, f.mes - 1, f.dia, f.hora - f.zona, f.minuto);
+  const dos = n => String(n).padStart(2, '0');
+  function contar() {
+    let s = Math.max(0, Math.floor((meta - Date.now()) / 1000));
+    txt('c-dias', Math.floor(s / 86400)); s %= 86400; txt('c-horas', dos(Math.floor(s / 3600))); s %= 3600; txt('c-min', dos(Math.floor(s / 60))); txt('c-seg', dos(s % 60));
+  }
+  contar(); setInterval(contar, 1000);
+
+  /* ---------- Aparecer al bajar ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('.aparece').forEach(e => io.observe(e));
+
+  /* ---------- Vida ---------- */
+  const vida = $('capa-vida'), rnd = (a, b) => a + Math.random() * (b - a);
+  const alto = () => $('escena').offsetHeight;
+  const grupos = [[6, 2], [13, 2], [20, 2], [27, 2], [34, 2], [41, 2], [48, 2], [55, 2], [62, 2], [69, 2], [76, 1], [83, 1]];
+  grupos.forEach(([y, n]) => { for (let k = 0; k < n; k++) {
+    const m = document.createElement('div'); m.className = 'mariposa';
+    const src = 'recursos/mariposa-' + (1 + Math.floor(Math.random() * 6)) + '.webp';
+    m.innerHTML = '<i class="ai"></i><i class="ad"></i>';
+    m.querySelectorAll('i').forEach(i => i.style.backgroundImage = 'url(' + src + ')');
+    m.style.width = rnd(6, 9) + 'cqw'; m.style.left = (Math.random() < .5 ? rnd(2, 18) : rnd(74, 88)) + '%'; m.style.top = (y + rnd(-2, 2)) + '%';
+    m.style.setProperty('--vel', rnd(.24, .4).toFixed(2) + 's');
+    vida.appendChild(m);
+    const pasos = []; let x = 0, yy = 0;
+    for (let p = 0; p <= 6; p++) { const nx = p === 0 ? 0 : rnd(-10, 10), ny = p === 0 ? 0 : rnd(-12, 12); const ang = Math.atan2(ny - yy, nx - x) * 180 / Math.PI + 90; pasos.push({ transform: `translate(${nx}cqw, ${ny}cqw) rotate(${(p === 0 ? 0 : Math.max(-35, Math.min(35, ang > 180 ? ang - 360 : ang))).toFixed(0)}deg)` }); x = nx; yy = ny; }
+    if (m.animate) m.animate(pasos, { duration: rnd(16000, 26000), iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: -rnd(0, 16000) });
+  } });
+  for (let k = 0; k < 70; k++) { const d = document.createElement('div'); d.className = 'destello'; d.style.left = rnd(2, 96) + '%'; d.style.top = rnd(1, 99) + '%'; d.style.animationDelay = -rnd(0, 3) + 's'; d.style.animationDuration = rnd(2.2, 4.2) + 's'; vida.appendChild(d); }
+  // polvo mágico que sube en la portada, el lago de noche y el cierre
+  [[2, 9], [80, 86], [90, 96]].forEach(([y0, y1]) => { for (let k = 0; k < 9; k++) {
+    const l = document.createElement('div'); l.className = 'linterna'; l.style.left = rnd(6, 92) + '%'; l.style.top = rnd(y0, y1) + '%';
+    const s = rnd(.7, 1.3); l.style.width = 2.6 * s + 'cqw'; l.style.height = 2.6 * s + 'cqw';
+    l.style.setProperty('--d', rnd(14, 24).toFixed(1) + 's'); l.style.setProperty('--x', rnd(-6, 6).toFixed(1) + 'cqw'); l.style.animationDelay = -rnd(0, 20) + 's'; vida.appendChild(l);
+  } });
+
+  /* ---------- Muestra ---------- */
+  const aviso = $('aviso'); let tA;
+  const mostrarAviso = e => { e.preventDefault(); aviso.textContent = C.muestra.aviso; aviso.classList.add('ver'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ver'), 2200); };
+  if (!co.whatsapp) $('conf-boton').addEventListener('click', mostrarAviso);
+  if (C.muestra.activa && !qs.has('sinmarca')) {
+    document.body.classList.add('muestra');
+    const t = C.muestra.texto.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const fila = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' letter-spacing='2.5' fill='rgba(15,8,8,.45)' stroke='rgba(255,255,255,.3)' stroke-width='.5'>" + t + "</text>";
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><g transform='rotate(-28 130 100)'>" + fila(130, 70) + fila(0, 160) + fila(260, 160) + "</g></svg>";
+    const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.appendChild(capa);
+    ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+  }
+
+  /* ---------- Música ---------- */
+  const musica = $('musica'), mb = $('musica-boton');
+  const tocar = () => { if (!C.musica) return; if (!musica.src) musica.src = C.musica; try { musica.currentTime = 0; } catch (e) {} const p = musica.play(); if (p && p.then) p.then(() => mb.classList.remove('pausado')).catch(() => mb.classList.add('pausado')); };
+  mb.addEventListener('click', e => { e.stopPropagation(); if (musica.paused) { const p = musica.play(); if (p && p.then) p.then(() => mb.classList.remove('pausado')); } else { musica.pause(); mb.classList.add('pausado'); } });
+
+  /* ---------- Sobre ---------- */
+  const so = $('sobre'), vid = so.querySelector('video');
+  const abrir = () => {
+    if (so.classList.contains('abierto')) return;
+    tocar(); mb.classList.add('visible');
+    const fin = () => { so.classList.add('abierto'); $('luz').classList.add('ver'); setTimeout(() => document.body.classList.remove('cerrada'), 900); setTimeout(() => so.remove(), 3200); };
+    if (vid && vid.getAttribute('src')) { so.classList.add('video'); so.querySelector('.toca').style.opacity = 0; vid.play().catch(fin); vid.onended = fin; setTimeout(fin, 9000); }
+    else fin();
+  };
+  if (qs.has('directo')) { so.remove(); document.body.classList.remove('cerrada'); mb.classList.add('visible'); }
+  else so.addEventListener('click', abrir);
+})();
+</script>
+</body>
+</html>
