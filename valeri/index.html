@@ -37,6 +37,80 @@ const CONFIG = {
   vestimenta: { estilo: "Ellas divinas\nEllos galanes", nota: "Negro 🖤\nPara esta ocasión especial, queremos que todos nuestros invitados luzcan elegantes vistiendo de negro.\nColor rosado reservado para la quinceañera, en todas sus tonalidades 🌸" },
   confirmacion: { whatsapp: "573213541011",                  // REGLA: el número va SOLO cuando pague (está en su ficha)
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Valeri Alejandra Segura Díaz ✨" },
+  // ---------- Invitación por familia: cada familia recibe SU enlace …/valeri/?f=<código> (sin ?f= todo sigue igual) ----------
+  familiasPagadas: false,   // LIBERAR: familiasPagadas -> true
+  // mientras sea false, SOLO las páginas con ?f= y la página de envío llevan la marca de agua; el enlace general queda limpio
+  muestra: { texto: "PRUEBA · INVITACIONES DE AMOR", color: "blanco" },
+  saludoSobre: "están cordialmente invitados a mis XV años",
+  familias: {
+    "federico-uruena-y-senora": { nombre: "Federico Urueña y Señora", cupos: 2 },
+    "ramiro-ardila-y-familia": { nombre: "Ramiro Ardila y Familia", cupos: 4 },
+    "pablo-perez-y-senora": { nombre: "Pablo Pérez y Señora", cupos: 2 },
+    "edgar-cortez-y-senora": { nombre: "Edgar Cortez y Señora", cupos: 2 },
+    "ismael-bonilla-y-familia": { nombre: "Ismael Bonilla y Familia", cupos: 4 },
+    "carlos-mahecha-y-esposa": { nombre: "Carlos Mahecha y Esposa", cupos: 2 },
+    "alonso-amado-y-senora": { nombre: "Alonso Amado y Señora", cupos: 2 },
+    "alfonso-amado": { nombre: "Alfonso Amado", cupos: 1 },
+    "carmelo-segura-y-familia": { nombre: "Carmelo Segura y Familia", cupos: 4 },
+    "camilo-segura-y-familia": { nombre: "Camilo Segura y Familia", cupos: 5 },
+    "miguel-segura-y-familia": { nombre: "Miguel Segura y Familia", cupos: 3 },
+    "jhoany-segura-y-familia": { nombre: "Jhoany Segura y Familia", cupos: 4 },
+    "juan-carlos-moran-y-familia": { nombre: "Juan Carlos Morán y Familia", cupos: 4 },
+    "adelmo-martinez": { nombre: "Adelmo Martínez", cupos: 1 },
+    "paula-martinez": { nombre: "Paula Martínez", cupos: 1 },
+    "enrique-segura-y-familia": { nombre: "Enrique Segura y Familia", cupos: 3 },
+    "clodomiro-segura-y-familia": { nombre: "Clodomiro Segura y Familia", cupos: 4 },
+    "luis-tejada-y-familia": { nombre: "Luis Tejada y Familia", cupos: 3 },
+    "juan-varon-y-familia": { nombre: "Juan Varón y Familia", cupos: 3 },
+    "odilia-ruiz": { nombre: "Odilia Ruiz", cupos: 1 },
+    "concepcion-ruiz": { nombre: "Concepción Ruiz", cupos: 1 },
+    "alejandra-segura-y-familia": { nombre: "Alejandra Segura y Familia", cupos: 3 },
+    "claudia-segura-y-familia": { nombre: "Claudia Segura y Familia", cupos: 3 },
+    "jenny-segura-y-familia": { nombre: "Jenny Segura y Familia", cupos: 3 },
+    "jorge-segura-y-familia": { nombre: "Jorge Segura y Familia", cupos: 3 },
+    "uberney-velez-y-senora": { nombre: "Uberney Vélez y Señora", cupos: 2 },
+    "arturo-pardo-y-senora": { nombre: "Arturo Pardo y Señora", cupos: 2 },
+    "fran-avila": { nombre: "Fran Ávila", cupos: 1 },
+    "alberto-reina-e-hijos": { nombre: "Alberto Reina e hijos", cupos: 3 },
+    "paula-segura-y-esposo": { nombre: "Paula Segura y Esposo", cupos: 2 },
+    "jose-segura-y-familia": { nombre: "José Segura y Familia", cupos: 3 },
+    "felipe-sanchez-y-familia": { nombre: "Felipe Sánchez y Familia", cupos: 5 },
+    "jairo-e-hija": { nombre: "Jairo e Hija", cupos: 2 },
+    "estiven-segura-y-familia": { nombre: "Estiven Segura y Familia", cupos: 3 },
+    "william-segura": { nombre: "William Segura", cupos: 1 },
+    "david-segura": { nombre: "David Segura", cupos: 2 },
+    "alfredo-segura": { nombre: "Alfredo Segura", cupos: 2 },
+    "jorge-ruiz-y-familia": { nombre: "Jorge Ruiz y Familia", cupos: 2 },
+    "patricia-ruiz-y-familia": { nombre: "Patricia Ruiz y Familia", cupos: 3 },
+    "consuelo-segura": { nombre: "Consuelo Segura", cupos: 3 },
+    "diana-segura-y-familia": { nombre: "Diana Segura y Familia", cupos: 4 },
+    "yuli-ruiz-y-esposo": { nombre: "Yuli Ruiz y Esposo", cupos: 2 },
+    "carolina-segura-y-familia": { nombre: "Carolina Segura y Familia", cupos: 3 },
+    "shirley-gonzales-y-familia": { nombre: "Shirley Gonzales y Familia", cupos: 4 },
+    "carlos-ortiz-y-familia": { nombre: "Carlos Ortiz y Familia", cupos: 4 },
+    "maikol-segura-y-darvey-segura": { nombre: "Maikol Segura y Darvey Segura", cupos: 2 },
+    "lucho-valbuena-y-familia": { nombre: "Lucho Valbuena y Familia", cupos: 4 },
+    "fabian": { nombre: "Fabián", cupos: 1 },
+    "gonzalo": { nombre: "Gonzalo", cupos: 2 },
+    "yeferson-camacho": { nombre: "Yeferson Camacho", cupos: 2 },
+    "jose-luis-linares": { nombre: "José Luis Linares", cupos: 2 },
+    "antonio-londono": { nombre: "Antonio Londoño", cupos: 2 },
+    "ester-mojica": { nombre: "Ester Mojica", cupos: 1 },
+    "carlos-romero-y-familia": { nombre: "Carlos Romero y Familia", cupos: 5 },
+    "esperanza-romero": { nombre: "Esperanza Romero", cupos: 2 },
+    "norvey-ramirez-y-esposa": { nombre: "Norvey Ramírez y Esposa", cupos: 2 },
+    "benjamin-sierra-e-hija": { nombre: "Benjamin Sierra e hija", cupos: 2 },
+    "esterlyn-pineros-y-esposa": { nombre: "Esterlyn Piñeros y Esposa", cupos: 2 },
+    "zharit-segura-e-hija": { nombre: "Zharit Segura e hija", cupos: 2 },
+    "juan-carlos-reinoso-y-esposa": { nombre: "Juan Carlos Reinoso y Esposa", cupos: 2 },
+    "diana-prado": { nombre: "Diana Prado", cupos: 2 },
+    "laura": { nombre: "Laura", cupos: 1 },
+    "amparo-martinez-y-esposo": { nombre: "Amparo Martínez y Esposo", cupos: 2 },
+    "diana-martinez-y-esposo": { nombre: "Diana Martínez y Esposo", cupos: 2 },
+    "olga-martinez": { nombre: "Olga Martínez", cupos: 1 },
+    "patricia-martinez": { nombre: "Patricia Martínez", cupos: 1 },
+    "johana-umana-y-familia": { nombre: "Johana Umaña y Familia", cupos: 5 }
+  },
   musica: "recursos/musica.mp3",                 // "A Thousand Years" (Christina Perri), la que pidió Valeri
   sobre: { imagen: "recursos/sobre-cerrado.webp?v=5", video: "recursos/sobre-video.mp4?v=5", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir", texto2: "Luego desliza hacia arriba para ver toda la información del evento" },
   credito: { texto: "Invitación hecha con amor por", marca: "Invitaciones de Amor", enlace: "https://eleganciadeamor.com/#nuestros-trabajos", boton: "Ver nuestros trabajos" }
@@ -176,6 +250,19 @@ body.cerrado #petalos { display: none; }
 #sobre.abierto .sello { opacity: 0; }
 #sobre.abierto .toca { animation: none; opacity: 0; }
 
+/* invitación por familia: nombre en el sobre y cupos */
+#sobre .sobre-caja { container-type: inline-size; }
+#sobre .destinatario { position: absolute; left: 9%; right: 9%; top: 15%; z-index: 3; text-align: center; pointer-events: none; transition: opacity .5s ease; }
+#sobre .destinatario b { display: block; font: 400 10cqw/1.1 "Great Vibes", cursive; padding: .1em .1em .15em; text-wrap: balance;
+  color: #b9705a; background: linear-gradient(180deg, #fbe2d0 0%, #e2a487 24%, #b9705a 50%, #8a4636 76%, #d99a80 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 .14cqw .14cqw rgba(110, 40, 30, .8)) drop-shadow(0 0 1.6cqw rgba(255, 250, 245, .95)); }
+#sobre .destinatario em { display: block; margin-top: .1em; font: italic 600 4.4cqw/1.25 "Cormorant", Georgia, serif; color: #7a2a47; text-shadow: 0 0 1.6cqw rgba(255, 250, 246, .95), 0 0 .6cqw rgba(255, 250, 246, .95); }
+#sobre .destinatario span { display: inline-block; margin-top: 1.6cqw; padding: 1.4cqw 3.4cqw 1.2cqw; border-radius: 99px; background: rgba(255, 248, 243, .88); border: 1px solid rgba(185, 112, 90, .7);
+  font: 600 3cqw/1 "Cinzel", serif; letter-spacing: .12em; text-transform: uppercase; color: #7a2a47; }
+#sobre.abierto .destinatario { opacity: 0; }
+#confirma.familia { top: 1549cqw; padding-top: 3cqw; padding-bottom: 4cqw; }
+#confirma.familia .dato { font-size: 4.6cqw; line-height: 1.25; }
+#confirma .cupo { margin-top: 1.2cqw; font-size: 3.7cqw !important; letter-spacing: .06em; color: #f6dfb0; }
 /* música, aviso, pie, marca de agua */
 #musica-boton { position: fixed; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); width: 54px; height: 54px; border-radius: 50%; border: 0; background: linear-gradient(145deg, #f3d58c, #c4923a); box-shadow: 0 4px 12px rgba(90, 30, 40, .35); cursor: pointer; z-index: 102; display: none; justify-content: center; align-items: center; }
 #musica-boton.ver { display: flex; }
@@ -191,6 +278,11 @@ body.cerrado #petalos { display: none; }
 @media (max-width: 440px) { #desliza { left: calc(50% - 32px); letter-spacing: .1em; padding-inline: 1.2em; } }   /* que no toque el botón de música */
 #desliza svg { width: 20px; height: 12px; fill: none; stroke: #b9705a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: desliza-rebota 1.4s ease-in-out infinite; }
 @keyframes desliza-rebota { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+/* vista previa (solo enlaces por familia mientras familiasPagadas sea false): marca de agua y protección */
+#marca-agua { position: fixed; inset: 0; z-index: 150; pointer-events: none; background: var(--marca) 0 0 / 260px 200px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: none; }
+@media print { body.muestra > * { display: none !important; } }
 footer { padding: 26px 16px 34px; text-align: center; font-size: 15px; color: rgba(255, 240, 246, .8); }
 footer a { color: #f1c6ab; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } #petalos { display: none; } }
@@ -276,7 +368,7 @@ footer a { color: #f1c6ab; text-decoration: none; }
   <!-- 9. EL PUENTE DE PIEDRA: confirmación -->
   <div class="capa recuadro noche revela" id="confirma">
     <div class="titulo script oro sombra-oro-noche">Confirma tu Asistencia</div>
-    <p class="dato oscuro">Me encantaría compartir este sueño contigo</p>
+    <p class="dato oscuro" id="confirma-texto">Me encantaría compartir este sueño contigo</p>
     <a class="boton" id="confirmacion-boton" href="https://wa.me/573213541011?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Valeri%20Alejandra%20Segura%20D%C3%ADaz%20%E2%9C%A8" target="_blank" rel="noopener">Confirmar</a>
   </div>
 
@@ -303,11 +395,20 @@ footer a { color: #f1c6ab; text-decoration: none; }
 (() => {
   const $ = id => document.getElementById(id);
   const C = CONFIG;
+  /* invitación por familia: ?f=<código> */
+  const FAM = (() => { const f = new URLSearchParams(location.search).get('f'); return (f && C.familias && Object.prototype.hasOwnProperty.call(C.familias, f) && C.familias[f]) || null; })();
+  const CUPOS = FAM ? FAM.cupos + '\u00a0' + (FAM.cupos === 1 ? 'persona' : 'personas') : '';
   document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
   $('invitacion').innerHTML = C.invitacion;
   $('fiesta-lugar').textContent = C.fiesta.lugar; $('fiesta-direccion').textContent = C.fiesta.direccion;
   $('fiesta-mapa').href = C.fiesta.mapa; $('fiesta-mapa').textContent = C.fiesta.boton;
   $('vestimenta-estilo').textContent = C.vestimenta.estilo; $('vestimenta-nota').textContent = C.vestimenta.nota;
+  if (FAM) {
+    $('confirma').classList.add('familia');
+    $('confirma-texto').textContent = FAM.cupos === 1 ? FAM.nombre + ', me encantaría compartir este sueño contigo' : FAM.nombre + ', me encantaría compartir este sueño con ustedes';
+    const cp = document.createElement('p'); cp.className = 'dato caps cupo'; cp.textContent = 'Invitación válida para ' + CUPOS; $('confirma-texto').after(cp);
+    $('confirmacion-boton').href = 'https://wa.me/' + C.confirmacion.whatsapp + '?text=' + encodeURIComponent('¡Hola! ' + FAM.nombre + ': ' + (FAM.cupos === 1 ? 'confirmo mi asistencia' : 'confirmamos nuestra asistencia') + ' a los XV años de Valeri Alejandra Segura Díaz ✨ Invitación válida para máximo ' + CUPOS + '.');
+  }
   const cr = C.credito;
   $('credito').innerHTML = cr.texto + '<br><a href="' + cr.enlace + '" target="_blank" rel="noopener">' + cr.marca + ' · ' + cr.boton + ' ›</a>';
 
@@ -348,6 +449,11 @@ footer a { color: #f1c6ab; text-decoration: none; }
   const SB = C.sobre, sobre = $('sobre'), url = r => 'url("' + r + '")';
   sobre.innerHTML = '<div class="sobre-fondo"></div><div class="sobre-caja"><video playsinline webkit-playsinline preload="auto" muted></video><div class="sello"></div></div><div class="toca"></div>';
   sobre.querySelector('.toca').innerHTML = '<span></span><small></small>'; sobre.querySelector('.toca span').textContent = SB.texto; sobre.querySelector('.toca small').textContent = SB.texto2 || '';
+  if (FAM) {
+    const d = document.createElement('div'); d.className = 'destinatario'; d.innerHTML = '<b></b><em></em><span></span>';
+    d.querySelector('b').textContent = FAM.nombre; d.querySelector('em').textContent = C.saludoSobre; d.querySelector('span').textContent = 'Invitación válida para ' + CUPOS;
+    sobre.querySelector('.sobre-caja').appendChild(d);
+  }
   sobre.querySelector('.sobre-fondo').style.backgroundImage = url(SB.imagen);
   const sello = sobre.querySelector('.sello'); sello.style.left = SB.selloX + '%'; sello.style.top = SB.selloY + '%';
   const vid = sobre.querySelector('video'); vid.poster = SB.imagen; vid.style.backgroundImage = url(SB.imagen); vid.src = SB.video;
@@ -377,6 +483,22 @@ footer a { color: #f1c6ab; text-decoration: none; }
     vid.onended = terminar; setTimeout(() => { if (vid.currentTime < .1) terminar(); }, 6000); setTimeout(terminar, 9000);
   };
   sobre.addEventListener('click', abrir);
+  /* marca de agua + protección: solo enlaces por familia y solo hasta que paguen (familiasPagadas: true la quita) */
+  if (FAM && !C.familiasPagadas) {
+    document.body.classList.add('muestra');
+    const MU = C.muestra, t = MU.texto.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const tinta = ["rgba(255,255,255,.5)", "rgba(0,0,0,.2)"];
+    const fila = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' letter-spacing='2.5' fill='" + tinta[0] + "' stroke='" + tinta[1] + "' stroke-width='.5'>" + t + "</text>";
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><g transform='rotate(-28 130 100)'>" + fila(130, 70) + fila(0, 160) + fila(260, 160) + "</g></svg>";
+    const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden', 'true');
+    capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+    document.body.appendChild(capa);
+    ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+    document.addEventListener('keydown', e => {
+      const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (e.key === 'F12' || (mod && ['s', 'u', 'p', 'c', 'a'].includes(k)) || (mod && e.shiftKey && ['i', 'j', 'c'].includes(k))) e.preventDefault();
+    });
+  }
   if (location.search.includes('directo')) { sobre.remove(); listo = true; document.body.classList.remove('cerrado'); mb.classList.add('ver'); setTimeout(verDesliza, 600); }
 })();
 </script>
