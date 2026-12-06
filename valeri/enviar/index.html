@@ -73,7 +73,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   const lista = $('lista');
   const filas = fams.map(f => {
     const li = document.createElement('li'); li.className = 'fam';
-    const msg = '¡Hola, ' + f.nombre + '! 💜 Con mucho cariño los invitamos a los XV años de Valeri Alejandra. Aquí está su invitación, válida para ' + personas(f.cupos) + ': ' + f.enlace;
+    const msg = f.enlace;   // 6-dic, Kelly: «La quiero así tal cual», solo el enlace (la vista previa y la tarjeta dicen lo demás)
     li.innerHTML = '<h2></h2><div class="cupos"></div><div class="enlace"></div><a class="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
       '<div class="fila"><button type="button" class="copiar">Copiar</button><label><input type="checkbox"> Enviada</label></div>';
     li.querySelector('h2').textContent = f.nombre;

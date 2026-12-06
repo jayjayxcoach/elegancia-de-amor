@@ -42,6 +42,7 @@ const CONFIG = {
   // mientras sea false, SOLO las páginas con ?f= y la página de envío llevan la marca de agua; el enlace general queda limpio
   muestra: { texto: "PRUEBA · INVITACIONES DE AMOR", color: "blanco" },
   saludoSobre: "están cordialmente invitados a mis XV años",
+  alias: { "juan-carlos-moran-y-familia": "elvira-segura-y-familia" },   // enlaces viejos que siguen sirviendo
   familias: {
     "federico-uruena-y-senora": { nombre: "Federico Urueña y Señora", cupos: 2 },
     "ramiro-ardila-y-familia": { nombre: "Ramiro Ardila y Familia", cupos: 4 },
@@ -55,7 +56,7 @@ const CONFIG = {
     "camilo-segura-y-familia": { nombre: "Camilo Segura y Familia", cupos: 5 },
     "miguel-segura-y-familia": { nombre: "Miguel Segura y Familia", cupos: 3 },
     "jhoany-segura-y-familia": { nombre: "Jhoany Segura y Familia", cupos: 4 },
-    "juan-carlos-moran-y-familia": { nombre: "Juan Carlos Morán y Familia", cupos: 4 },
+    "elvira-segura-y-familia": { nombre: "Elvira Segura y Familia", cupos: 4 },   // 6-dic: Kelly cambió «Juan Carlos Morán y Familia» por Elvira
     "adelmo-martinez": { nombre: "Adelmo Martínez", cupos: 1 },
     "paula-martinez": { nombre: "Paula Martínez", cupos: 1 },
     "enrique-segura-y-familia": { nombre: "Enrique Segura y Familia", cupos: 3 },
@@ -256,11 +257,11 @@ body.cerrado #petalos { display: none; }
 #sobre .sobre-caja { container-type: inline-size; }
 #sobre .destinatario { position: absolute; left: 9%; right: 9%; top: 15%; z-index: 3; text-align: center; pointer-events: none; transition: opacity .5s ease; }
 #sobre .destinatario b { display: block; font: 400 10cqw/1.1 "Great Vibes", cursive; padding: .1em .1em .15em; text-wrap: balance;
-  color: #b9705a; background: linear-gradient(180deg, #fbe2d0 0%, #e2a487 24%, #b9705a 50%, #8a4636 76%, #d99a80 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 .14cqw .14cqw rgba(110, 40, 30, .8)) drop-shadow(0 0 1.6cqw rgba(255, 250, 245, .95)); }
-#sobre .destinatario em { display: block; margin-top: .1em; font: italic 600 4.4cqw/1.25 "Cormorant", Georgia, serif; color: #7a2a47; text-shadow: 0 0 1.6cqw rgba(255, 250, 246, .95), 0 0 .6cqw rgba(255, 250, 246, .95); }
+  color: #6e2f22; background: linear-gradient(180deg, #b8735c 0%, #8f4a37 24%, #6e2f22 50%, #4f1c14 76%, #874633 100%);   /* 6-dic: más oscuro (Kelly) */ -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 .14cqw .14cqw rgba(60, 15, 10, .75)) drop-shadow(0 0 1.6cqw rgba(255, 250, 245, .95)); }
+#sobre .destinatario em { display: block; margin-top: .1em; font: italic 600 4.4cqw/1.25 "Cormorant", Georgia, serif; color: #4e1530; text-shadow: 0 0 1.6cqw rgba(255, 250, 246, .95), 0 0 .6cqw rgba(255, 250, 246, .95); }
 #sobre .destinatario span { display: inline-block; margin-top: 1.6cqw; padding: 1.4cqw 3.4cqw 1.2cqw; border-radius: 99px; background: rgba(255, 248, 243, .88); border: 1px solid rgba(185, 112, 90, .7);
-  font: 600 3cqw/1 "Cinzel", serif; letter-spacing: .12em; text-transform: uppercase; color: #7a2a47; }
+  font: 600 3cqw/1 "Cinzel", serif; letter-spacing: .12em; text-transform: uppercase; color: #4e1530; }
 #sobre.abierto .destinatario { opacity: 0; }
 #confirma.familia { top: 1549cqw; padding-top: 3cqw; padding-bottom: 4cqw; }
 #confirma.familia .dato { font-size: 4.6cqw; line-height: 1.25; }
@@ -398,7 +399,7 @@ footer a { color: #f1c6ab; text-decoration: none; }
   const $ = id => document.getElementById(id);
   const C = CONFIG;
   /* invitación por familia: ?f=<código> */
-  const FAM = (() => { const f = new URLSearchParams(location.search).get('f'); return (f && C.familias && Object.prototype.hasOwnProperty.call(C.familias, f) && C.familias[f]) || null; })();
+  const FAM = (() => { let f = new URLSearchParams(location.search).get('f'); if (f && C.alias && Object.prototype.hasOwnProperty.call(C.alias, f)) f = C.alias[f]; return (f && C.familias && Object.prototype.hasOwnProperty.call(C.familias, f) && C.familias[f]) || null; })();
   const CUPOS = FAM ? FAM.cupos + '\u00a0' + (FAM.cupos === 1 ? 'persona' : 'personas') : '';
   document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
   $('invitacion').innerHTML = C.invitacion;
