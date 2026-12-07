@@ -77,7 +77,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
     li.innerHTML = '<h2></h2><div class="cupos"></div><div class="enlace"></div><a class="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
       '<div class="fila"><button type="button" class="copiar">Copiar</button><label><input type="checkbox"> Enviada</label></div>';
     li.querySelector('h2').textContent = f.nombre;
-    li.querySelector('.cupos').textContent = 'Cupo: ' + personas(f.cupos);
+    li.querySelector('.cupos').textContent = personas(f.cupos);
     li.querySelector('.enlace').textContent = f.enlace;
     li.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     const cb = li.querySelector('input'); cb.checked = !!hechas[f.codigo]; li.classList.toggle('enviada', cb.checked);

@@ -112,7 +112,9 @@ const CONFIG = {
     "patricia-martinez": { nombre: "Patricia Martínez", cupos: 1 },
     "johana-umana-y-familia": { nombre: "Johana Umaña y Familia", cupos: 5 },
     "pedro-amaya-y-esposa": { nombre: "Pedro Amaya y Esposa", cupos: 2 },
-    "marisol-bonilla-y-familia": { nombre: "Marisol Bonilla y Familia", cupos: 3 }
+    "marisol-bonilla-y-familia": { nombre: "Marisol Bonilla y Familia", cupos: 3 },
+    "pastor-segura": { nombre: "Pastor Segura", cupos: 1 },   // 6-dic: familia nueva sin costo
+    "martha-romero": { nombre: "Martha Romero", cupos: 1 }   // 6-dic: familia nueva sin costo
   },
   musica: "recursos/musica.mp3",                 // "A Thousand Years" (Christina Perri), la que pidió Valeri
   sobre: { imagen: "recursos/sobre-cerrado.webp?v=5", video: "recursos/sobre-video.mp4?v=5", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir", texto2: "Luego desliza hacia arriba para ver toda la información del evento" },
@@ -400,7 +402,7 @@ footer a { color: #f1c6ab; text-decoration: none; }
   const C = CONFIG;
   /* invitación por familia: ?f=<código> */
   const FAM = (() => { let f = new URLSearchParams(location.search).get('f'); if (f && C.alias && Object.prototype.hasOwnProperty.call(C.alias, f)) f = C.alias[f]; return (f && C.familias && Object.prototype.hasOwnProperty.call(C.familias, f) && C.familias[f]) || null; })();
-  const CUPOS = FAM ? FAM.cupos + '\u00a0' + (FAM.cupos === 1 ? 'persona' : 'personas') : '';
+  const CUPOS = FAM ? FAM.cupos + '\u00a0' + (FAM.cupos === 1 ? 'cupo' : 'cupos') : '';
   document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
   $('invitacion').innerHTML = C.invitacion;
   $('fiesta-lugar').textContent = C.fiesta.lugar; $('fiesta-direccion').textContent = C.fiesta.direccion;
