@@ -61,7 +61,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   const N = fams.length, KEY = 'valeri-enviadas';
   let hechas = {}; try { hechas = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(hechas)); } catch (e) {} };
-  const personas = n => n + ' ' + (n === 1 ? 'persona' : 'personas');
+  const personas = n => n + ' ' + (n === 1 ? 'cupo' : 'cupos');
   $('titulo').textContent = 'Invitaciones de Valeri Alejandra · ' + N + ' familias';
   const normal = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
