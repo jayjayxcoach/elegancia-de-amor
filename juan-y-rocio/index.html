@@ -451,6 +451,18 @@ footer a { color: var(--oro); text-decoration: none; }
 body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: none; }
 @media print { body.muestra > * { display: none !important; } }
+
+/* ---------- Nombre de la familia dentro del cuerpo (7-dic, aprobado por Jay) ---------- */
+#portada .para-portada { --x: 0px; top: 372px; width: 440px; text-align: center; text-shadow: 0 2px 10px rgba(20,4,8,.75); }
+#portada .pp-con { display: block; font-family: var(--serif); font-style: italic; font-size: 15px; color: #f6e7d7; letter-spacing: .5px; }
+#portada .pp-nombre { display: block; font-family: var(--serif); font-weight: 600; font-size: 23px; color: #f3dfaa; margin-top: 2px; }
+body.con-familia #portada .desliza { top: 448px !important; }
+body.con-familia #portada .chevron { top: 488px !important; }
+#lugar .lugar-para { font-size: 18px; line-height: 1.35; font-style: italic; margin: -6px 0 22px 4px; color: var(--vino-medio); }
+#lugar .lugar-para strong { font-style: normal; font-weight: 600; }
+#despedida .desp-para { margin: 6px auto 4px; }
+#despedida .desp-para strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 25px; color: #f3dfaa; text-wrap: balance; }
+#despedida .desp-y { display: block; font-style: italic; font-size: 15px; color: #f6e7d7; margin-top: 14px; }
 </style>
 <style>#marca,#marca-agua,#lib-marca,.marca-agua{display:none!important}</style>
 </head>
@@ -667,6 +679,22 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     const n = document.createElement('strong'); n.className = 'para-nombre'; n.textContent = SE.general;
     const g = document.createElement('span'); g.className = 'para-saludo'; g.textContent = SE.saludoGeneral || '';
     d.append(n, g); ESC.appendChild(d);
+  }
+
+  /* Nombre de la familia en la portada, el programa y la despedida (7-dic, aprobado por Jay) */
+  if (INV) {
+    document.body.classList.add('con-familia');
+    const nom = () => { const n = document.createElement('strong'); n.textContent = INV.nombre; return n; };
+    const p = document.createElement('div'); p.className = 'pos para-portada';
+    const con = document.createElement('span'); con.className = 'pp-con'; con.textContent = 'Con mucho cariño para';
+    const pn = nom(); pn.className = 'pp-nombre';
+    p.append(con, pn); $('portada').appendChild(p);
+    const g = document.createElement('p'); g.className = 'lugar-para';
+    const gs = document.createElement('span'); gs.textContent = (INV.solo ? ', te esperamos' : ', los esperamos') + ' con mucho cariño en cada momento de este día:';
+    g.append(nom(), gs); $('lugar-eventos').parentNode.insertBefore(g, $('lugar-eventos'));
+    $('despedida-titulo').textContent = INV.solo ? 'Te esperamos' : 'Los esperamos';
+    const d = document.createElement('div'); d.className = 'desp-para'; d.append(nom()); $('despedida-titulo').after(d);
+    const y = document.createElement('span'); y.className = 'desp-y'; y.textContent = 'con amor,'; $('despedida-nombres').before(y);
   }
 
   /* marca de agua (antes del pago); ?sinmarca solo la quita para revisar */

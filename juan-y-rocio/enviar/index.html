@@ -21,7 +21,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
 .fam.enviada { border-color: var(--verde); background: #f1faf4; }
 .fam h2 { font-size: 20px; line-height: 1.2; }
 .fam .cupos { margin-top: 3px; font-size: 15px; color: var(--oro); font-weight: 700; letter-spacing: .03em; }
-.fam .enlace { margin-top: 8px; font: 13px/1.35 ui-monospace, Consolas, monospace; color: #555; word-break: break-all; }
+.fam .enlace { margin-top: 8px; font: 14px/1.4 Georgia, serif; color: #555; white-space: pre-line; word-break: break-word; background: #fbf4ee; border-radius: 10px; padding: 8px 10px; }
 .fam .wa { display: flex; align-items: center; justify-content: center; margin-top: 12px; min-height: 54px; border-radius: 14px; background: #25a244; color: #fff; text-decoration: none; font: 700 18px Georgia, serif; }
 .fam .fila { display: flex; gap: 10px; margin-top: 10px; align-items: stretch; }
 .fam button { flex: 1; min-height: 46px; border-radius: 12px; border: 2px solid var(--vino); background: #fff; color: var(--vino); font: 700 16px Georgia, serif; }
@@ -57,7 +57,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   } catch (e) { $('error').style.display = 'block'; $('error').textContent = 'No pude leer la lista de familias. Recarga la página.'; return; }
 
   const base = new URL('../', location.href).href;          // la dirección de la propia página: sirve igual al liberar
-  const fams = Object.entries(C.porInvitado.lista).map(([codigo, f], i) => ({ n: i + 1, codigo, nombre: f.nombre, enlace: base + '?f=' + codigo }));
+  const fams = Object.entries(C.porInvitado.lista).map(([codigo, f], i) => ({ n: i + 1, codigo, nombre: f.nombre, solo: f.solo, enlace: base + '?f=' + codigo }));
   const N = fams.length, KEY = 'rocio-enviadas';
   let hechas = {}; try { hechas = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(hechas)); } catch (e) {} };
@@ -73,12 +73,15 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   const lista = $('lista');
   const filas = fams.map(f => {
     const li = document.createElement('li'); li.className = 'fam';
-    const msg = f.enlace;   // solo el enlace   // 6-dic, Kelly: «La quiero así tal cual», solo el enlace (la vista previa y la tarjeta dicen lo demás)
+    // 7-dic, Jay: para Rocío cada familia lleva su mensaje personalizado (no solo el enlace como Kelly)
+    const msg = f.solo
+      ? 'Hola, ' + f.nombre + ' 💌\nCon mucho cariño, Juan y Rocío te invitamos a nuestra boda el sábado 19 de diciembre de 2026.\nAquí está tu invitación 👇\n' + f.enlace
+      : 'Hola, ' + f.nombre + ' 💌\nCon mucho cariño, Juan y Rocío los invitamos a nuestra boda el sábado 19 de diciembre de 2026.\nAquí está su invitación 👇\n' + f.enlace;
     li.innerHTML = '<h2></h2><div class="cupos"></div><div class="enlace"></div><a class="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
       '<div class="fila"><button type="button" class="copiar">Copiar</button><label><input type="checkbox"> Enviada</label></div>';
     li.querySelector('h2').textContent = f.nombre;
     li.querySelector('.cupos').textContent = 'Invitación ' + f.n;
-    li.querySelector('.enlace').textContent = f.enlace;
+    li.querySelector('.enlace').textContent = msg;
     li.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     const cb = li.querySelector('input'); cb.checked = !!hechas[f.codigo]; li.classList.toggle('enviada', cb.checked);
     cb.addEventListener('change', () => { if (cb.checked) hechas[f.codigo] = 1; else delete hechas[f.codigo]; li.classList.toggle('enviada', cb.checked); guardar(); contar(); });
