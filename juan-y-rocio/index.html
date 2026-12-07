@@ -289,7 +289,7 @@ section { position: relative; }
 #carga.con-sobre { background: #1c060b; }
 #carga.con-sobre .logo, #carga.con-sobre > .texto { display: none; }
 #carga .sb-fondo { position: absolute; inset: -40px; background: url('recursos/portada-foto.jpg') center / cover; filter: blur(22px) brightness(.55); }
-#carga .escena { position: relative; width: min(100vw, 100svh * 9 / 16); height: 100vh; height: 100svh; container-type: inline-size; overflow: hidden; background: url('recursos/portada-foto.jpg') center top / cover; transition: transform 1.3s cubic-bezier(.55, 0, .3, 1) 1.7s, opacity .9s ease 2.1s; }
+#carga .escena { position: relative; flex: none; width: min(100%, 100svh * 9 / 16); height: 100vh; height: 100svh; container-type: inline-size; overflow: hidden; background: url('recursos/portada-foto.jpg') center top / cover; transition: transform 1.3s cubic-bezier(.55, 0, .3, 1) 1.7s, opacity .9s ease 2.1s; }
 #carga .escena::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(to bottom, rgba(35, 10, 16, 0), rgba(35, 10, 16, .92) 30%, #1f070d 70%); }
 #carga .escena .halo { position: absolute; left: 50%; bottom: 52cqw; width: 120cqw; height: 80cqw; transform: translateX(-50%); background: radial-gradient(ellipse at 50% 55%, rgba(255, 214, 140, .30), rgba(255, 200, 120, .10) 40%, transparent 68%); pointer-events: none; }
 #carga .ped { position: absolute; left: 50%; bottom: 17cqw; width: 64cqw; height: 42cqw; transform: translateX(-50%); }
