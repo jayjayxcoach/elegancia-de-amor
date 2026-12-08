@@ -9,7 +9,9 @@
 <meta property="og:title" content="Reserva la fecha · Los XV de Vale Acosta">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eleganciadeamor.com/vale-acosta">
-<meta property="og:image" content="https://eleganciadeamor.com/vale-acosta/recursos/rosa.jpg">
+<meta property="og:image" content="https://eleganciadeamor.com/vale-acosta/recursos/og-muestra.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:description" content="Toca la rosa encantada y descubre la fecha · 3 de abril de 2027">
 <meta name="format-detection" content="telephone=no">
 <style>
@@ -199,6 +201,10 @@ body{
 
 .sonido{position:fixed;top:12px;right:12px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid rgba(233,199,122,.4);background:rgba(34,3,10,.55);display:none}
 
+#marca-agua{position:fixed;inset:0;z-index:9800;pointer-events:none;background:var(--marca) 0 0/260px 200px repeat}
+.aviso-final{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(233,199,122,.75);margin-top:12px;display:none}
+.muestra .aviso-final{display:block}
+.muestra .hoja-caja a,.muestra .hoja-caja #lnApple{opacity:.45;pointer-events:none}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -253,6 +259,7 @@ body{
     <a id="lnGoogle" target="_blank" rel="noopener">Google Calendar</a>
     <button id="lnApple" type="button">iPhone · Apple</button>
     <a id="lnOutlook" target="_blank" rel="noopener">Outlook</a>
+    <p class="aviso-final">Se activa en la versión final</p>
     <button class="cerrar" id="cerrarHoja" type="button">Cerrar</button>
   </div>
 </div>
@@ -269,7 +276,8 @@ var CONFIG = {
   anio: 2027, mes: 3,                     // abril (0 = enero)
   diaMarcado: 3,
   toques: 3,
-  detalle: "¡Reserva la fecha! Pronto recibirás la invitación formal."
+  detalle: "¡Reserva la fecha! Pronto recibirás la invitación formal.",
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR" }   // al pagar: activa: false
 };
 
 (function(){
@@ -280,6 +288,16 @@ var pistaTxt= document.getElementById('pistaTxt');
 var marcas  = document.querySelectorAll('#cuentaPetalos i');
 var cal     = document.getElementById('cal');
 var taps = 0, revelado = false;
+
+/* ── marca de agua de prueba (hasta que pague) ── */
+if (CONFIG.muestra.activa && location.search.indexOf('sinmarca') < 0) {
+  document.body.classList.add('muestra');
+  var svgM = "<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><text x='130' y='100' text-anchor='middle' transform='rotate(-30 130 100)' font-family='Georgia,serif' font-size='15' letter-spacing='2' fill='rgba(255,236,196,0.2)'>" + CONFIG.muestra.texto + "</text></svg>";
+  var capa = document.createElement('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden','true');
+  capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svgM) + '")');
+  document.body.appendChild(capa);
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
 
 /* ── calendario de abril 2027 (empieza en domingo) ── */
 var dias = ['D','L','M','M','J','V','S'];
