@@ -292,8 +292,8 @@ body.esperando #fondo-fijo, body.esperando .invitacion { display: none; }   /* p
 .bloque { padding: 14cqw 0 0; }
 .tarjeta { position: relative; width: 86cqw; margin: 0 auto; padding: 13cqw 7cqw 14cqw; border-radius: 5cqw; background: var(--tarjeta); box-shadow: 0 12px 34px rgba(110, 40, 50, .18); }
 .tarjeta::before, .tarjeta::after { content: ""; position: absolute; z-index: 0; width: 34cqw; aspect-ratio: 420 / 324; background: var(--img-esquina) center / contain no-repeat; pointer-events: none; }
-.tarjeta::after { right: 3cqw; bottom: 3cqw; }
-.tarjeta::before { left: 3cqw; top: 3cqw; transform: rotate(180deg); }
+.tarjeta::after { right: 3cqw; bottom: 3cqw; scale: var(--esq-x, 1) var(--esq-y, 1); }   /* volteo automático: ver orientarEsquinas */
+.tarjeta::before { left: 3cqw; top: 3cqw; transform: rotate(180deg); scale: var(--esq-x, 1) var(--esq-y, 1); }
 .tarjeta > * { position: relative; z-index: 1; }
 .tarjeta .rama { position: absolute; z-index: 3; width: 44cqw; height: auto; left: -9cqw; top: -11cqw; pointer-events: none; }
 .tarjeta .rama.der { left: auto; right: -9cqw; transform: scaleX(-1); }
@@ -623,7 +623,29 @@ body.esperando #petalos { display: none; }
     if (ruta) { img.src = ruta; img.onerror = () => img.remove(); } else img.remove();
   });
   const raiz = document.querySelector('.invitacion');
-  if (IM.esquina) raiz.style.setProperty('--img-esquina', url(IM.esquina));
+  // ESQUINAS EN SU LUGAR (regla de Jay, 3 y 8-dic-2026): la imagen de Gemini puede venir como esquina izquierda o
+  // derecha, de arriba o de abajo. Se mira dónde está su ángulo (donde se juntan los dos brazos de la «L») y se voltea
+  // para que cada adorno abrace SU esquina de la tarjeta: el brazo largo sigue la raya del borde, nunca apunta afuera.
+  // --esq-x / --esq-y = 1 si la imagen ya es la esquina de ABAJO a la DERECHA; -1 si hay que voltearla.
+  const orientarEsquinas = (ruta) => {
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const n = 64, f = Math.round(n * .18), c = document.createElement('canvas'); c.width = c.height = n;
+        const g = c.getContext('2d'); g.drawImage(im, 0, 0, n, n);
+        const d = g.getImageData(0, 0, n, n).data; let izq = 0, der = 0, arr = 0, aba = 0;
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+          const a = d[(y * n + x) * 4 + 3];
+          if (x < f) izq += a; if (x >= n - f) der += a; if (y < f) arr += a; if (y >= n - f) aba += a;
+        }
+        raiz.style.setProperty('--esq-x', izq > der ? -1 : 1);
+        raiz.style.setProperty('--esq-y', arr > aba ? -1 : 1);
+        raiz.dataset.esquinas = (arr > aba ? 'arriba-' : 'abajo-') + (izq > der ? 'izquierda' : 'derecha');
+      } catch (e) {}
+    };
+    im.src = ruta;
+  };
+  if (IM.esquina) { raiz.style.setProperty('--img-esquina', url(IM.esquina)); orientarEsquinas(IM.esquina); }
   if (IM.mariposa) raiz.style.setProperty('--img-mariposa', url(IM.mariposa)); else $$('.mariposa').forEach(m => m.remove());
   if (IM.fondoLago) { $('fondo-fijo').classList.add('con-imagen'); $('fondo-fijo').style.setProperty('--img', url(IM.fondoLago)); }
   if (IM.fondoJardin) $('fondo-jardin').style.setProperty('--img', url(IM.fondoJardin));
