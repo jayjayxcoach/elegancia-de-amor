@@ -77,8 +77,8 @@ body{
 .revelado .rosa{--ry:0cqw;--rs:1}
 .rosa img{
   width:100%;height:100%;object-fit:cover;display:block;
-  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%);
-          mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%);
+  -webkit-mask-image:none;
+          mask-image:none;
   filter:brightness(var(--luz,1)) saturate(1.05);
   transition:filter .5s ease;
 }
@@ -171,6 +171,7 @@ body{
 
 .t-hora{font-family:'Cinzel',serif;font-size:3.2cqw;letter-spacing:.22em;color:var(--oro-claro);margin-top:1.6cqw;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .t-formal{font-family:'Great Vibes',cursive;font-size:6.6cqw;line-height:1.05;margin-top:4.2cqw;max-width:60cqw}
+.t-formal{filter:drop-shadow(0 2px 4px rgba(0,0,0,.9)) brightness(1.12)}
 
 /* ── DEBAJO DE LA TARJETA ── */
 .abajo{
@@ -239,7 +240,7 @@ body{
   </div>
 
   <div class="rosa" id="rosa" role="button" tabindex="0" aria-label="Toca la rosa encantada">
-    <img src="recursos/rosa.jpg" alt="Rosa encantada bajo la cúpula de cristal" draggable="false">
+    <img src="recursos/rosa.webp" alt="Rosa encantada bajo la cúpula de cristal" draggable="false">
   </div>
 
   <div class="pista" id="pista">
