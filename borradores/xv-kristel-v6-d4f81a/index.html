@@ -82,7 +82,7 @@ const CONFIG = {
 
   // ---------- Mensaje dentro del marco dorado ----------
   mensaje: {
-    texto: "Existen momentos en la vida que imaginamos, soñamos y esperamos, unos de esos momentos ha llegado."   // Isabel 20:14 UTC: captura con esa frase (v6)
+    texto: "Existen momentos en la vida que imaginamos, soñamos y esperamos, uno de esos momentos ha llegado."   // Isabel 20:14 UTC (captura) y frase confirmada en el pedido: «…uno de esos momentos ha llegado» (v6)
   },
 
   // ---------- Padres y padrinos ----------
@@ -191,7 +191,7 @@ const CONFIG = {
     iconoIglesia: "",
     iconoRecepcion: "recursos/icono-recepcion.webp",
     iconoVestimenta: "recursos/icono-vestimenta.webp",
-    iconoSobre: "recursos/icono-sobre.webp",        // sobre aguamarina con pétalos rojos
+    iconoSobre: "recursos/icono-sobre.webp",        // sobre aguamarina (v6: sin pétalos rojos)
     teEspero: ""
   },
 
@@ -522,6 +522,7 @@ body.esperando #fondo-fijo, body.esperando .invitacion { display: none; }   /* p
 #despedida .cierre:not(:has(.guirnalda)) { padding-top: 22cqw; }
 #despedida .cierre:not(:has(.rosal)) { padding-bottom: 14cqw; }
 #despedida .cierre > :not(.guirnalda):not(.rosal) { position: relative; z-index: 2; }
+#despedida .lampara { display: block; width: 46cqw; height: auto; margin: 0 auto 6cqw; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
 #despedida .frase { width: 78cqw; margin: 0 auto; font: italic 500 6.2cqw/1.4 var(--serif); color: var(--rosa-titulo); text-shadow: 0 0 12px rgba(255, 248, 244, .95), 0 0 3px rgba(255, 248, 244, .9); }
 #despedida .te-espero { width: 58cqw; height: auto; margin: 6cqw auto 0; filter: drop-shadow(0 3px 4px rgba(110, 50, 20, .35)); }
 #despedida .te-espero-texto { margin-top: 4cqw; --tam-nombre: 19cqw; }
@@ -866,6 +867,7 @@ body { background: #0c3e42; }
     <img class="portada-img" data-img="portada" alt="Kristel" decoding="async" width="1080" height="1920">
     <img class="arco-respaldo" id="arco-respaldo" alt="" decoding="async">
     <div class="velo"></div>
+    <img class="p-rosas" src="recursos/palacio-agrabah.webp" alt="" decoding="async">
     <div class="destellos"></div>
     <div class="encabezado">
       <p class="arriba" id="arriba"></p>
@@ -1040,6 +1042,7 @@ body { background: #0c3e42; }
       <img class="guirnalda" data-img="guirnalda" alt="" loading="lazy" decoding="async">
       <div class="destellos"></div>
       <div class="mariposa" style="--w:9cqw;right:8cqw;top:40cqw;--d:16s;--r:-4s;--giro:16deg;--x1:-14cqw;--y1:8cqw;--x2:-26cqw;--y2:-2cqw;--x3:-10cqw;--y3:-10cqw"><div class="cuerpo"><i></i><i></i></div></div>
+      <img class="lampara revela" src="recursos/lampara.webp" alt="" loading="lazy" decoding="async">
       <p class="frase revela" id="despedida-frase"></p>
       <div class="revela" id="te-espero"></div>
       <p class="caps fecha-corta revela" id="fecha-corta"></p>
