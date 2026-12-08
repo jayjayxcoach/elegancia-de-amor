@@ -23,7 +23,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="1000">
-<meta property="og:image:alt" content="Sobre aguamarina con sello dorado, rosas rojas y mariposas doradas">
+<meta property="og:image:alt" content="Sobre aguamarina con sello dorado">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://eleganciadeamor.com/borradores/xv-kristel-v6-d4f81a/recursos/vista-previa.jpg">
 <link rel="icon" href="recursos/vista-previa.jpg">
@@ -82,7 +82,7 @@ const CONFIG = {
 
   // ---------- Mensaje dentro del marco dorado ----------
   mensaje: {
-    texto: "Hay momentos que se esperan toda la vida… Hoy, entre rosas y mariposas, celebro mis quince años y el comienzo de un nuevo capítulo lleno de sueños, ilusiones y bendiciones."
+    texto: "Existen momentos en la vida que imaginamos, soñamos y esperamos, unos de esos momentos ha llegado."   // Isabel 20:14 UTC: captura con esa frase (v6)
   },
 
   // ---------- Padres y padrinos ----------
@@ -179,14 +179,14 @@ const CONFIG = {
     portada: "recursos/portada-foto.webp",           // foto de Kristel (Isabel, 8-dic) en blanco y negro, entera, sin recorte
     nombreOro: "recursos/nombre-oro.webp",           // «Kristel» en oro (Gemini), como el nombre de la muestra
     fondo: "recursos/fondo.webp",                    // terciopelo aguamarina con mariposas doradas y rosas rojas (fondo de la muestra recoloreado)
-    guirnalda: "recursos/guirnalda-roja.webp",        // rosas rojas con hojas de oro (de la muestra)
+    guirnalda: "",        // v6: Isabel 20:15 UTC «Quitar todas las rosas rojas»
     rosal: "",
     marcoFiligrana: "recursos/marco-filigrana.webp", // arco de oro SIN ramos de rosas (v6: Isabel pidió quitarlos)
     ventanaMarco: { x: 13.3, y: 15.4, w: 73.6, h: 76.1 },
     textoMarco: { x: 21, y: 23, w: 58, h: 50 },
     corona: "recursos/corona.webp",                  // tiara de oro con rubíes (de la muestra)
     esquina: "recursos/esquina.webp",
-    mariposa: "recursos/mariposa.webp",
+    mariposa: "",   // v6: «los destellos de mariposas» fuera
     iconoCalendario: "recursos/icono-calendario.webp",
     iconoIglesia: "",
     iconoRecepcion: "recursos/icono-recepcion.webp",
@@ -198,7 +198,7 @@ const CONFIG = {
   titulos: {},
   marcoFlores: "",
   misXvOro: "",
-  petalos: true,            // pétalos dorados cayendo
+  petalos: false,           // v6: «las hojitas que caen» fuera (Isabel 20:15 UTC)
 
   // ---------- Música ----------
   musica: "recursos/musica.mp3"     // «La Valse de L'Amour» (Patrick Doyle), el enlace de Isabel (19:16 UTC, youtu.be/xAJIMBqlGWo), desde el segundo 5 como pidió (19:17); reemplaza «Princesa Mía»
@@ -866,7 +866,6 @@ body { background: #0c3e42; }
     <img class="portada-img" data-img="portada" alt="Kristel" decoding="async" width="1080" height="1920">
     <img class="arco-respaldo" id="arco-respaldo" alt="" decoding="async">
     <div class="velo"></div>
-    <img class="p-rosas" src="recursos/portada-rosas.webp" alt="" decoding="async">
     <div class="destellos"></div>
     <div class="encabezado">
       <p class="arriba" id="arriba"></p>
@@ -1360,7 +1359,6 @@ body { background: #0c3e42; }
       '<img class="capa marco" alt="" decoding="async">' +
 
       '<div class="capa luz-oro"></div>' +
-      [[-34,-42,-30,1.9],[30,-46,25,2.0],[-44,-8,-50,2.1],[42,-12,40,2.2],[-22,-58,-15,2.3],[18,-60,18,2.4],[-38,22,-35,2.2],[36,20,30,2.3]].map(v => '<div class="capa vuela" style="--x:' + v[0] + 'cqw;--y:' + v[1] + 'cqw;--r:' + v[2] + 'deg;--d:' + v[3] + 's"><img src="recursos/mariposa.webp" alt=""></div>').join('') +
       '<div class="capa sobre-nombre"><div class="sn-nombre">' + ((CONFIG.imagenes || {}).nombreOro ? '<img class="sn-img" src="' + CONFIG.imagenes.nombreOro + '" alt="' + CONFIG.nombre + '">' : CONFIG.nombre) + '</div><div class="sn-xv">Mis XV Años</div></div>' +
       (AP.video ? '<video class="capa video" muted playsinline preload="auto"></video>' : '') +
       '<div class="capa sello"><img alt="" decoding="async"><b></b></div>' +
