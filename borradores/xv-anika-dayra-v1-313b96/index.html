@@ -50,7 +50,7 @@ const CONFIG = {
                   boton: "Confirmar", whatsapp: "",   // número con código de país, sin + ni espacios (SOLO cuando pague)
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Anika Dayra 🌹" },
   despedida: { frase: "Gracias por ser parte de mi cuento" },
-  musica: "recursos/musica.mp3?v=1",           // Beauty and the Beast (tema de La Bella y la Bestia; ella no nombró canción)
+  musica: "recursos/musica.mp3?v=2",           // Beauty and the Beast (tema de La Bella y la Bestia; ella no nombró canción)
   muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" }   // al pagar: activa: false
 };
 </script>
@@ -197,6 +197,8 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
   #apertura .sello { width: calc(100svh * .106875); }
 }
 
+/* papás: cursiva clara con sombra para que se lean sobre el castillo (Anika v1) */
+#familia .script { font-family: 'Cormorant', Georgia, serif !important; font-style: italic; font-weight: 600; background: none !important; -webkit-text-fill-color: #fff7e2 !important; color: #fff7e2; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.85), 0 0 22px rgba(40,12,8,.7); padding: 0; margin: 0; }
 </style>
 </head>
 <body class="cerrado">
@@ -220,7 +222,7 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
   </section>
 
   <!-- 2 · la escalinata con faroles: familia -->
-  <section class="escena" style="--img: url('recursos/e02-escalinata.webp?v=1'); --ty: 15%; --vy: 22%; --vh: 34%; --vo: .66">
+  <section class="escena" style="--img: url('recursos/e02-escalinata.webp?v=1'); --ty: 15%; --vy: 22%; --vh: 34%; --vo: .85">
     <div class="velo"></div>
     <div class="texto" id="familia"></div>
   </section>
@@ -306,7 +308,7 @@ pon('m1', C.mensaje[0]); pon('m2', C.mensaje[1] || ''); pon('firma', C.nombre);
   const f = $('familia');
   f.appendChild(el('p', 'caps revela', C.familia.titulo));
   const n = el('p', 'revela', null, 'margin-top: 4cqw');
-  C.familia.nombres.forEach((x, i) => { if (i) n.appendChild(el('span', 'y', '&')); const s = el('span', 'script', x); s.style.setProperty('--tam', Math.min(11, 150 / Math.max(...C.familia.nombres.map(z => z.length))).toFixed(1) + 'cqw'); n.appendChild(s); n.appendChild(document.createElement('br')); });
+  C.familia.nombres.forEach((x, i) => { if (i) n.appendChild(el('span', 'y', '&')); const s = el('span', 'script', x); s.style.setProperty('--tam', Math.min(8.4, 165 / Math.max(...C.familia.nombres.map(z => z.length))).toFixed(1) + 'cqw'); n.appendChild(s); n.appendChild(document.createElement('br')); });
   if (!C.familia.nombres.length && C.familia.porConfirmar) n.appendChild(el('span', 'pc', C.familia.porConfirmar, 'display:block'));
   f.appendChild(n);
 })();
