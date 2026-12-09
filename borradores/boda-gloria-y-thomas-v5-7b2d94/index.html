@@ -251,10 +251,6 @@ a celebrar nuestra boda</p><h2 class="script revela" style="--tam: 12cqw; margin
     <p class="nota revela">Zona rural: llega con la ubicación del mapa</p>
     <p class="revela"><span class="polaroid"><img src="recursos/entrada.webp?v=5" alt="Entrada al condominio"><span>Entrada al condominio</span></span></p></div></section>
 
-  <section class="escena claro " id="e08b" style="--img: url('recursos/e08b.webp?v=5'); --ty: 14%; --vy: 24%; --vh: 24%; --vo: 0.6"><div class="velo"></div><div class="texto"><h2 class="script revela" style="--tam: 11cqw">¿No puedes acompañarnos?</h2><p class="parrafo revela" style="margin-top: 2cqw">Míranos en vivo desde donde estés.</p>
-    <p class="revela"><button class="boton prox" id="envivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg><span>Transmisión en vivo</span></button></p>
-    <p class="caps revela" id="envivo-prox" style="margin: 3cqw auto 0; width: max-content; padding: 1.4cqw 4cqw; border-radius: 99px; background: rgba(255,246,232,.9); color: #6b0f1c; font-size: 3.2cqw; font-weight: 700">Enlace próximamente</p></div></section>
-
   <section class="escena claro " id="e09" style="--img: url('recursos/e09.webp?v=5'); --ty: 16%; --vy: 21%; --vh: 14%; --vo: 0.5"><div class="velo"></div><div class="texto"><h2 class="script revela" style="--tam: 13cqw">Nuestros momentos</h2></div></section>
 
   <section class="escena  " id="e10" style="--img: url('recursos/e10.webp?v=5'); --ty: 15%; --vy: 25%; --vh: 26%; --vo: 0.5"><div class="velo"></div><div class="texto"><h2 class="script revela" style="--tam: 11cqw">Confirma tu Asistencia</h2><p class="parrafo revela" style="margin-top: 2cqw">Será un honor compartir este día contigo.
@@ -280,8 +276,6 @@ const corta = String(fe.dia).padStart(2, '0') + ' · ' + String(fe.mes).padStart
 pon('pt-fecha2', String(fe.dia).padStart(2,'0') + '.' + String(fe.mes).padStart(2,'0') + '.' + fe.anio); pon('fecha-corta', corta);
 pon('dia-semana', DIA[new Date(fe.anio, fe.mes - 1, fe.dia).getDay()]); pon('dia', fe.dia); pon('anio', fe.anio); pon('mes', MES[fe.mes - 1]);
 $('mapa').href = C.mapa;
-if (C.transmision) { $('envivo-prox').style.display = 'none'; }
-$('envivo').addEventListener('click', () => { if (C.transmision) open(C.transmision, '_blank'); else aviso("El enlace de la transmisión llega pronto ✨"); });
 // ---- participación: misma página con la palabra «participación» y la transmisión (?participacion)
 if (/[?&]participacion/.test(location.search)) { $('inv-t').textContent = '¡Te hacemos partícipe!'; $('inv-x').textContent = 'Acompáñanos en vivo, desde donde estés, en el día más importante de nuestras vidas.'; $('e07-c').textContent = 'Con la bendición de Dios\ntenemos el honor de hacerte partícipe\nde nuestra boda'; }
 // ---- cuenta regresiva (hora del lugar) ----
