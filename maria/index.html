@@ -558,7 +558,7 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
     if (co.modo === 'whatsapp') {   // v13: a su WhatsApp (en la muestra va apagado)
       if (!co.whatsapp || C.muestra.activa) { aviso(C.muestra.aviso); return; }
       const si = fm.asiste.value === 'Sí', ac = si ? parseInt(fm.acompanantes.value || '0', 10) : 0;
-      const t = ['¡Hola! Soy ' + fm.nombre.value.trim() + ' (' + FAM.nombre + ', ' + FAM.cupos + ' cupos).',
+      const t = ['¡Hola! Soy ' + fm.nombre.value.trim() + ' (' + FAM.nombre + ', ' + FAM.cupos + (FAM.cupos === 1 ? ' cupo).' : ' cupos).'),
         si ? 'Confirmo mi asistencia a los XV años de María Victoria 💙' : 'No podré asistir a los XV años de María Victoria, ¡gracias por la invitación! 💙',
         si ? 'Asistimos: ' + (ac + 1) + (fm.nombres_acompanantes.value.trim() ? ' (' + fm.nombres_acompanantes.value.trim() + ')' : '') : '',
         fm.mensaje.value.trim() ? 'Mensaje: ' + fm.mensaje.value.trim() : ''].filter(Boolean).join('\n');
