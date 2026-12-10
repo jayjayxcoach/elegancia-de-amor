@@ -93,7 +93,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   const mensaje = enlace => texto.value.trim() ? texto.value.trim() + '\n\n' + enlace : enlace;
   const botones = [];
   const poner = () => {
-    botones.forEach(b => { b.a.href = 'https://wa.me/?text=' + encodeURIComponent(mensaje(b.enlace)); });
+    botones.forEach(b => { b.a.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(mensaje(b.enlace)); });
     try { localStorage.setItem(KEYD, texto.value); } catch (e) {}
   };
   texto.addEventListener('input', poner);
@@ -110,7 +110,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
     li.querySelector('h2').textContent = f.nombre;
     li.querySelector('.cupos').textContent = personas(f.cupos);
     li.querySelector('.enlace').textContent = f.enlace;
-    const wa = li.querySelector('.wa'); botones.push({ a: wa, enlace: f.enlace }); wa.href = 'https://wa.me/?text=' + encodeURIComponent(mensaje(f.enlace));
+    const wa = li.querySelector('.wa'); botones.push({ a: wa, enlace: f.enlace }); wa.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(mensaje(f.enlace));
     const cb = li.querySelector('input'); cb.checked = !!hechas[f.codigo]; li.classList.toggle('enviada', cb.checked);
     cb.addEventListener('change', () => { if (cb.checked) hechas[f.codigo] = 1; else delete hechas[f.codigo]; li.classList.toggle('enviada', cb.checked); guardar(); contar(); });
     const bt = li.querySelector('.copiar');
