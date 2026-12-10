@@ -562,7 +562,7 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
         si ? 'Confirmo mi asistencia a los XV años de María Victoria 💙' : 'No podré asistir a los XV años de María Victoria, ¡gracias por la invitación! 💙',
         si ? 'Asistimos: ' + (ac + 1) + (fm.nombres_acompanantes.value.trim() ? ' (' + fm.nombres_acompanantes.value.trim() + ')' : '') : '',
         fm.mensaje.value.trim() ? 'Mensaje: ' + fm.mensaje.value.trim() : ''].filter(Boolean).join('\n');
-      window.open('https://wa.me/' + co.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(t), '_blank');
+      window.open('https://api.whatsapp.com/send?phone=' + co.whatsapp.replace(/\D/g, '') + '&text=' + encodeURIComponent(t), '_blank');
       fm.classList.add('enviado'); return;
     }
     if (!co.hoja || (C.muestra.activa && !location.search.includes('prueba'))) { aviso(C.muestra.aviso); return; }
