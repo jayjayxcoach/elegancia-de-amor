@@ -55,7 +55,7 @@ const CONFIG = {
                   boton: "Confirmar asistencia", whatsapp: "",
                   // formulario DENTRO de la invitación (nombre, si asiste y cuántas personas; Luis 10-dic). Guarda en la hoja de Google del equipo.
                   formulario: { titulo: "Confirma tu asistencia", nota: "Antes del 5 de marzo", nombre: "Nombre y apellido", asistira: "¿Asistirás?", si: "Sí, allí estaré", no: "No podré",
-                                cuantos: "¿Cuántas personas asisten?", maximoGeneral: 10,   // en los enlaces de familia el máximo son sus cupos
+                                cuantos: "¿Cuántas personas asisten?",   // solo en los enlaces de familia (de 1 a sus cupos); en el general cada invitado es individual y cuenta 1
                                 enviar: "Enviar confirmación", gracias: "¡Gracias!", graciasTexto: "Tu respuesta quedó registrada." },
                   envio: { url: "https://docs.google.com/forms/d/e/1FAIpQLScvObH2d7YyrevN85CtuxBJM-k9Vtv34qLKlZrViZod2fGMow/formResponse",
                            nombre: "entry.1232520511", asiste: "entry.1566639433", cuantos: "entry.2037338092", si: "Sí, allí estaré 🌹", no: "No podré asistir" },
@@ -491,8 +491,8 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
   vf.querySelectorAll('[data-t]').forEach(x => x.textContent = FT[x.dataset.t] || '');
   const cerrar = () => { vf.classList.remove('abierta'); document.body.classList.remove('con-ventana'); };
   if (FAM) { const ps = el('p', 'pase', FAM.nombre); ps.append(document.createElement('br'), 'Válida para ' + CUPOS); fm.querySelector('.nota').after(ps); }
-  // ¿cuántas personas? en familia hasta sus cupos; en el enlace general hasta maximoGeneral
-  const bloque = $('vf-cuantos'), numeros = bloque.querySelector('.numeros'), tope = FAM ? FAM.cupos : FT.maximoGeneral;
+  // ¿cuántas personas? solo en familia (de 1 a sus cupos); el invitado del enlace general es individual
+  const bloque = $('vf-cuantos'), numeros = bloque.querySelector('.numeros'), tope = FAM ? FAM.cupos : 0;
   numeros.style.setProperty('--col', Math.min(tope, 5));
   for (let i = 1; i <= tope; i++) {
     const op = el('label', 'op'), r = el('input'); r.type = 'radio'; r.name = 'cuantos'; r.value = i; r.defaultChecked = tope === 1;
@@ -500,7 +500,7 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
     op.append(r, el('span', null, String(i))); numeros.appendChild(op);
   }
   if (FAM) bloque.querySelector('.maximo').textContent = 'Máximo ' + CUPOS;
-  const verCuantos = () => { bloque.hidden = fm.asiste.value !== 'si'; };
+  const verCuantos = () => { bloque.hidden = !FAM || fm.asiste.value !== 'si'; };
   fm.querySelectorAll('input[name=asiste]').forEach(x => x.addEventListener('change', verCuantos));
   $('confirmar').addEventListener('click', () => { fm.reset(); verCuantos(); numeros.classList.remove('falta'); if (FAM) fm.nombre.value = FAM.nombre; fm.classList.remove('enviado'); vf.classList.add('abierta'); document.body.classList.add('con-ventana'); });
   $('vf-cerrar').addEventListener('click', cerrar);
@@ -511,7 +511,7 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
     e.preventDefault();
     const nombre = fm.nombre.value.trim();
     if (!nombre) { fm.nombre.focus(); fm.nombre.classList.add('falta'); return; }
-    const va = fm.asiste.value === 'si', cuantos = va ? (numeros.querySelector('input:checked') || {}).value : '';
+    const va = fm.asiste.value === 'si', cuantos = !va ? '' : FAM ? (numeros.querySelector('input:checked') || {}).value : '1';
     if (va && !cuantos) { numeros.classList.add('falta'); aviso('Elige cuántas personas asisten'); return; }
     // ?prueba = envío de prueba del equipo
     if (C.muestra.activa && !location.search.includes('prueba')) { aviso(C.muestra.aviso); return; }
