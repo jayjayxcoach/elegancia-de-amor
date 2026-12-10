@@ -1,0 +1,49 @@
+{
+ "ancho": 1080,
+ "alto_tramo": 1920,
+ "total": 13750,
+ "tramos": {
+  "t1": 0,
+  "t2": 1690,
+  "t3": 3380,
+  "t4": 5070,
+  "t5": 6760,
+  "t6": 8450,
+  "t7": 10140,
+  "t8": 11830
+ },
+ "rebanadas": [
+  [
+   "escena-01.webp",
+   1920
+  ],
+  [
+   "escena-02.webp",
+   1920
+  ],
+  [
+   "escena-03.webp",
+   1920
+  ],
+  [
+   "escena-04.webp",
+   1920
+  ],
+  [
+   "escena-05.webp",
+   1920
+  ],
+  [
+   "escena-06.webp",
+   1920
+  ],
+  [
+   "escena-07.webp",
+   1920
+  ],
+  [
+   "escena-08.webp",
+   310
+  ]
+ ]
+}
