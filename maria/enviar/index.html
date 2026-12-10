@@ -28,6 +28,11 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
 .fam button.ok { background: var(--vino); color: #fff; }
 .fam label { flex: 1.3; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; background: #e6edf7; font: 700 16px Georgia, serif; cursor: pointer; }
 .fam label input { width: 24px; height: 24px; accent-color: var(--verde); }
+#dedic { max-width: 616px; margin: 12px auto 0; width: calc(100% - 24px); background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(30, 60, 110, .15); }
+#dedic h2 { font-size: 18px; }
+#dedic p { margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--oro); }
+#texto { width: 100%; margin-top: 10px; padding: 12px; border: 2px solid var(--rosa); border-radius: 12px; font: 16px/1.4 Georgia, serif; color: var(--vino); resize: vertical; }
+#propuesta { width: 100%; margin-top: 8px; min-height: 46px; border-radius: 12px; border: 2px solid var(--vino); background: #fff; color: var(--vino); font: 700 16px Georgia, serif; }
 #vacio { display: none; text-align: center; padding: 30px; font-size: 17px; }
 #error { display: none; margin: 20px; padding: 16px; border-radius: 12px; background: #fff; color: #a00; font-size: 16px; }
 </style>
@@ -40,6 +45,12 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   <input id="buscar" type="search" placeholder="Buscar familia…" autocomplete="off" aria-label="Buscar familia">
 </header>
 <div id="error"></div>
+<section id="dedic">
+  <h2>💌 Tu dedicatoria</h2>
+  <p>Lo que escribas aquí sale en el mensaje de cada familia, encima de su enlace. Si lo dejas vacío, va solo el enlace.</p>
+  <textarea id="texto" rows="6" placeholder="Escribe aquí tu dedicatoria…" aria-label="Tu dedicatoria"></textarea>
+  <button type="button" id="propuesta">Usar la dedicatoria que te propusimos</button>
+</section>
 <ul id="lista"></ul>
 <p id="vacio">No hay ninguna familia con ese nombre.</p>
 
@@ -68,20 +79,43 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
     $('contador').textContent = n + ' de ' + N + ' enviadas';
     $('barra').firstElementChild.style.width = (100 * n / N) + '%';
   };
+  /* dedicatoria (Alba Luz, 9-dic): la escribe o la carga ella; se guarda en su teléfono */
+  const PROPUESTA = [
+    '🦋 *Hay sueños que se cumplen, y este es uno de ellos* 🦋',
+    'Con todo el amor de nuestro corazón, Milton David Bustamante y Alba Luz Gómez te invitamos a celebrar los XV años de nuestra princesa, *María Victoria* 💙',
+    'Queremos que seas parte de esta noche mágica, llena de música, risas y recuerdos para toda la vida ✨',
+    '💌 Toca el enlace, abre el sobre y descubre cada detalle de su gran noche.',
+    '📲 Confirma tu asistencia con el botón «Confirmar» dentro de la invitación.',
+    '¡Te esperamos para brindar juntos por ella! 🥂'
+  ].join('\n\n');
+  const KEYD = 'maria-dedicatoria', texto = $('texto');
+  try { texto.value = localStorage.getItem(KEYD) || ''; } catch (e) {}
+  const mensaje = enlace => texto.value.trim() ? texto.value.trim() + '\n\n' + enlace : enlace;
+  const botones = [];
+  const poner = () => {
+    botones.forEach(b => { b.a.href = 'https://wa.me/?text=' + encodeURIComponent(mensaje(b.enlace)); });
+    try { localStorage.setItem(KEYD, texto.value); } catch (e) {}
+  };
+  texto.addEventListener('input', poner);
+  $('propuesta').addEventListener('click', () => {
+    if (texto.value.trim() && texto.value !== PROPUESTA && !confirm('¿Cambiar lo que escribiste por la dedicatoria propuesta?')) return;
+    texto.value = PROPUESTA; poner();
+  });
+
   const lista = $('lista');
   const filas = fams.map(f => {
     const li = document.createElement('li'); li.className = 'fam';
-    const msg = f.enlace;
     li.innerHTML = '<h2></h2><div class="cupos"></div><div class="enlace"></div><a class="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
       '<div class="fila"><button type="button" class="copiar">Copiar</button><label><input type="checkbox"> Enviada</label></div>';
     li.querySelector('h2').textContent = f.nombre;
     li.querySelector('.cupos').textContent = personas(f.cupos);
     li.querySelector('.enlace').textContent = f.enlace;
-    li.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    const wa = li.querySelector('.wa'); botones.push({ a: wa, enlace: f.enlace }); wa.href = 'https://wa.me/?text=' + encodeURIComponent(mensaje(f.enlace));
     const cb = li.querySelector('input'); cb.checked = !!hechas[f.codigo]; li.classList.toggle('enviada', cb.checked);
     cb.addEventListener('change', () => { if (cb.checked) hechas[f.codigo] = 1; else delete hechas[f.codigo]; li.classList.toggle('enviada', cb.checked); guardar(); contar(); });
     const bt = li.querySelector('.copiar');
     bt.addEventListener('click', async () => {
+      const msg = mensaje(f.enlace);
       try { await navigator.clipboard.writeText(msg); }
       catch (e) { const t = document.createElement('textarea'); t.value = msg; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); }
       bt.textContent = '¡Copiado!'; bt.classList.add('ok'); setTimeout(() => { bt.textContent = 'Copiar'; bt.classList.remove('ok'); }, 1500);
