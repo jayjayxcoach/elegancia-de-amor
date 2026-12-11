@@ -57,9 +57,10 @@ const CONFIG = {
                   // formulario DENTRO de la invitación (nombre, si asiste y cuántas personas; Luis 10-dic). Guarda en la hoja de Google del equipo.
                   formulario: { titulo: "Confirma tu asistencia", nota: "Antes del 5 de marzo", nombre: "Nombre y apellido", asistira: "¿Asistirás?", si: "Sí, allí estaré", no: "No podré",
                                 cuantos: "¿Cuántas personas asisten?",   // solo en los enlaces de familia (de 1 a sus cupos); en el general cada invitado es individual y cuenta 1
+                                quienes: "¿Quiénes asisten?", quien: "Nombre y apellido",   // solo en familia y solo si confirman menos cupos de los suyos (Luis 11-dic)
                                 enviar: "Enviar confirmación", gracias: "¡Gracias!", graciasTexto: "Tu respuesta quedó registrada." },
                   envio: { url: "https://docs.google.com/forms/d/e/1FAIpQLScvObH2d7YyrevN85CtuxBJM-k9Vtv34qLKlZrViZod2fGMow/formResponse",
-                           nombre: "entry.1232520511", asiste: "entry.1566639433", cuantos: "entry.2037338092", si: "Sí, allí estaré 🌹", no: "No podré asistir" },
+                           nombre: "entry.1232520511", asiste: "entry.1566639433", cuantos: "entry.2037338092", quienes: "entry.1176476446", si: "Sí, allí estaré 🌹", no: "No podré asistir" },
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Vale Acosta 🌹" },
   // ---------- Por familia: cada familia recibe SU enlace …/?f=<código>. Sin ?f= es el enlace general (amigos), igual que la v6 ----------
   familias: {
@@ -228,6 +229,7 @@ body.muestra #ventana-confirma input { -webkit-user-select: text; user-select: t
 #ventana-confirma .cerrar { position: absolute; top: 6px; right: 10px; width: 40px; height: 40px; border: 0; background: none; color: #fbe6a8; font: 30px/1 Georgia, serif; cursor: pointer; }
 #ventana-confirma label, #ventana-confirma .etq { display: block; margin-top: 20px; font: 600 13px/1.3 var(--caps); letter-spacing: .12em; text-transform: uppercase; color: #f6dfa4; }
 #ventana-confirma input[type=text] { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid #e2bd6a; background: #fffaf0; color: #3d0712; font: 600 18px/1.2 'Cormorant', Georgia, serif; }
+#ventana-confirma input[type=text][hidden] { display: none; }
 #ventana-confirma input.falta { box-shadow: 0 0 0 3px #ffb4a8; }
 #ventana-confirma .dos { display: flex; gap: 10px; margin-top: 8px; }
 #ventana-confirma .op { flex: 1; margin: 0; }
@@ -405,6 +407,10 @@ body.muestra #ventana-confirma input { -webkit-user-select: text; user-select: t
       <div class="numeros" role="radiogroup" aria-label="Cuántas personas asisten"></div>
       <p class="maximo"></p>
     </div>
+    <div id="vf-quienes" hidden>
+      <p class="etq" data-t="quienes"></p>
+      <div class="lista"></div>
+    </div>
     <button type="submit" class="enviar" data-t="enviar"></button>
     <div class="gracias"><b data-t="gracias"></b><p data-t="graciasTexto"></p></div>
   </form>
@@ -515,9 +521,22 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
     op.append(r, el('span', null, String(i))); numeros.appendChild(op);
   }
   if (FAM) bloque.querySelector('.maximo').textContent = 'Máximo ' + CUPOS;
-  const verCuantos = () => { bloque.hidden = !FAM || fm.asiste.value !== 'si'; };
+  // ¿quiénes? solo si la familia confirma MENOS cupos de los que tiene: un renglón por cada persona que va (lo escrito no se pierde al cambiar el número)
+  const bq = $('vf-quienes'), lista = bq.querySelector('.lista');
+  const verQuienes = () => {
+    const n = Number((numeros.querySelector('input:checked') || {}).value || 0), parcial = !!FAM && fm.asiste.value === 'si' && n > 0 && n < tope;
+    bq.hidden = !parcial; if (!parcial) return;
+    while (lista.children.length < n) {
+      const i = el('input'), k = lista.children.length + 1; i.type = 'text'; i.maxLength = 60; i.autocomplete = 'off';
+      i.placeholder = FT.quien; i.setAttribute('aria-label', FT.quien + ' de la persona ' + k);
+      i.addEventListener('input', () => i.classList.remove('falta')); lista.appendChild(i);
+    }
+    [...lista.children].forEach((i, k) => { i.hidden = k >= n; });
+  };
+  numeros.addEventListener('change', verQuienes);
+  const verCuantos = () => { bloque.hidden = !FAM || fm.asiste.value !== 'si'; verQuienes(); };
   fm.querySelectorAll('input[name=asiste]').forEach(x => x.addEventListener('change', verCuantos));
-  $('confirmar').addEventListener('click', () => { fm.reset(); verCuantos(); numeros.classList.remove('falta'); if (FAM) fm.nombre.value = FAM.nombre; fm.classList.remove('enviado'); vf.classList.add('abierta'); document.body.classList.add('con-ventana'); });
+  $('confirmar').addEventListener('click', () => { fm.reset(); lista.textContent = ''; verCuantos(); numeros.classList.remove('falta'); if (FAM) fm.nombre.value = FAM.nombre; fm.classList.remove('enviado'); vf.classList.add('abierta'); document.body.classList.add('con-ventana'); });
   $('vf-cerrar').addEventListener('click', cerrar);
   vf.addEventListener('click', e => { if (e.target === vf) cerrar(); });
   fm.nombre.addEventListener('input', () => fm.nombre.classList.remove('falta'));
@@ -528,11 +547,14 @@ let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.class
     if (!nombre) { fm.nombre.focus(); fm.nombre.classList.add('falta'); return; }
     const va = fm.asiste.value === 'si', cuantos = !va ? '' : FAM ? (numeros.querySelector('input:checked') || {}).value : '1';
     if (va && !cuantos) { numeros.classList.add('falta'); aviso('Elige cuántas personas asisten'); return; }
+    const campos = bq.hidden ? [] : [...lista.children].filter(i => !i.hidden), vacio = campos.find(i => !i.value.trim());
+    if (vacio) { vacio.classList.add('falta'); vacio.focus(); aviso('Escribe el nombre de quienes asisten'); return; }
     // ?prueba = envío de prueba del equipo
     if (C.muestra.activa && !location.search.includes('prueba')) { aviso(C.muestra.aviso); return; }
     if (enviando) return; enviando = true;
     const datos = new URLSearchParams();
     datos.append(EN.nombre, FAM ? nombre + ' (' + FAM.nombre + ' · ' + FAM.cupos + ' cupos)' : nombre); datos.append(EN.asiste, va ? EN.si : EN.no); datos.append(EN.cuantos, va ? cuantos : '0');
+    if (campos.length) datos.append(EN.quienes, campos.map(i => i.value.trim()).join(', '));
     fetch(EN.url, { method: 'POST', mode: 'no-cors', body: datos })
       .then(() => fm.classList.add('enviado'), () => aviso('No se pudo enviar. Revisa tu internet e inténtalo otra vez.'))
       .finally(() => { enviando = false; });
