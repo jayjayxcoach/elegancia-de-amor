@@ -8,8 +8,8 @@
 <meta name="description" content="Reserva la fecha — toca la rosa encantada para descubrir el día de los XV de Vale Acosta.">
 <meta property="og:title" content="Reserva la fecha · Los XV de Vale Acosta">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://eleganciadeamor.com/vale-acosta">
-<meta property="og:image" content="https://eleganciadeamor.com/vale-acosta/recursos/og-muestra.jpg">
+<meta property="og:url" content="https://eleganciadeamor.com/vale-acosta/">
+<meta property="og:image" content="https://eleganciadeamor.com/vale-acosta/recursos/vista-previa-final.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:description" content="Toca la rosa encantada y descubre la fecha · 3 de abril de 2027">
@@ -56,20 +56,29 @@ body{
   transform:translateX(-120%);
 }
 .tarjeta.brilla::after{animation:barrido 1.6s .2s ease-out}
+/* velo vino para leer el texto sobre el salón + marco dorado fino */
+.tarjeta::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(34,3,10,.45) 0%,rgba(34,3,10,.30) 12%,rgba(34,3,10,.62) 30%,rgba(34,3,10,.70) 55%,rgba(34,3,10,.62) 80%,rgba(34,3,10,.5) 100%),
+    radial-gradient(ellipse 70% 55% at 50% 52%,rgba(40,3,12,.55),transparent 100%);
+  box-shadow:inset 0 0 0 1.6cqw rgba(0,0,0,0);
+}
+.tarjeta .marco{position:absolute;inset:2.4cqw;z-index:2;pointer-events:none;border:1px solid rgba(233,199,122,.75);outline:1px solid rgba(233,199,122,.35);outline-offset:-1.1cqw;border-radius:2px}
 @keyframes barrido{to{transform:translateX(120%)}}
 
 /* ── ROSA ── */
 .rosa{
-  position:absolute;left:50%;top:3.6%;width:19cqw;aspect-ratio:520/807;z-index:5;
-  transform:translate(-50%,0) translateY(var(--ry,58cqw)) scale(var(--rs,2.2));
+  position:absolute;left:50%;top:3.6%;width:26cqw;aspect-ratio:520/807;z-index:5;
+  transform:translate(-50%,0) translateY(var(--ry,52cqw)) scale(var(--rs,1.8));
   transition:transform 1.4s cubic-bezier(.65,0,.25,1);
   cursor:pointer;user-select:none;-webkit-user-select:none;
 }
 .revelado .rosa{--ry:0cqw;--rs:1}
 .rosa img{
   width:100%;height:100%;object-fit:cover;display:block;
-  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%);
-          mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 74%,transparent 100%);
+  -webkit-mask-image:none;
+          mask-image:none;
   filter:brightness(var(--luz,1)) saturate(1.05);
   transition:filter .5s ease;
 }
@@ -97,8 +106,11 @@ body{
   display:flex;flex-direction:column;align-items:center;gap:3cqw;
   transition:opacity .6s ease;
 }
-.pista p{font-family:'Great Vibes',cursive;font-size:8.4cqw;color:var(--oro-claro);text-shadow:0 0 14px rgba(255,190,110,.35),0 2px 6px rgba(0,0,0,.6);line-height:1.1}
-.pista small{font-family:'Cinzel',serif;font-size:2.9cqw;letter-spacing:.24em;text-transform:uppercase;color:rgba(233,199,122,.85)}
+.pista p{padding:0 .5em;font-family:'Great Vibes',cursive;font-size:12cqw;color:var(--oro-claro);text-shadow:0 0 14px rgba(255,190,110,.35),0 2px 6px rgba(0,0,0,.6);line-height:1.1}
+.pista small{font-family:'Cinzel',serif;font-weight:600;font-size:5.4cqw;line-height:1.3;letter-spacing:.08em;color:rgba(233,199,122,.95);text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
+.pista small span{display:block}
+.pista small .l1{font-size:9cqw;letter-spacing:.1em;text-transform:uppercase}
+.pista small .l2{font-size:5.6cqw}
 .petalos-cuenta{display:flex;gap:3.4cqw;margin-top:1cqw}
 .petalos-cuenta i{
   width:4.2cqw;height:4.2cqw;border-radius:0 70% 0 70%;transform:rotate(45deg);
@@ -111,7 +123,7 @@ body{
 .contenido{
   position:absolute;inset:0;z-index:3;
   display:flex;flex-direction:column;align-items:center;
-  padding:35cqw 9cqw 0;text-align:center;
+  padding:45cqw 9cqw 0;text-align:center;
 }
 .contenido > *{opacity:0;transform:translateY(3cqw);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
 .revelado .contenido > *{opacity:1;transform:none}
@@ -129,14 +141,14 @@ body{
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));
 }
-.t-reserva{font-family:'Pinyon Script',cursive;font-weight:400;font-size:11.2cqw;line-height:1.15}
+.t-reserva{font-family:'Pinyon Script',cursive;font-weight:400;font-size:11.2cqw;line-height:1.15;padding:.12em .5em .12em;margin:-.12em -.5em;overflow:visible}
 .t-para{font-family:'Cinzel',serif;font-size:3.3cqw;letter-spacing:.3em;color:#f6ead0;margin-top:1.6cqw;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.t-nombre{font-family:'Pinyon Script',cursive;font-weight:400;font-size:13.6cqw;line-height:1.2;margin-top:.4cqw;padding:0 2cqw}
+.t-nombre{font-family:'Pinyon Script',cursive;font-weight:400;font-size:13.6cqw;line-height:1.2;margin-top:.4cqw;padding:.08em .5em .08em;margin-bottom:-.08em;overflow:visible}
 .t-lugar{font-family:'Cinzel',serif;font-size:3.2cqw;letter-spacing:.2em;color:#f6ead0;margin-top:.8cqw;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.t-mes{font-family:'Great Vibes',cursive;font-size:10.5cqw;line-height:1.1;margin-top:1.4cqw}
+.t-mes{font-family:'Great Vibes',cursive;font-size:10.5cqw;line-height:1.1;margin-top:1.4cqw;padding:.15em .5em .15em;margin:calc(1.4cqw - .15em) -.5em -.15em;overflow:visible}
 
 /* calendario */
-.cal{display:grid;grid-template-columns:repeat(7,1fr);width:72cqw;margin-top:1cqw;row-gap:.4cqw}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);width:72cqw;margin-top:1cqw;row-gap:1.6cqw}
 .cal b{font-family:'Cinzel',serif;font-weight:500;font-size:3.4cqw;color:var(--oro);padding-bottom:1.4cqw}
 .cal span{
   position:relative;font-family:'Cinzel',serif;font-size:3.5cqw;color:#f7eedd;line-height:6cqw;height:6cqw;
@@ -144,9 +156,9 @@ body{
   text-shadow:0 1px 3px rgba(0,0,0,.6);
 }
 .cal span.ve{opacity:1;transform:none}
-.cal span.dia{color:#fff;font-weight:500;z-index:1}
+.cal span.dia{color:#fff;font-weight:700;font-size:7cqw;z-index:1;text-shadow:0 2px 4px rgba(0,0,0,.7)}
 .cal span.dia::before{ /* corazón rojo detrás del 3 */
-  content:'';position:absolute;left:50%;top:50%;width:8.6cqw;height:8.6cqw;z-index:-1;
+  content:'';position:absolute;left:50%;top:50%;width:11.6cqw;height:11.6cqw;z-index:-1;
   transform:translate(-50%,-47%) scale(0);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4057'/%3E%3Cstop offset='1' stop-color='%23b3001c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 29C7 22 1 16.5 1 9.6 1 4.8 4.7 1 9.3 1c2.8 0 5.2 1.5 6.7 3.8C17.5 2.5 19.9 1 22.7 1 27.3 1 31 4.8 31 9.6 31 16.5 25 22 16 29z' fill='url(%23g)' stroke='%23f3d58d' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat;
   transition:transform .8s cubic-bezier(.34,1.56,.64,1);
@@ -154,14 +166,15 @@ body{
 .cal span.dia.marca::before{transform:translate(-50%,-47%) scale(1);animation:late 1.6s 1s ease-in-out infinite}
 @keyframes late{0%,100%{transform:translate(-50%,-47%) scale(1)}12%{transform:translate(-50%,-47%) scale(1.16)}24%{transform:translate(-50%,-47%) scale(1)}36%{transform:translate(-50%,-47%) scale(1.1)}}
 .cal span.dia::after{ /* anillo de luz */
-  content:'';position:absolute;left:50%;top:50%;width:9cqw;height:9cqw;border-radius:50%;
+  content:'';position:absolute;left:50%;top:50%;width:12cqw;height:12cqw;border-radius:50%;
   transform:translate(-50%,-50%) scale(.6);opacity:0;border:1px solid rgba(255,220,150,.9);
 }
 .cal span.dia.marca::after{animation:onda 2.4s 1.2s ease-out infinite}
 @keyframes onda{0%{transform:translate(-50%,-50%) scale(.6);opacity:.9}100%{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
 
 .t-hora{font-family:'Cinzel',serif;font-size:3.2cqw;letter-spacing:.22em;color:var(--oro-claro);margin-top:1.6cqw;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.t-formal{font-family:'Great Vibes',cursive;font-size:6.6cqw;line-height:1.05;margin-top:4.2cqw;max-width:60cqw}
+.t-formal{font-family:'Great Vibes',cursive;font-size:6.6cqw;line-height:1.05;margin-top:4.2cqw;max-width:72cqw;padding:.12em .6em .12em;margin-bottom:-.24em;box-sizing:content-box;overflow:visible}
+.t-formal{filter:drop-shadow(0 2px 4px rgba(0,0,0,.9)) brightness(1.12)}
 
 /* ── DEBAJO DE LA TARJETA ── */
 .abajo{
@@ -223,18 +236,19 @@ body{
 </button>
 
 <main class="tarjeta" id="tarjeta">
+  <div class="marco"></div>
   <div class="intro">
     <div class="rf">Reserva la fecha</div>
     <div class="linea"></div>
   </div>
 
   <div class="rosa" id="rosa" role="button" tabindex="0" aria-label="Toca la rosa encantada">
-    <img src="recursos/rosa.jpg" alt="Rosa encantada bajo la cúpula de cristal" draggable="false">
+    <img src="recursos/rosa.webp" alt="Rosa encantada bajo la cúpula de cristal" draggable="false">
   </div>
 
   <div class="pista" id="pista">
     <p>Toca la rosa encantada</p>
-    <small id="pistaTxt">3 toques para descubrir la fecha</small>
+    <small id="pistaTxt"><span class="l1">3 toques</span><span class="l2">para descubrir la fecha</span></small>
     <div class="petalos-cuenta" id="cuentaPetalos"><i></i><i></i><i></i></div>
   </div>
 
@@ -287,7 +301,7 @@ var CONFIG = {
   diaMarcado: 3,
   toques: 3,
   detalle: "¡Reserva la fecha! Pronto recibirás la invitación formal.",
-  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR" }   // al pagar: activa: false
+  muestra: { activa: false, texto: "" }
 };
 
 (function(){

@@ -62,7 +62,20 @@ const CONFIG = {
                            nombre: "entry.1232520511", asiste: "entry.1566639433", cuantos: "entry.2037338092", si: "Sí, allí estaré 🌹", no: "No podré asistir" },
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Vale Acosta 🌹" },
   // ---------- Por familia: cada familia recibe SU enlace …/?f=<código>. Sin ?f= es el enlace general (amigos), igual que la v6 ----------
-  familias: { "guerrero-acosta": { nombre: "Familia Guerrero Acosta", cupos: 5 } },
+  familias: {
+    "acosta-ortiz": { nombre: "Familia Acosta Ortiz", cupos: 4 },
+    "guerrero-acosta": { nombre: "Familia Guerrero Acosta", cupos: 5 },
+    "leal-acosta": { nombre: "Familia Leal-Acosta", cupos: 2 },
+    "acosta-perez": { nombre: "Familia Acosta-Perez", cupos: 2 },
+    "acosta-gomez": { nombre: "Familia Acosta-Gómez", cupos: 3 },
+    "prats-ortega": { nombre: "Familia Prats-Ortega", cupos: 3 },
+    "medina-tobar": { nombre: "Familia Medina-Tobar", cupos: 2 },
+    "medina-rey": { nombre: "Familia Medina-Rey", cupos: 3 },
+    "amado-galindo": { nombre: "Familia Amado Galindo", cupos: 3 },
+    "nidia-chavarro": { nombre: "Señora Nidia Chavarro y Señor", cupos: 2 },
+    "gustavo-montano": { nombre: "Señor Gustavo Montaño y Señora", cupos: 2 },
+    "guillermo-jaimes": { nombre: "Señor Guillermo Jaimes y Señora", cupos: 2 }
+  },
   porFamilia: { saludoSobre: "están cordialmente invitados", invitacion: "Tengo el honor\nde invitarlos a celebrar mis",
                 confirmacion: "{familia}, me encantaría compartir esta noche con ustedes. Invitación para {cupos}. Agradecemos su confirmación antes del 5\u00a0de\u00a0marzo de\u00a02027.",
                 nombre: "Confirma a nombre de", asistira: "¿Asistirán?", si: "Sí, allí estaremos", no: "No podremos", graciasTexto: "Su respuesta quedó registrada." },
@@ -423,6 +436,9 @@ if (FAM) {
   const PF = C.porFamilia, d = el('div', 'destinatario');
   d.append(el('b', null, FAM.nombre), el('em', null, PF.saludoSobre), el('span', null, 'Invitación para ' + CUPOS));
   $('apertura').querySelector('.caja').appendChild(d);
+  // nombres largos (v. lista del 11-dic): la letra se achica hasta caber en una sola línea
+  const encajar = () => { const n = d.querySelector('b'); n.style.fontSize = ''; let t = parseFloat(getComputedStyle(n).fontSize); while (n.scrollWidth > n.clientWidth && t > 14) n.style.fontSize = (t -= .5) + 'px'; };
+  encajar(); if (document.fonts) { document.fonts.ready.then(encajar); document.fonts.addEventListener('loadingdone', encajar); } addEventListener('resize', encajar);
   C.invitacion = PF.invitacion; C.confirmacion.texto = PF.confirmacion.replace('{familia}', FAM.nombre).replace('{cupos}', CUPOS);
   Object.assign(C.confirmacion.formulario, { nombre: PF.nombre, asistira: PF.asistira, si: PF.si, no: PF.no, graciasTexto: PF.graciasTexto });
 }
