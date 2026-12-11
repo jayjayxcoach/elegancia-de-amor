@@ -38,7 +38,7 @@
   ==========================================================================
    INVITACIÓN DE QUINCE AÑOS  ·  Fiorella Noelia · la muestra realista (Niralys) en ROSA CLARO (como su vestido) y dorado (03C) · v2: el Verificador vio la v1 «vino aclarado»
    Fiorella, 10-dic 23:21: «Temática así mismo solo que cambie el color en rosado». 23:25: «No ponga sesión de foto · Solo sería la foto la primera».
-   Pases con cupo fijo: ?f=<familia> o ?p=<número> en el enlace de cada invitado («Válida para N personas», desde el sobre y en la confirmación; no se elige).
+   Pases con cupo fijo: ?p=1 … ?p=4 en el enlace de cada invitado («Válida para N personas», desde el sobre y en la confirmación; no se elige).
   ==========================================================================
    CÓMO EDITAR (no necesitas saber programar):
    1) Baja hasta el bloque CONFIGURACIÓN. Ahí están los textos, la fecha,
@@ -226,9 +226,9 @@ const CONFIG = {
   // Archivo mp3 dentro de "recursos". Vacío ("") = sin música y sin botón.
   musica: "recursos/musica.mp3",    // «Con esa misma música» (10-dic 23:31): el mismo archivo de la muestra realista, idéntico
   // Cupos FIJOS (10-dic 19:40: «que ya tenga asignado cuántas personas van a ir»): el invitado no elige nada.
-  // Cada familia: …/?f=<código>  ·  sin nombre: …/?p=<número>. "ejemplo" solo se ve en la muestra (enlace sin ?f ni ?p).
-  pases: { maximo: 20, texto: "Válida para {n}", ejemplo: 4 },
-  familias: {}   // al llegar su lista: "lopez": { nombre: "Familia López", cupos: 4 },
+  // Son 4 enlaces: ?p=1 … ?p=4 (10-dic 19:46). "ejemplo" solo se ve en la muestra (enlace sin ?p).
+  pases: { maximo: 4, texto: "Válida para {n}", ejemplo: 4 },
+  familias: {}   // sin uso: ella quiere solo los 4 enlaces
 };
 </script>
 
@@ -1134,7 +1134,7 @@ html, body { background: #f3cad7; }
     const P = CONFIG.pases || {}, q = new URLSearchParams(location.search), F = CONFIG.familias || {}, cod = q.get('f');
     const fam = cod && Object.prototype.hasOwnProperty.call(F, cod) ? F[cod] : null;
     const p = parseInt(q.get('p'), 10), muestra = !!(CONFIG.muestra || {}).activa;
-    const n = fam ? fam.cupos : (p > 0 && p <= (P.maximo || 20) ? p : 0);
+    const n = fam ? fam.cupos : (p > 0 && p <= (P.maximo || 4) ? p : 0);
     const cuantos = n || (muestra ? P.ejemplo || 0 : 0);
     return { familia: fam ? fam.nombre : '', n: cuantos, ejemplo: !n && !!cuantos,
              texto: cuantos ? P.texto.replace('{n}', cuantos) + (cuantos === 1 ? ' persona' : ' personas') : 'Válida para las personas indicadas' };
