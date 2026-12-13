@@ -119,6 +119,7 @@ body.cerrado { overflow: hidden; height: 100svh; }
 .boton { display: inline-block; margin-top: 2.4cqw; padding: 3cqw 7cqw; border-radius: 99px; border: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
   font-family: "Cinzel", serif; font-weight: 600; font-size: 4.2cqw; letter-spacing: .1em; text-transform: uppercase; color: #6b2c3e;
   background: linear-gradient(180deg, #fbe7a6 0%, #e8c068 38%, #c9952f 70%, #e9c46c 100%); box-shadow: 0 .6cqw 1.8cqw rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.hora-linea.por-confirmar { font-size: 4.6cqw; white-space: nowrap; }
 /* vestimenta */
 #vestimenta { width: 84cqw; }
 #vestimenta .titulo { font-size: 13.5cqw; line-height: 1.05; }
@@ -234,7 +235,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
 <div id="sobre"></div>
 
 <main id="escena">
-  <div class="rebanadas"><img src="recursos/escena-01.webp?v=2" alt="" width="1080" height="1935" fetchpriority="high"><img src="recursos/escena-02.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-03.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-04.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-05.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-06.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-07.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-08.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-09.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-10.webp?v=2" alt="" width="1080" height="1550" loading="lazy"></div>
+  <div class="rebanadas"><img src="recursos/escena-01.webp?v=2" alt="" width="1080" height="1935" fetchpriority="high"><img src="recursos/escena-02.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-03.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-04.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-05.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-06.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-07b.webp" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-08.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-09.webp?v=2" alt="" width="1080" height="1935" loading="lazy"><img src="recursos/escena-10.webp?v=2" alt="" width="1080" height="1550" loading="lazy"></div>
 
   <!-- 1. PORTADA: la niña de espaldas al lago -->
   <div class="capa" id="nombre"><img src="recursos/nombre-oro.webp?v=azul" alt="Azul"></div>
@@ -329,7 +330,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
   $('invitacion').innerHTML = C.invitacion;
   $('fecha-hora').innerHTML = C.horaDada ? 'Starting at <b>' + C.hora + '</b>' : 'Time to be confirmed';
-  if (!C.horaDada) document.querySelectorAll('.hora-linea').forEach(e => e.textContent = 'Time to be confirmed');
+  if (!C.horaDada) document.querySelectorAll('.hora-linea').forEach(e => { e.textContent = 'Time to be confirmed'; e.classList.add('por-confirmar'); });
   $('fiesta-lugar').textContent = C.fiesta.lugar; $('fiesta-direccion').textContent = C.fiesta.direccion;
   if (C.fiesta.mapa) { $('fiesta-mapa').href = C.fiesta.mapa; $('fiesta-mapa').textContent = C.fiesta.boton; }   // el mapa SÍ funciona en la muestra
   else $('fiesta-mapa').remove();                                                         // lugar por confirmar: sin botón
