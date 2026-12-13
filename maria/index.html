@@ -118,7 +118,7 @@ const CONFIG = {
                mapa: "https://www.google.com/maps/search/?api=1&query=Chalet%20Suizo%20Usaqu%C3%A9n%20Bogot%C3%A1", boton: "Cómo llegar" },
   vestimenta: { titulo: "Código de Vestimenta", estilo: "Elegante", nota: "Damas: vestido largo\nCaballeros: smoking", reservado: "Se reserva el color verde en todas sus tonalidades, dorado, champagne y plateado", colores: [] },   // en letra, sin circulitos (Alba Luz, 28-nov)
   regalos: { titulo: "Lluvia de Sobres", texto: "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá una lluvia de sobres el día de mi fiesta." },
-  sesion: { titulo: "Mi sesión de XV" },
+  sesion: { titulo: "Mi sesión de XV", fotos: ["recursos/sesion-1.webp", "recursos/sesion-2.webp"] },   // 12-dic: las dos que marcó «Sección de fotos»
   pases: { n: 5, texto: "Tienes {n} cupos reservados\npara disfrutar esta gran noche", textoUno: "Tienes {n} cupo reservado\npara disfrutar esta gran noche" },   // «cupos», no «pases» (Alba Luz, 5-dic). El número sale de la familia (?f=) o de ?p=N
   confirmacion: { titulo: "Confirma tu Asistencia", texto: "Me encantaría compartir esta noche contigo. Ayúdame confirmando tu asistencia.",
                   boton: "Confirmar asistencia", whatsapp: "573023883133",   // 5-dic: «Por ahora pásame solo a mí» → su WhatsApp (termina en 3133). Número completo SOLO en la final (en la muestra va apagado)
@@ -171,9 +171,9 @@ a { color: inherit; text-decoration: none; }
 #apertura.sale { opacity: 0; pointer-events: none; }
 
 /* ---------- Portada: su foto frente al castillo, letras encima ---------- */
-#portada { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; background: url('recursos/portada.webp?v=4') center / cover no-repeat; }
-#portada .arriba { position: absolute; left: 0; right: 0; top: 6.5%; text-align: center; }
-#portada .abajo { position: absolute; left: 0; right: 0; top: 70%; text-align: center; }
+#portada { position: relative; width: 100cqw; aspect-ratio: 1080 / 2220; background: url('recursos/portada.webp?v=12-12') center / cover no-repeat; }  /* 12-dic: su foto en alta frente al castillo */
+#portada .arriba { position: absolute; left: 0; right: 0; top: 4.5%; text-align: center; }
+#portada .abajo { position: absolute; left: 0; right: 0; top: 73.5%; text-align: center; }
 #portada .abajo::before { content: ""; position: absolute; left: 6cqw; right: 6cqw; top: -4cqw; bottom: -5cqw; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(var(--sombra), .55), rgba(var(--sombra), .25) 60%, transparent); }
 #portada .abajo { z-index: 1; isolation: isolate; }
@@ -314,10 +314,21 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
 #ventana-confirma form.enviado .gracias { display: block; }
 
 @media (prefers-reduced-motion: reduce) { .revela, .pt-anim { transition: none; opacity: 1; transform: none; filter: none; } #petalos { display: none; } }
+/* 12-dic: Mi sesión de XV con sus fotos, deslizando de lado */
+#esc-sesion { aspect-ratio: auto; padding: 36cqw 0 34cqw; text-align: center; }
+.carrusel { position: relative; display: flex; align-items: center; gap: 4cqw; margin-top: 7cqw; padding: 3cqw 6cqw 5cqw; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.carrusel::-webkit-scrollbar { display: none; }
+.carrusel figure { flex: 0 0 85cqw; scroll-snap-align: center; padding: 1.8cqw; border-radius: 3.4cqw; background: linear-gradient(145deg, #ffffff, #b4c3d4 45%, #f6f9fc 70%, #8b9cb0); box-shadow: 0 8px 22px rgba(var(--sombra), .6); }
+.carrusel img { display: block; width: 100%; height: auto; border-radius: 2cqw; }
+.car-puntos { display: flex; justify-content: center; gap: 3cqw; margin-top: 1cqw; }
+.car-puntos button { width: 3cqw; height: 3cqw; padding: 0; border: 1px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
+.car-puntos button.on { background: #fff; box-shadow: 0 0 8px rgba(210, 230, 255, .95); }
+.car-pista { margin-top: 4cqw; font-size: 3.2cqw; }
 </style>
 <style>
 .pc { margin-top: 3cqw; font: italic 500 4.6cqw/1.4 'Cormorant', Georgia, serif; color: #eaf2fb; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .8); }
 #portada .abajo::before { left: 2cqw; right: 2cqw; }
+#portada .abajo::before { left: -4cqw; right: -4cqw; top: -7cqw; bottom: -7cqw; background: radial-gradient(closest-side, rgba(18, 34, 62, .8), rgba(18, 34, 62, .5) 58%, transparent); }  /* 12-dic: nombre legible sobre el vestido claro */
 </style>
 <style>#marca,#marca-agua,#lib-marca,.marca-agua{display:none!important}</style>
 </head>
@@ -390,10 +401,12 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
     <div class="texto"><h2 class="script revela" id="reg-titulo" style="--tam: 13cqw"></h2><div class="sep revela" style="margin: 3cqw auto 4cqw"><i></i></div><p class="parrafo revela" id="reg-texto"></p></div>
   </section>
 
-  <!-- 7 · su foto: Mi sesión de XV (hoy con la foto del vestido; cuando lleguen las de la sesión se cambia) -->
-  <section class="escena" style="--img: url('recursos/foto-sesion.webp?v=4'); --ty: 17%; --vy: 20.5%; --vh: 12%; --vo: .55">
-    <div class="velo"></div>
-    <div class="texto"><h2 class="script revela" id="sesion" style="--tam: 13cqw"></h2></div>
+  <!-- 7 · Mi sesión de XV: sus fotos, se pasan de lado con el dedo (para sumar más: CONFIG.sesion.fotos) -->
+  <section class="escena" id="esc-sesion" style="--img: url('recursos/fondo-sesion.webp?v=12-12')">
+    <h2 class="script revela" id="sesion" style="--tam: 13cqw"></h2>
+    <div class="carrusel" id="car" tabindex="0" aria-label="Fotos de la sesión"></div>
+    <div class="car-puntos" id="car-puntos"></div>
+    <p class="caps car-pista">‹ Desliza para ver más ›</p>
   </section>
 
   <!-- 8 · el escritorio con el sobre: confirmar -->
@@ -470,6 +483,19 @@ if (!C.vestimenta.estilo) $('vest-estilo').remove();
 pon('vest-reservado', C.vestimenta.reservado || '');
 pon('reg-titulo', C.regalos.titulo); pon('reg-texto', C.regalos.texto);
 pon('sesion', C.sesion.titulo);
+(() => {   // carrusel de fotos
+  const c = $('car'), p = $('car-puntos');
+  C.sesion.fotos.forEach((src, i) => {
+    const f = el('figure'), im = el('img'); im.src = src; im.alt = 'María Victoria, foto ' + (i + 1) + ' de su sesión'; im.loading = 'lazy'; im.draggable = false; f.appendChild(im); c.appendChild(f);
+    const d = el('button', i ? '' : 'on'); d.type = 'button'; d.setAttribute('aria-label', 'Foto ' + (i + 1)); d.addEventListener('click', () => ir(i)); p.appendChild(d);
+  });
+  const ir = i => { const f = c.children[i]; c.scrollTo({ left: f.offsetLeft - (c.clientWidth - f.clientWidth) / 2, behavior: 'smooth' }); };
+  c.addEventListener('scroll', () => {
+    const medio = c.scrollLeft + c.clientWidth / 2;
+    const d = [...c.children].map(f => Math.abs(f.offsetLeft + f.clientWidth / 2 - medio)), i = d.indexOf(Math.min(...d));
+    [...p.children].forEach((b, j) => b.classList.toggle('on', i === j));
+  }, { passive: true });
+})();
 const FAM = (() => {   // v13: familia del enlace (?f=código); sin ?f= la muestra
   const k = (new URLSearchParams(location.search).get('f') || '').toLowerCase();
   return (C.familias && C.familias[k]) || C.invitado;
