@@ -195,14 +195,14 @@ const CONFIG = {
   // Vacío ("") = se usa la versión hecha con código (colores, marcos y adornos de respaldo).
   // Cuando llegue cada imagen, se pone su ruta, por ejemplo "recursos/portada.webp".
   imagenes: {
-    portada: "recursos/portada-angie.webp",               // Niralys a pantalla completa (portada 7) ("" = el arco de las puertas con el nombre en la luz)
+    portada: "recursos/portada-angie.webp",               // portada tipo sesión de Angie (Gemini con su foto de vestido vino + su cara de la foto casual; Judith lo dejó a elección, 12-dic 20:42)
     nombreOro: "recursos/nombre-angie.webp",            // «Angie» en oro (Gemini, mismo estilo de la plantilla) · firma del mensaje
     fondo: "recursos/fondo.webp",                   // fondo fijo: muro del castillo con rosas a los lados
     guirnalda: "recursos/guirnalda-roja.webp",           // glicinias y rosas colgando
     rosal: "recursos/rosal.webp",                   // rosal de la esquina (el otro lado es el mismo, volteado)
     marcoFiligrana: "recursos/marco-filigrana.webp", // marco dorado en arco del mensaje ("" = arco con doble moldura hecho con código)
     ventanaMarco: { x: 13.3, y: 15.4, w: 73.6, h: 76.1 },   // hueco del marco (%): izquierda, arriba, ancho, alto (se rellena de rosa claro)
-    textoMarco: { x: 21, y: 23, w: 58, h: 50 },            // dónde va el texto dentro del marco (%), sin pisar los adornos
+    textoMarco: { x: 23.5, y: 26, w: 53, h: 48 },   // Angie: su frase es más larga; más angosto para no rozar el arco            // dónde va el texto dentro del marco (%), sin pisar los adornos
     corona: "recursos/corona.webp",                 // tiara dorada sobre las tarjetas
     esquina: "recursos/esquina.webp",               // filigrana dorada de las esquinas de abajo
     mariposa: "recursos/mariposa.webp",             // mariposas doradas que vuelan
@@ -223,7 +223,7 @@ const CONFIG = {
 
   // ---------- Música ----------
   // Archivo mp3 dentro de "recursos". Vacío ("") = sin música y sin botón.
-  musica: "recursos/musica.mp3"     // "Veo en ti la luz" (Enredados)
+  musica: "recursos/musica.mp3"     // "Perfect" (Ed Sheeran), la que pidió Judith (12-dic 20:41); reconocida con Shazam
 };
 </script>
 
@@ -740,7 +740,10 @@ body { background: #3a0913; }
 #apertura .titulo-sobre p { margin: 1.5% 0 0; font: 600 calc(min(100vw, 56.25svh) * .044)/1 var(--caps); letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #f0d08c; text-shadow: 0 1px 4px rgba(30, 0, 6, .9); }
 #apertura.abriendo .titulo-sobre { opacity: 0; transition-delay: 1.6s; }
 #apertura .toca { background: rgba(61, 10, 20, .9); color: #f3d79a; border: 1px solid rgba(233, 199, 132, .75); }
-#apertura.con-video.abriendo { transition: opacity 1s ease 6s, background .3s ease; }   /* video de 7 s: se funde a la portada antes de terminar (sin sello fantasma) */
+#apertura.con-video.abriendo { transition: opacity 1s ease 6s, background .3s ease; }
+/* Angie: portada con SU foto — ella ya lleva tiara (no la de la plantilla) y ninguna mariposa encima de ella */
+#portada .p-tiara { display: none !important; }
+#portada .mariposa { display: none !important; }   /* video de 7 s: se funde a la portada antes de terminar (sin sello fantasma) */
 </style>
 </head>
 
