@@ -46,10 +46,10 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
 </header>
 <div id="error"></div>
 <section id="dedic">
-  <h2>💌 Tu dedicatoria</h2>
-  <p>Lo que escribas aquí sale en el mensaje de cada familia, encima de su enlace. Si lo dejas vacío, va solo el enlace.</p>
-  <textarea id="texto" rows="6" placeholder="Escribe aquí tu dedicatoria…" aria-label="Tu dedicatoria"></textarea>
-  <button type="button" id="propuesta">Usar la dedicatoria que te propusimos</button>
+  <h2>💌 Tu mensaje para las familias</h2>
+  <p>Este mensaje sale en el WhatsApp de cada familia, encima de su enlace. Puedes cambiarlo; si lo dejas vacío, va solo el enlace.</p>
+  <textarea id="texto" rows="12" placeholder="Escribe aquí tu mensaje…" aria-label="Tu mensaje"></textarea>
+  <button type="button" id="propuesta">Volver a poner tu mensaje</button>
 </section>
 <ul id="lista"></ul>
 <p id="vacio">No hay ninguna familia con ese nombre.</p>
@@ -81,15 +81,18 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   };
   /* dedicatoria (Alba Luz, 9-dic): la escribe o la carga ella; se guarda en su teléfono */
   const PROPUESTA = [
-    '🦋 *Hay sueños que se cumplen, y este es uno de ellos* 🦋',
-    'Con todo el amor de nuestro corazón, Milton David Bustamante y Alba Luz Gómez te invitamos a celebrar los XV años de nuestra princesa, *María Victoria* 💙',
-    'Queremos que seas parte de esta noche mágica, llena de música, risas y recuerdos para toda la vida ✨',
-    '💌 Toca el enlace, abre el sobre y descubre cada detalle de su gran noche.',
-    '📲 Confirma tu asistencia con el botón «Confirmar» dentro de la invitación.',
-    '¡Te esperamos para brindar juntos por ella! 🥂'
-  ].join('\n\n');
-  const KEYD = 'maria-dedicatoria', texto = $('texto');
-  try { texto.value = localStorage.getItem(KEYD) || ''; } catch (e) {}
+    '🦋 Hay sueños que se hacen realidad… y este es uno de ellos. 🦋',
+    '',
+    'Con todo nuestro amor, Milton David Bustamante y Alba Luz Gómez te invitan a celebrar los XV años de su princesa, María Victoria 💙',
+    '',
+    '🪞Nos hará muy felices compartir contigo una noche mágica, llena de música, alegría y recuerdos inolvidables ❄️',
+    '💎Abre el enlace, descubre la invitación y conoce todos los detalles de esta celebración💎',
+    '',
+    '📲 Confirma tu asistencia en el botón «Confirmar».🩵'
+  ].join('\n');
+  const KEYD = 'maria-mensaje-13dic', texto = $('texto');   // 13-dic: su mensaje sale puesto desde el inicio
+  texto.value = PROPUESTA;
+  try { const g = localStorage.getItem(KEYD); if (g !== null) texto.value = g; } catch (e) {}
   const mensaje = enlace => texto.value.trim() ? texto.value.trim() + '\n\n' + enlace : enlace;
   const botones = [];
   const poner = () => {
@@ -98,7 +101,7 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
   };
   texto.addEventListener('input', poner);
   $('propuesta').addEventListener('click', () => {
-    if (texto.value.trim() && texto.value !== PROPUESTA && !confirm('¿Cambiar lo que escribiste por la dedicatoria propuesta?')) return;
+    if (texto.value.trim() && texto.value !== PROPUESTA && !confirm('¿Cambiar lo que escribiste por tu mensaje original?')) return;
     texto.value = PROPUESTA; poner();
   });
 

@@ -110,7 +110,7 @@ const CONFIG = {
   textoAbrir: "Toca el sello para abrir",
   videoSobre: "recursos/sobre-video.mp4?v=4",                       // el sobre abriéndose (Gemini Video); "" = acercamiento con destello
   velocidadSobre: 1.25,
-  mensaje: ["Doy gracias a Dios por la vida, a mis padres por su amor infinito y a mi familia por acompañar cada uno de mis pasos. Hoy florece una nueva etapa en mi vida y me llenaría de alegría celebrarla contigo."],   // Alba Luz, 28-nov
+  mensaje: ["Le doy gracias a Dios por el regalo de la vida, a mis padres por su amor infinito y a mi familia por estar siempre a mi lado. Hoy comienza una etapa muy especial para mí, y me hará muy feliz celebrarla contigo."],   // Alba Luz, 13-dic
   familia: { titulo: "Con la bendición de Dios\ny el amor de mis padres", nombres: ["Milton David Bustamante", "Alba Luz Gómez"], porConfirmar: "" },   // sin padrinos (ella: "No")
   invitacion: "Tengo el honor\nde invitarte a celebrar mis",
   reserva: "Reserva la fecha",
@@ -118,8 +118,8 @@ const CONFIG = {
   recepcion: { titulo: "Fiesta", lugar: "Chalet Suizo Usaquén", direccion: "Bogotá", hora: "7:00 p. m.",
                mapa: "https://www.google.com/maps/search/?api=1&query=Chalet%20Suizo%20Usaqu%C3%A9n%20Bogot%C3%A1", boton: "Cómo llegar" },
   vestimenta: { titulo: "Código de Vestimenta", estilo: "Elegante", nota: "Damas: vestido largo\nCaballeros: smoking", reservado: "Se reserva el color verde en todas sus tonalidades, dorado, champagne y plateado", colores: [] },   // en letra, sin circulitos (Alba Luz, 28-nov)
-  regalos: { titulo: "Lluvia de Sobres", texto: "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá una lluvia de sobres el día de mi fiesta." },
-  sesion: { titulo: "Mi sesión de XV", fotos: ["recursos/sesion-1.webp", "recursos/sesion-2.webp"] },   // 12-dic: las dos que marcó «Sección de fotos»
+  regalos: { titulo: "Lluvia de Sobres", texto: "Tu presencia será mi regalo más especial. Si deseas obsequiarme algo, puedes hacerlo en la lluvia de sobres que tendremos durante la celebración." },
+  sesion: { titulo: "Mi sesión de XV", fotos: ["recursos/sesion-1.webp?v=13-12", "recursos/sesion-2.webp?v=13-12", "recursos/sesion-3.webp?v=13-12", "recursos/sesion-4.webp?v=13-12", "recursos/sesion-5.webp?v=13-12", "recursos/sesion-6.webp?v=13-12"] },   // 13-dic: pétalos azules + 521, 783, 902, 478, 871
   pases: { n: 5, texto: "Tienes {n} cupos reservados\npara disfrutar esta gran noche", textoUno: "Tienes {n} cupo reservado\npara disfrutar esta gran noche" },   // «cupos», no «pases» (Alba Luz, 5-dic). El número sale de la familia (?f=) o de ?p=N
   confirmacion: { titulo: "Confirma tu Asistencia", texto: "Me encantaría compartir esta noche contigo. Ayúdame confirmando tu asistencia.",
                   boton: "Confirmar asistencia", whatsapp: "573023883133",   // 5-dic: «Por ahora pásame solo a mí» → su WhatsApp (termina en 3133). Número completo SOLO en la final (en la muestra va apagado)
@@ -172,9 +172,9 @@ a { color: inherit; text-decoration: none; }
 #apertura.sale { opacity: 0; pointer-events: none; }
 
 /* ---------- Portada: su foto frente al castillo, letras encima ---------- */
-#portada { position: relative; width: 100cqw; aspect-ratio: 1080 / 2220; background: url('recursos/portada.webp?v=12-12') center / cover no-repeat; }  /* 12-dic: su foto en alta frente al castillo */
-#portada .arriba { position: absolute; left: 0; right: 0; top: 4.5%; text-align: center; }
-#portada .abajo { position: absolute; left: 0; right: 0; top: 73.5%; text-align: center; }
+#portada { position: relative; width: 100cqw; aspect-ratio: 1080 / 2220; background: url('recursos/portada.webp?v=13-12') center / cover no-repeat; }  /* 12-dic: su foto en alta frente al castillo */
+#portada .arriba { position: absolute; left: 0; right: 0; top: 1.5%; text-align: center; }
+#portada .abajo { position: absolute; left: 0; right: 0; top: 75.5%; text-align: center; }
 #portada .abajo::before { content: ""; position: absolute; left: 6cqw; right: 6cqw; top: -4cqw; bottom: -5cqw; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(var(--sombra), .55), rgba(var(--sombra), .25) 60%, transparent); }
 #portada .abajo { z-index: 1; isolation: isolate; }
@@ -183,7 +183,7 @@ a { color: inherit; text-decoration: none; }
 .pt-xv { display: inline-flex; align-items: baseline; justify-content: center; gap: 2.2cqw; letter-spacing: 0; padding-left: 0; }
 .pt-xv .mis, .pt-xv .anos { font: 400 10.5cqw/1 var(--script); letter-spacing: 0; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .8); }
 .pt-xv .num { font: 600 13cqw/1 var(--caps); letter-spacing: .12em; padding-left: .12em; color: #f7f9fc; text-shadow: 0 1px 0 #c2ccda, 0 2px 0 #9fadc1, 0 3px 4px rgba(var(--sombra), .9), 0 0 16px rgba(var(--sombra), .55); }
-.pt-filete { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; margin: 2.2cqw auto 0; width: 46cqw; }
+.pt-filete { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; margin: .6cqw auto 0; width: 46cqw; }
 .pt-filete::before, .pt-filete::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.9)); filter: drop-shadow(0 0 2px rgba(var(--sombra), .9)); }
 .pt-filete::after { background: linear-gradient(270deg, transparent, rgba(255,255,255,.9)); }
 .pt-filete i { width: 1.8cqw; height: 1.8cqw; background: #fff; transform: rotate(45deg); box-shadow: 0 0 6px rgba(var(--sombra), .9); }
@@ -246,6 +246,10 @@ a { color: inherit; text-decoration: none; }
 .revela.visible { opacity: 1; transform: none; filter: none; }
 .texto > :nth-child(2) { transition-delay: .2s; } .texto > :nth-child(3) { transition-delay: .4s; } .texto > :nth-child(4) { transition-delay: .6s; }
 .texto > :nth-child(5) { transition-delay: .8s; } .texto > :nth-child(6) { transition-delay: 1s; } .texto > :nth-child(7) { transition-delay: 1.2s; }
+
+/* 13-dic (Alba Luz): «María Victoria» en el piso de pétalos, debajo de las flores de la fuente */
+.firma-piso { position: absolute; left: 0; right: 0; top: 81%; translate: 0 -50%; text-align: center; white-space: nowrap; }
+.firma-piso .script { filter: drop-shadow(0 0 2px rgba(var(--sombra), .95)) drop-shadow(0 3px 6px rgba(var(--sombra), 1)) drop-shadow(0 0 16px rgba(var(--sombra), .9)); }
 
 /* ---------- Pétalos y chispas de linterna ---------- */
 #petalos { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; max-width: 440px; margin: 0 auto; }
@@ -329,7 +333,7 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
 <style>
 .pc { margin-top: 3cqw; font: italic 500 4.6cqw/1.4 'Cormorant', Georgia, serif; color: #eaf2fb; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .8); }
 #portada .abajo::before { left: 2cqw; right: 2cqw; }
-#portada .abajo::before { left: -4cqw; right: -4cqw; top: -7cqw; bottom: -7cqw; background: radial-gradient(closest-side, rgba(18, 34, 62, .8), rgba(18, 34, 62, .5) 58%, transparent); }  /* 12-dic: nombre legible sobre el vestido claro */
+#portada .abajo::before { left: -4cqw; right: -4cqw; top: -7cqw; bottom: -7cqw; background: radial-gradient(closest-side, rgba(18, 34, 62, .7), rgba(18, 34, 62, .42) 58%, transparent); }  /* 12-dic: nombre legible sobre el vestido claro */
 </style>
 <style>#marca,#marca-agua,#lib-marca,.marca-agua{display:none!important}</style>
 </head>
@@ -357,7 +361,8 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
   <!-- 1 · el jardín con la fuente: bienvenida -->
   <section class="escena" style="--img: url('recursos/e01-jardin.webp?v=4'); --ty: 17%; --vy: 28%; --vh: 40%; --vo: .55">
     <div class="velo"></div>
-    <div class="texto"><p class="parrafo revela" id="m1"></p><p class="parrafo revela" id="m2" style="margin-top: 3cqw"></p><h2 class="script revela" id="firma" style="--tam: 15cqw; margin-top: 3cqw"></h2></div>
+    <div class="texto"><p class="parrafo revela" id="m1"></p><p class="parrafo revela" id="m2"></p></div>
+    <div class="firma-piso"><h2 class="script revela" id="firma" style="--tam: 14cqw"></h2></div>
   </section>
 
   <!-- 2 · la escalinata con faroles: familia -->
