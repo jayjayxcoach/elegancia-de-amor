@@ -119,7 +119,7 @@ const CONFIG = {
                mapa: "https://www.google.com/maps/search/?api=1&query=Chalet%20Suizo%20Usaqu%C3%A9n%20Bogot%C3%A1", boton: "Cómo llegar" },
   vestimenta: { titulo: "Código de Vestimenta", estilo: "Elegante", nota: "Damas: vestido largo\nCaballeros: smoking", reservado: "Se reserva el color verde en todas sus tonalidades, dorado, champagne y plateado", colores: [] },   // en letra, sin circulitos (Alba Luz, 28-nov)
   regalos: { titulo: "Lluvia de Sobres", texto: "Tu presencia será mi regalo más especial. Si deseas obsequiarme algo, puedes hacerlo en la lluvia de sobres que tendremos durante la celebración." },
-  sesion: { titulo: "Mi sesión de XV", fotos: ["recursos/sesion-1.webp?v=13-12", "recursos/sesion-2.webp?v=13-12", "recursos/sesion-3.webp?v=13-12", "recursos/sesion-4.webp?v=13-12", "recursos/sesion-5.webp?v=13-12", "recursos/sesion-6.webp?v=13-12"] },   // 13-dic: pétalos azules + 521, 783, 902, 478, 871
+  sesion: { titulo: "Mi sesión de XV", fotos: ["recursos/sesion-1.webp?v=13-12b", "recursos/sesion-2.webp?v=13-12b", "recursos/sesion-3.webp?v=13-12b", "recursos/sesion-4.webp?v=13-12b", "recursos/sesion-5.webp?v=13-12b", "recursos/sesion-6.webp?v=13-12b"] },   // 13-dic: 521 (primera), 783, 902, 478, 871, 839
   pases: { n: 5, texto: "Tienes {n} cupos reservados\npara disfrutar esta gran noche", textoUno: "Tienes {n} cupo reservado\npara disfrutar esta gran noche" },   // «cupos», no «pases» (Alba Luz, 5-dic). El número sale de la familia (?f=) o de ?p=N
   confirmacion: { titulo: "Confirma tu Asistencia", texto: "Me encantaría compartir esta noche contigo. Ayúdame confirmando tu asistencia.",
                   boton: "Confirmar asistencia", whatsapp: "573023883133",   // 5-dic: «Por ahora pásame solo a mí» → su WhatsApp (termina en 3133). Número completo SOLO en la final (en la muestra va apagado)
@@ -138,6 +138,7 @@ const CONFIG = {
 <style>
 @font-face { font-family: 'Allura A'; font-display: swap; size-adjust: 108%; unicode-range: U+41; src: url('recursos/fuente-allura-A.woff2') format('woff2'); } /* v12 (Alba Luz, 30-nov 03:07 «Mi nombre sigue en minúscula»): solo la A mayúscula, de Allura, para que «Alba» se lea con A mayúscula */
 @font-face { font-family: 'Birthstone MG'; font-display: swap; unicode-range: U+4D, U+47, U+F3; src: url('recursos/fuente-birthstone-MGo.woff2') format('woff2'); } /* v18 (Alba Luz, 7-dic «Milton va en mayúscula, Gómez también»): M, G y ó de Birthstone: se leen mayúsculas y la tilde sale derecha */
+@font-face { font-family: 'Pinyon M'; font-display: swap; size-adjust: 112%; unicode-range: U+4D; src: url('recursos/fuente-pinyon-M.woff2') format('woff2'); } /* 13-dic (Alba Luz «M. Con mayúscula Maria»): solo la M de «María Victoria», de Pinyon, para que se lea mayúscula */
 @font-face { font-family: 'Great Vibes'; font-display: swap; src: url('recursos/fuente-great-vibes.woff2') format('woff2'); }
 @font-face { font-family: 'Cormorant'; font-weight: 500; font-style: italic; font-display: swap; src: url('recursos/fuente-cormorant-500-italica.woff2') format('woff2'); }
 @font-face { font-family: 'Cormorant'; font-weight: 600; font-display: swap; src: url('recursos/fuente-cormorant-600.woff2') format('woff2'); }
@@ -325,6 +326,8 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
 .carrusel::-webkit-scrollbar { display: none; }
 .carrusel figure { flex: 0 0 85cqw; scroll-snap-align: center; padding: 1.8cqw; border-radius: 3.4cqw; background: linear-gradient(145deg, #ffffff, #b4c3d4 45%, #f6f9fc 70%, #8b9cb0); box-shadow: 0 8px 22px rgba(var(--sombra), .6); }
 .carrusel img { display: block; width: 100%; height: auto; border-radius: 2cqw; }
+#car figure img { aspect-ratio: 2 / 3; object-fit: cover; } /* 13-dic: las 6 del mismo tamaño y marco vertical */
+#pt-nombre, #firma, #cierre-nombre { font-family: 'Pinyon M', 'Great Vibes', cursive; }
 .car-puntos { display: flex; justify-content: center; gap: 3cqw; margin-top: 1cqw; }
 .car-puntos button { width: 3cqw; height: 3cqw; padding: 0; border: 1px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
 .car-puntos button.on { background: #fff; box-shadow: 0 0 8px rgba(210, 230, 255, .95); }
