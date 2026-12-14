@@ -119,7 +119,7 @@ const CONFIG = {
                mapa: "https://www.google.com/maps/search/?api=1&query=Chalet%20Suizo%20Usaqu%C3%A9n%20Bogot%C3%A1", boton: "Cómo llegar" },
   vestimenta: { titulo: "Código de Vestimenta", estilo: "Elegante", nota: "Damas: vestido largo\nCaballeros: smoking", reservado: "Se reserva el color verde en todas sus tonalidades, dorado, champagne y plateado", colores: [] },   // en letra, sin circulitos (Alba Luz, 28-nov)
   regalos: { titulo: "Lluvia de Sobres", texto: "Tu presencia será mi regalo más especial. Si deseas obsequiarme algo, puedes hacerlo en la lluvia de sobres que tendremos durante la celebración." },
-  sesion: { titulo: "Mi sesión de XV", fotos: ["recursos/sesion-1.webp?v=13-12b", "recursos/sesion-2.webp?v=13-12b", "recursos/sesion-3.webp?v=13-12b", "recursos/sesion-4.webp?v=13-12b", "recursos/sesion-5.webp?v=13-12b", "recursos/sesion-6.webp?v=13-12b"] },   // 13-dic: 521 (primera), 783, 902, 478, 871, 839
+  sesion: { titulo: "Mi sesión de XV", fotos: ["recursos/sesion-1.webp?v=13-12b", "recursos/sesion-3.webp?v=13-12b", "recursos/sesion-4.webp?v=13-12b", "recursos/sesion-5.webp?v=13-12b", "recursos/sesion-6.webp?v=13-12b"] },   // 13-dic: 521 (primera), 902, 478, 871, 839 (la 783, sesion-2, la mandó quitar)
   pases: { n: 5, texto: "Tienes {n} cupos reservados\npara disfrutar esta gran noche", textoUno: "Tienes {n} cupo reservado\npara disfrutar esta gran noche" },   // «cupos», no «pases» (Alba Luz, 5-dic). El número sale de la familia (?f=) o de ?p=N
   confirmacion: { titulo: "Confirma tu Asistencia", texto: "Me encantaría compartir esta noche contigo. Ayúdame confirmando tu asistencia.",
                   boton: "Confirmar asistencia", whatsapp: "573023883133",   // 5-dic: «Por ahora pásame solo a mí» → su WhatsApp (termina en 3133). Número completo SOLO en la final (en la muestra va apagado)
@@ -326,7 +326,7 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
 .carrusel::-webkit-scrollbar { display: none; }
 .carrusel figure { flex: 0 0 85cqw; scroll-snap-align: center; padding: 1.8cqw; border-radius: 3.4cqw; background: linear-gradient(145deg, #ffffff, #b4c3d4 45%, #f6f9fc 70%, #8b9cb0); box-shadow: 0 8px 22px rgba(var(--sombra), .6); }
 .carrusel img { display: block; width: 100%; height: auto; border-radius: 2cqw; }
-#car figure img { aspect-ratio: 2 / 3; object-fit: cover; } /* 13-dic: las 6 del mismo tamaño y marco vertical */
+#car figure img { aspect-ratio: 2 / 3; object-fit: cover; } /* 13-dic: todas del mismo tamaño y marco vertical */
 #pt-nombre, #firma, #cierre-nombre { font-family: 'Pinyon M', 'Great Vibes', cursive; }
 .car-puntos { display: flex; justify-content: center; gap: 3cqw; margin-top: 1cqw; }
 .car-puntos button { width: 3cqw; height: 3cqw; padding: 0; border: 1px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
