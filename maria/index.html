@@ -102,6 +102,7 @@ const CONFIG = {
     "melani-bonilla": { nombre: "Melani Bonilla", cupos: 1 },
     "serrano-lopera": { nombre: "Familia Serrano Lopera", cupos: 2 },
     "brayan-grajales": { nombre: "Brayan Grajales", cupos: 1 },
+    "juan-felipe-y-sofia-oviedo": { nombre: "Juan Felipe y Sofía Oviedo Núñez", cupos: 2, corte: "Juan Felipe\ny Sofía\nOviedo Núñez" },
   },
   familiaEscena: { arriba: "Esta invitación es para" },
   nombre: "María Victoria",
@@ -514,6 +515,7 @@ const FAM = (() => {   // v13: familia del enlace (?f=código); sin ?f= la muest
     if (pend) L.push(pend.trim());
     txt = L.join('\n');
   }
+  if (FAM.corte) txt = FAM.corte;   // nombre muy largo: renglones fijados a mano
   const largo = Math.max(...txt.split('\n').map(z => z.length)), nl = txt.split('\n').length;
   pon('fam-arriba', C.familiaEscena.arriba);
   const h = $('fam-nombre'); h.textContent = txt; h.style.setProperty('--tam', Math.min(nl > 2 ? 8.6 : 10.4, 92 / largo).toFixed(2) + 'cqw');
