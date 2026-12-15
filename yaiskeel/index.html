@@ -46,8 +46,8 @@ const CONFIG = {
             mapa: "https://www.google.com/maps/search/?api=1&query=Parque%20Libertador%2C%20La%20Chorrera%2C%20Panam%C3%A1", boton: "Cómo llegar" },
   sesion: { titulo: "Mi sesión de XV" },
   confirmacion: { titulo: "Confirma tu asistencia", texto: "Tu lugar en mi gran noche te espera. Ayúdame confirmando tu asistencia.",
-                  boton: "Confirmar", whatsapp: "50768514831",   // SOLO cuando pague (el número de mamá está en su ficha)
-                  nota: "Las confirmaciones llegan\nal WhatsApp de mamá\n+507 ···· 4831",   // en la final: número completo
+                  boton: "Confirmar", whatsapp: "50768514831",   // SOLO cuando pague (número de la tía Mirian, en su ficha)
+                  nota: "Las confirmaciones llegan\nal WhatsApp de su tía Mirian\n+507 ···· 4831",   // en la final: número completo
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Yaiskeel 🎬✨" },
   despedida: { frase: "Gracias por ser parte de mi gran estreno", lema: "Una noche de película" },
   portada: "portada/index.html?espera",
@@ -278,7 +278,7 @@ if (C.fiesta.mapa) { $('mapa').href = C.fiesta.mapa; $('mapa').querySelector('sp
 pon('sesion', C.sesion.titulo);
 pon('conf-titulo', C.confirmacion.titulo); pon('conf-texto', C.confirmacion.texto); $('confirmar').querySelector('span').textContent = C.confirmacion.boton;
 { const w = (C.confirmacion.whatsapp || '').replace(/\D/g, '');   // con número puesto (final) se muestra completo
-  pon('conf-nota', w ? 'Las confirmaciones llegan\nal WhatsApp de mamá\n+' + w.replace(/^(507)(\d{4})(\d{4})$/, '$1 $2-$3') : C.confirmacion.nota || ''); }
+  pon('conf-nota', w ? 'Las confirmaciones llegan\nal WhatsApp de su tía Mirian\n+' + w.replace(/^(507)(\d{4})(\d{4})$/, '$1 $2-$3') : C.confirmacion.nota || ''); }
 pon('frase', C.despedida.frase); pon('lema', C.despedida.lema);
 pon('fecha-corta', String(fe.dia).padStart(2, '0') + ' · ' + String(fe.mes).padStart(2, '0') + ' · ' + fe.anio);
 // ---- cuenta regresiva ----
