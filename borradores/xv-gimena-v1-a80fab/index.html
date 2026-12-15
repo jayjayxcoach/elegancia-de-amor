@@ -77,7 +77,7 @@ const CONFIG = {
     puertaIzquierda: "",
     puertaDerecha: "",
     sello: "",
-    video: ""                   // Gemini no hizo el video (2 intentos): apertura de respaldo (acercamiento + luz)
+    video: "recursos/sobre-video.mp4"   // Gemini (3.er intento), cortado a 3,45 s antes de que se duplique el sello; la luz termina la apertura
   },
 
   // ---------- Mensaje dentro del marco dorado (texto de muestra) ----------
@@ -837,6 +837,11 @@ body.muestra .libro input, body.muestra .libro textarea { -webkit-user-select: t
 #apertura .escena { animation: flota-sobre 4s ease-in-out infinite; }
 @keyframes flota-sobre { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% -50.8%; } }
 
+/* con video: el video (3,45 s) abre la solapa y la luz dorada y celeste llena la pantalla al final */
+#apertura.con-video .escena { animation: none; }
+#apertura.con-video.abriendo::after { animation: luz-sobre 1.6s ease 2.3s forwards; }
+#apertura.con-video.abriendo { transition: opacity .8s ease 3.4s, background .3s ease !important; }
+
 </style>
 </head>
 
@@ -1417,7 +1422,7 @@ body.muestra .libro input, body.muestra .libro textarea { -webkit-user-select: t
       vid.play().catch(() => {});
       const dur = (vid.duration || 7.8) * 1000;
       setTimeout(() => $('portada').classList.add('visible'), dur - 600);
-      vid.onended = terminar; setTimeout(terminar, dur + 600);
+      vid.onended = () => setTimeout(terminar, 950); setTimeout(terminar, dur + 1400);   // la luz se funde antes de quitar el sobre
       return;
     }
     ap.classList.add('abriendo');
