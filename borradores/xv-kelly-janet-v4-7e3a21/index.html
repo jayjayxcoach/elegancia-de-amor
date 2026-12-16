@@ -69,6 +69,14 @@ const CONFIG = {
     texto: "Con la bendición de Dios y el amor de mi familia, tengo el honor de invitarte a celebrar conmigo una noche llena de magia."
   },
 
+  // ---------- De niña a señorita (fotos de Kelly Janet de pequeña; en cada una sale solo ella) ----------
+  ninez: {
+    titulo: "Mi historia", en: "My story",
+    frase: "De niña a señorita, cada momento me trajo hasta hoy",
+    fraseEn: "From a little girl to a young lady, every moment brought me here",
+    fotos: ["recursos/nina-1.webp", "recursos/nina-2.webp", "recursos/nina-3.webp", "recursos/nina-4.webp", "recursos/nina-5.webp"]
+  },
+
   // ---------- Padrinos y chambelanes: cada grupo en su tarjeta ----------
   cortejo: [
     { titulo: "Mis padres", en: "My parents", grupos: [ { de: "", nombres: "Gabriel Analco\nMarina Noyola" } ] },
@@ -192,7 +200,7 @@ const CONFIG = {
 
   // ---------- Música ----------
   // Archivo mp3 dentro de "recursos". Vacío ("") = sin música y sin botón.
-  musica: "recursos/musica.mp3"     // "Tiempo de Vals" (Chayanne), la del video que mandó la mamá (15/12); la anterior, «Quinceañera» (Los Yonic's), queda en recursos/musica-quinceanera.mp3
+  musica: "recursos/musica.mp3"     // "Quinceañera" (Los Yonic's): la que pidió la mamá y le encantó en la v3. Nunca pidió «Tiempo de Vals» (era la del video de ejemplo que mandó)
 };
 </script>
 
@@ -406,6 +414,18 @@ body.esperando .invitacion { display: none; }   /* primero carga el sobre; el re
 /* ------------------------------------------------------------
    5. DETALLES DEL EVENTO + CUENTA REGRESIVA
    ------------------------------------------------------------ */
+#ninez { padding: 16cqw 7cqw 10cqw; text-align: center; }
+#ninez .en-t { margin: 2cqw 0 9cqw; font: italic 500 4.4cqw/1.3 var(--serif); color: var(--oro); }
+#ninez-fotos { display: flex; flex-direction: column; gap: 6cqw; }
+#ninez .polaroid { width: 56cqw; padding: 2.6cqw 2.6cqw 7cqw; background: #fffdf8; border-radius: 1cqw; box-shadow: 0 10px 26px rgba(80, 15, 15, .25), 0 0 0 1px rgba(184, 134, 47, .35); }
+#ninez .polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .6cqw; }
+#ninez .polaroid:nth-child(odd) { align-self: flex-start; transform: rotate(-3deg); margin-left: 2cqw; }
+#ninez .polaroid:nth-child(even) { align-self: flex-end; transform: rotate(3deg); margin-right: 2cqw; }
+#ninez .polaroid.revela { transform: translateY(7cqw) rotate(0deg); }
+#ninez .polaroid:nth-child(odd).visible { transform: rotate(-3deg); }
+#ninez .polaroid:nth-child(even).visible { transform: rotate(3deg); }
+#ninez .frase-ninez { margin-top: 10cqw; font: italic 500 5.6cqw/1.5 var(--serif); color: var(--rojo-texto); }
+#ninez .frase-ninez.en { margin-top: 3cqw; font-size: 4.6cqw; opacity: .82; }
 #cortejo { padding: 14cqw 7cqw 8cqw; text-align: center; }
 #cortejo .tarjeta-cortejo { margin: 0 0 9cqw; padding: 1.8cqw; border-radius: 4cqw; background: var(--dorado-marco); box-shadow: 0 12px 30px rgba(80, 15, 15, .25); }
 #cortejo .dentro { position: relative; padding: 7cqw 4cqw 8cqw; border-radius: 2.6cqw; border: 1px solid var(--rojo-texto); outline: 1px solid rgba(255, 250, 230, .85); outline-offset: -2.2cqw; background: linear-gradient(#fffaf1, #fbeedb); }
@@ -615,6 +635,14 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     <p class="script oro-texto revela" id="invita-titulo"></p>
     <p class="parrafo revela" id="invita-texto"></p>
     <p class="xv oro-texto revela" id="invita-nombre"></p>
+  </section>
+
+  <section id="ninez" class="claro">
+    <h2 class="titulo revela" id="ninez-titulo"></h2>
+    <p class="en-t revela" id="ninez-en"></p>
+    <div id="ninez-fotos"></div>
+    <p class="frase-ninez revela" id="ninez-frase"></p>
+    <p class="frase-ninez en revela" id="ninez-frase-en"></p>
   </section>
 
   <section id="cortejo" class="claro">
@@ -938,6 +966,15 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     $('contador').innerHTML = '<div class="terminado"></div>'; $('contador').firstChild.textContent = FP.cuenta;
   }
   if (CONFIG.horaPorConfirmar) texto('hora-texto', CONFIG.horaPorConfirmar);
+  if (CONFIG.ninez && CONFIG.ninez.fotos && CONFIG.ninez.fotos.length) {
+    const N = CONFIG.ninez;
+    texto('ninez-titulo', N.titulo); texto('ninez-en', N.en); texto('ninez-frase', N.frase); texto('ninez-frase-en', N.fraseEn);
+    N.fotos.forEach((f, i) => {
+      const d = document.createElement('div'); d.className = 'polaroid revela';
+      const im = document.createElement('img'); im.src = f; im.alt = 'Kelly Janet de pequeña'; im.loading = 'lazy'; im.decoding = 'async';
+      d.appendChild(im); $('ninez-fotos').appendChild(d);
+    });
+  } else { const sec = $('ninez'); if (sec) sec.style.display = 'none'; }
   Object.keys(CONFIG.ingles || {}).forEach(id => {
     const el = $(id); if (!el) return;
     const p = document.createElement('p'); p.className = (el.className.replace(/\brevela\b/, '') + ' en revela').trim(); p.textContent = CONFIG.ingles[id];
