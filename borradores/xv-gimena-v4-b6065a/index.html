@@ -873,6 +873,12 @@ body.muestra .libro input, body.muestra .libro textarea { -webkit-user-select: t
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, .75)); animation: perla-baja var(--d) linear var(--r) infinite, perla-brilla 3.2s ease-in-out var(--r) infinite; }
 @keyframes perla-baja { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--dx), 56vh, 0); } 100% { transform: translate3d(0, 112vh, 0); } }
 @keyframes perla-brilla { 0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 255, 255, .45)); } 50% { filter: drop-shadow(0 0 9px rgba(255, 255, 255, .95)) brightness(1.12); } }
+
+/* v4 · 16-dic: dorado más intenso en el nombre de portada y en el espejo; frase del espejo un poco más grande */
+#portada .nombre .script-oro { background: linear-gradient(180deg, #fff3c2 0%, #ffd75e 26%, #e0a21c 52%, #ffe08a 74%, #c98a10 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 3px rgba(0, 10, 40, .85)) drop-shadow(0 0 14px rgba(255, 205, 90, .6)); }
+.marco-arco .texto p { color: #8a5a06 !important; font-size: 6.2cqw !important; line-height: 1.36 !important; font-weight: 600; text-shadow: 0 0 .5px rgba(120, 70, 0, .6), 0 1px 0 rgba(255, 236, 170, .8); }
+.marco-arco .firma { background: linear-gradient(180deg, #e8b223 0%, #b97d08 55%, #d9a01a 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(110, 60, 0, .5)) !important; }
+.marco-arco .texto p.firma { font-size: 10.5cqw !important; white-space: nowrap; font-weight: 400; line-height: 1.1 !important; }
 </style>
 </head>
 
