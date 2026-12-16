@@ -104,7 +104,7 @@ const CONFIG = {
   },
 
   // ---------- Reserva la fecha ----------
-  reservaFecha: { titulo: "Reserva la fecha", hora: "Hora:" },
+  reservaFecha: { titulo: "Reserva la fecha", hora: "Hora:", fechaLarga: "20 de marzo de 2027" },
 
   // ---------- Ceremonia (sin datos: no aparece) ----------
   ceremonia: { titulo: "Ceremonia", lugar: "", direccion: "", hora: "", boton: "", enlace: "" },
@@ -879,6 +879,7 @@ body.muestra .libro input, body.muestra .libro textarea { -webkit-user-select: t
 .marco-arco .texto p { color: #8a5a06 !important; font-size: 6.2cqw !important; line-height: 1.36 !important; font-weight: 600; text-shadow: 0 0 .5px rgba(120, 70, 0, .6), 0 1px 0 rgba(255, 236, 170, .8); }
 .marco-arco .firma { background: linear-gradient(180deg, #e8b223 0%, #b97d08 55%, #d9a01a 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(110, 60, 0, .5)) !important; }
 .marco-arco .texto p.firma { font-size: 10.5cqw !important; white-space: nowrap; font-weight: 400; line-height: 1.1 !important; }
+.fecha-larga { margin-top: 2.5cqw; font: 600 4.2cqw/1.2 var(--caps); letter-spacing: .14em; text-transform: uppercase; color: var(--oro-osc, #c99a2e); }
 </style>
 </head>
 
@@ -985,6 +986,7 @@ body.muestra .libro input, body.muestra .libro textarea { -webkit-user-select: t
         <b id="dia-numero"></b>
         <span class="lado" id="anio-texto"></span>
       </div>
+      <p class="fecha-larga" id="fecha-larga"></p>
       <p class="hora-linea" id="hora-linea"></p>
     </div>
   </section>
@@ -1176,7 +1178,7 @@ body.muestra .libro input, body.muestra .libro textarea { -webkit-user-select: t
   texto('mes-texto', MESES[fe.mes - 1]);
   texto('dia-semana', DIAS[new Date(Date.UTC(fe.anio, fe.mes - 1, fe.dia)).getUTCDay()]);
   texto('dia-numero', dos(fe.dia));
-  texto('anio-texto', String(fe.anio));
+  texto('anio-texto', String(fe.anio)); texto('fecha-larga', rf.fechaLarga);
   $('hora-linea').innerHTML = '<span></span> <b></b>';
   $('hora-linea').children[0].textContent = rf.hora;
   $('hora-linea').children[1].textContent = CONFIG.horaPorConfirmar ? '' : horaTexto;
