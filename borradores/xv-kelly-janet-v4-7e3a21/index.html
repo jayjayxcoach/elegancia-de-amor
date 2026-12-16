@@ -71,7 +71,7 @@ const CONFIG = {
 
   // ---------- Padrinos y chambelanes: cada grupo en su tarjeta ----------
   cortejo: [
-    { titulo: "Mis papás", en: "My parents", grupos: [ { de: "", nombres: "Gabriel Analco\nMarina Noyola" } ] },
+    { titulo: "Mis padres", en: "My parents", grupos: [ { de: "", nombres: "Gabriel Analco\nMarina Noyola" } ] },
     { titulo: "Mis padrinos", en: "My godparents", grupos: [
       { de: "Padrinos de vestido", en: "Godparents of the gown", nombres: "Manuel Cordero\nVerónica Hernández" },
       { de: "Madrinas de pastel", en: "Cake godmothers", nombres: "Edna Páez\nMaya Vargas" }
@@ -943,7 +943,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     const p = document.createElement('p'); p.className = (el.className.replace(/\brevela\b/, '') + ' en revela').trim(); p.textContent = CONFIG.ingles[id];
     el.insertAdjacentElement('afterend', p);
   });
-  Object.keys(CONFIG.etiquetasIngles || {}).forEach(id => { const el = $(id); if (el) el.textContent += ' · ' + CONFIG.etiquetasIngles[id]; });
+  Object.keys(CONFIG.etiquetasIngles || {}).forEach(id => { const el = $(id); if (el) { el.textContent += (/titulo$/.test(id) ? '\n' : ' · ') + CONFIG.etiquetasIngles[id]; if (/titulo$/.test(id)) { el.style.whiteSpace = 'pre-line'; el.style.lineHeight = '1.5'; } } });
   if (CONFIG.horaPorConfirmar) texto('hora-texto', CONFIG.horaPorConfirmar + ' · To be confirmed');
   if (!CONFIG.lugar.zona && CONFIG.lugar.nombre === 'Por confirmar') texto('lugar-nombre', 'Por confirmar · To be confirmed');
   (CONFIG.cortejo || []).forEach(g => {
