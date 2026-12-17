@@ -69,7 +69,7 @@ body.cerrado { overflow: hidden; height: 100svh; }
 .claro { color: var(--azul); text-shadow: 0 0 1.6cqw rgba(255, 255, 255, .95), 0 0 .6cqw rgba(255, 255, 255, .95); }
 .oscuro { color: var(--crema); text-shadow: 0 .2cqw .9cqw rgba(0, 10, 25, .95), 0 0 2.4cqw rgba(0, 10, 25, .8); }
 .dato { font-size: 5.2cqw; line-height: 1.3; font-weight: 600; }
-.titulo { font-size: 14cqw; }
+.titulo { font-size: 11.4cqw; }
 
 /* recuadro blanco traslúcido con borde dorado fino (textos largos) */
 .recuadro { background: rgba(255, 255, 255, .74); border: 1.5px solid rgba(214, 160, 52, .9); border-radius: 3.5cqw; padding: 4cqw 5cqw; box-shadow: 0 1.5cqw 4cqw rgba(30, 60, 100, .18), inset 0 0 0 .8cqw rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
@@ -86,12 +86,12 @@ body.cerrado { overflow: hidden; height: 100svh; }
 #espejo .interior { position: absolute; left: 19%; top: 18.7%; width: 62%; height: 61.5%; border-radius: 50%; background: radial-gradient(ellipse, #fdfcf7 0%, #f3f6fb 70%, #e4ecf7 100%);
   display: flex; align-items: center; justify-content: center; }
 #espejo p { width: 72%; text-align: center; font-size: 4.15cqw; line-height: 1.32; font-style: italic; font-weight: 500; color: var(--azul); }
-#espejo .firma { display: block; margin-top: 1cqw; font-family: "Dancing", cursive; font-style: normal; font-size: 7.4cqw; line-height: 1.2; white-space: nowrap; padding-top: .2em; }
+#espejo .firma { display: block; margin-top: 1cqw; font-family: "Dancing", cursive; font-style: normal; font-size: 6.2cqw; line-height: 1.2; white-space: nowrap; padding-top: .2em; }
 
 /* marco del papá */
 #papa { width: 52cqw; }
 #papa .dato { font-size: 3.5cqw; white-space: nowrap; }
-#papa .nombre { font-size: 6.3cqw; white-space: nowrap; margin-top: -.6cqw; line-height: 1.32; padding: .45em .25em .1em; }
+#papa .nombre { font-size: 5.4cqw; white-space: nowrap; margin-top: -.6cqw; line-height: 1.32; padding: .45em .25em .1em; }
 #papa .nombre.oro { background-image: linear-gradient(180deg, #d99a22 0%, #e6a925 30%, #c4860f 60%, #a96c08 82%, #e0ac3c 100%); }
 #papa .dato { line-height: 1.2; }
 /* te invito + 15 años */
@@ -100,16 +100,16 @@ body.cerrado { overflow: hidden; height: 100svh; }
 #invita img { display: block; width: 58cqw; height: auto; margin: 2cqw auto 0; filter: drop-shadow(0 .5cqw 1cqw rgba(20, 40, 80, .35)); }
 /* fecha */
 #fecha { width: 76cqw; }
-#fecha .titulo { font-size: 14.5cqw; white-space: nowrap; }
+#fecha .titulo { font-size: 11.6cqw; white-space: nowrap; }
 #fecha .grande { font-family: "Cormorant", Georgia, serif; font-weight: 600; font-size: 6.6cqw; letter-spacing: .05em; line-height: 1.3; }
 #fecha .hora { font-size: 6cqw; margin-top: 1.4cqw; }
 /* cuenta regresiva en los paneles de las puertitas */
-#falta { font-size: 16cqw; white-space: nowrap; }
+#falta { font-size: 13cqw; white-space: nowrap; }
 .celda { position: absolute; translate: -50% -50%; text-align: center; z-index: 4; }
 .celda b { display: block; font-family: "Cormorant", Georgia, serif; font-weight: 600; font-size: 5.4cqw; color: var(--azul); font-variant-numeric: lining-nums tabular-nums; }
 .etiqueta { position: absolute; translate: -50% 0; z-index: 4; font-family: "Cormorant", Georgia, serif; font-weight: 600; font-size: 3.1cqw; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-shadow: 0 .2cqw .6cqw rgba(0, 20, 50, .95); }
 /* fiesta */
-#fiesta .titulo { font-size: 17cqw; }
+#fiesta .titulo { font-size: 13.6cqw; }
 #fiesta .dato { font-size: 5.6cqw; }
 #fiesta .lugar { font-size: 7cqw; line-height: 1.15; }
 .hora-linea { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; margin: 1.8cqw 0; font-family: "Cormorant", Georgia, serif; font-weight: 600; font-size: 5.8cqw; }
@@ -119,7 +119,7 @@ body.cerrado { overflow: hidden; height: 100svh; }
   background: linear-gradient(180deg, #fff1b3, #f2c24b 50%, #c9891a); box-shadow: 0 .6cqw 1.8cqw rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .6); }
 /* protocolo: recuadro largo con línea de tiempo que va apareciendo al bajar */
 #protocolo { width: 86cqw; display: flex; flex-direction: column; align-items: center; padding: 6cqw 5cqw 8cqw; }
-#protocolo .titulo { font-size: 15cqw; line-height: 1.1; }
+#protocolo .titulo { font-size: 12cqw; line-height: 1.1; }
 #protocolo ol { list-style: none; position: relative; flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: space-around; margin-top: 4cqw; }
 #protocolo ol::before { content: ""; position: absolute; left: 50%; top: 2%; bottom: 2%; width: .5cqw; translate: -50% 0; border-radius: 1cqw;
   background: linear-gradient(180deg, rgba(230, 169, 37, 0), #e6a925 6%, #f6d272 50%, #e6a925 94%, rgba(230, 169, 37, 0)); }
@@ -132,23 +132,23 @@ body.cerrado { overflow: hidden; height: 100svh; }
 #protocolo li span { display: block; font-size: 6.4cqw; font-weight: 600; line-height: 1.2; margin-top: .6cqw; }
 /* vestimenta: título sobre la glorieta del vestido + recuadro con los datos */
 #vestimenta-titulo { width: 80cqw; }
-#vestimenta-titulo .titulo { font-size: 14.5cqw; line-height: 1.05; }
+#vestimenta-titulo .titulo { font-size: 11.6cqw; line-height: 1.05; }
 #vestimenta { width: 82cqw; }
 #vestimenta .estilo { font-family: "Cormorant", Georgia, serif; font-weight: 600; font-size: 6.6cqw; letter-spacing: .08em; white-space: pre-line; line-height: 1.35; }
 #vestimenta .dato { font-size: 5.6cqw; margin-top: 2cqw; }
 /* lluvia de sobres */
 #tios { width: 76cqw; }
-#tios .titulo { font-size: 11.5cqw; line-height: 1.1; white-space: nowrap; }
+#tios .titulo { font-size: 9.4cqw; line-height: 1.1; white-space: nowrap; }
 #tios .dato { font-size: 6.4cqw; line-height: 1.3; margin-top: 1.2cqw; }
 /* confirmación (dentro de la cerradura) */
 #confirma { width: 46cqw; }
-#confirma .titulo { font-size: 10.4cqw; line-height: 1.05; }
+#confirma .titulo { font-size: 8.6cqw; line-height: 1.05; }
 /* dentro de la cerradura la luz es dorada: el título va en azul profundo con brillo blanco para que se lea */
 #confirma .titulo { background: none; -webkit-text-fill-color: #1d4785; color: #1d4785; filter: drop-shadow(0 0 1.2cqw rgba(255, 255, 255, .95)) drop-shadow(0 0 .3cqw rgba(255, 255, 255, .9)); }
 #confirma .dato { font-size: 5.2cqw; }
 /* cierre */
 #cierre { width: 80cqw; }
-#cierre .titulo { font-size: 20cqw; }
+#cierre .titulo { font-size: 16cqw; }
 #cierre .nombre { width: 70cqw; margin: -2cqw auto 0; }
 #cierre .nombre img { display: block; width: 100%; height: auto; }
 #cierre .caps { font-size: 3.8cqw; letter-spacing: .3em; color: #fff3d6; margin-top: 1cqw; }
