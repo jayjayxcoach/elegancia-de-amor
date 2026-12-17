@@ -29,7 +29,7 @@ const CONFIG = {
   cuentaHasta: "2027-01-02T18:00:00-06:00",       // hora del evento (Guatemala, UTC-6)
   frase: "Como en un cuento de maravillas, hoy cruzo una puertita mágica hacia mis quince años: un mundo nuevo lleno de sueños, ilusiones y bendiciones, que quiero vivir contigo.",
   bendicion: "Con la bendición de mis padres",
-  padres: ["Lily Martínez", "Álvaro Osorio"],
+  padres: "Lily Martínez y Álvaro Osorio",        // en el marco va uno por línea
   invitacion: "Te invito a celebrar<br>este día tan especial",
   tios: { titulo: "Con mucho cariño", texto: "te invitan a la fiesta<br>mis tíos" },
   fiesta: { lugar: "Campo de fútbol de la colonia La Promesa", direccion: "",
@@ -296,7 +296,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
   $('invitacion').innerHTML = C.invitacion;
   $('fiesta-lugar').textContent = C.fiesta.lugar; $('fiesta-direccion').textContent = C.fiesta.direccion; $('fiesta-mapa').href = C.fiesta.mapa;   // el mapa SÍ funciona en la muestra
-  $('bendicion').innerHTML = C.bendicion; $('padres').innerHTML = C.padres.map(n => n.replace(/[&<>]/g, '')).join('<br>');
+  $('bendicion').innerHTML = C.bendicion; $('padres').innerHTML = C.padres.replace(/[&<>]/g, '').split(' y ').join('<br>');
   $('tios-titulo').textContent = C.tios.titulo; $('tios-texto').innerHTML = C.tios.texto;
   $('vestimenta-estilo').textContent = C.vestimenta.estilo;
   const cr = C.credito;
