@@ -36,9 +36,9 @@ const CONFIG = {
   fiesta: { lugar: "Por confirmar", direccion: "", mapa: "", boton: "Cómo llegar" },   // con el lugar: mapa = enlace de Google Maps
   vestimenta: { estilo: "Por confirmar", nota: "" },
   // ---------- Invitación por familia: cada una recibe SU enlace …/?f=<código>. Sin ?f= sale "invitado" ----------
-  invitado: { nombre: "Familia López", cupos: 4, ejemplo: true },   // ejemplo que Vale le escribió a Leticia
+  invitado: { nombre: "Sr. Victor Marcos y familia", cupos: 4, ejemplo: true },   // ejemplo que Vale le escribió a Leticia
   familias: {
-    "lopez": { nombre: "Familia López", cupos: 4, ejemplo: true }
+    "lopez": { nombre: "Sr. Victor Marcos y familia", cupos: 4, ejemplo: true }
   },
   confirmacion: { whatsapp: "", mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Fiorella Valentina ✨" },
   musica: "recursos/musica.mp3",                   // "Claro de luna" (Debussy), grabación de dominio público
@@ -252,6 +252,7 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
 #fecha .grande { white-space: pre-line; font-size: 6.8cqw; }
 .etiqueta { color: #174a3c; font-size: 3.5cqw; letter-spacing: .08em; text-shadow: 0 0 .8cqw #f6fffa, 0 0 2cqw #f6fffa, 0 0 .5cqw #f6fffa; }
 #pase::before { content: ""; position: absolute; z-index: -1; inset: -3cqw -2cqw 4cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(240, 255, 247, .82), rgba(240, 255, 247, .6) 60%, transparent); }
+.dos { line-height: .95 !important; }
 #nombre { top: 28.70cqw; width: 57cqw; }
 #misxv { top: 61.57cqw; }
 #espejo { top: 185.19cqw; width: 88cqw; }
@@ -311,7 +312,7 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
     <p class="dato claro">Válida para</p>
     <div class="num oro sombra-oro" id="pase-num"></div>
     <p class="dato claro" id="pase-personas"></p>
-    <span class="ejemplo" id="pase-ejemplo">Ejemplo: aquí va cada familia</span>
+    <span class="ejemplo" id="pase-ejemplo">Ejemplo: aquí va cada invitado</span>
   </div>
 
   <!-- 8. EL ARCO DE FLORES: la recepción -->
@@ -388,9 +389,15 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
   /* invitación por familia: …/?f=<código> */
   const qf = new URLSearchParams(location.search).get('f'), fam = (qf && C.familias[qf]) || C.invitado;
   const personas = fam.cupos + (fam.cupos === 1 ? ' persona' : ' personas');
-  $('pase-familia').textContent = fam.nombre; $('pase-num').textContent = fam.cupos; $('pase-personas').textContent = fam.cupos === 1 ? 'persona' : 'personas';
+  const renglones = (() => {
+    const n = fam.nombre; if (n.length <= 18) return [n];
+    const y = n.lastIndexOf(' y '), esp = [...n].map((c, i) => c === ' ' ? i : -1).filter(i => i > 0);
+    const corte = y > 0 ? y : esp.sort((p, q) => Math.abs(p - n.length / 2) - Math.abs(q - n.length / 2))[0];
+    return corte ? [n.slice(0, corte), n.slice(corte + 1)] : [n];
+  })(), largo = Math.max(...renglones.map(r => r.length));
+  const ponerNombre = (el, tam, uni) => { el.replaceChildren(...renglones.flatMap((r, i) => i ? [document.createElement('br'), r] : [r])); el.style.fontSize = (tam * Math.min(1, 16 / largo)).toFixed(1) + uni; if (renglones.length > 1) el.classList.add('dos'); };
+  ponerNombre($('pase-familia'), 8, 'cqw'); $('pase-num').textContent = fam.cupos; $('pase-personas').textContent = fam.cupos === 1 ? 'persona' : 'personas';
   if (fam.ejemplo) $('pase-ejemplo').classList.add('ver');
-  if (fam.nombre.length > 16) $('pase-familia').style.fontSize = (9.8 * 16 / fam.nombre.length).toFixed(1) + 'cqw';
   $('confirma-cupo').textContent = fam.nombre + ' · ' + personas;
   const vc = $('ventana-confirma'), vf = $('vc-form');
   $('vc-para').textContent = fam.nombre + ' · válida para ' + personas;
@@ -463,8 +470,7 @@ body.muestra #ventana-confirma input, body.muestra #ventana-confirma textarea { 
   sobre.innerHTML = '<div class="sobre-fondo"></div><div class="sobre-caja"><video playsinline webkit-playsinline preload="auto" muted></video><div class="sello"></div><div class="placa"><b></b><span></span></div></div><div class="toca"></div>';
   sobre.querySelector('.toca').textContent = SB.texto;
   sobre.querySelector('.sobre-fondo').style.backgroundImage = url(SB.imagen);
-  sobre.querySelector('.placa b').textContent = fam.nombre; sobre.querySelector('.placa span').textContent = 'Válida para ' + personas;
-  if (fam.nombre.length > 16) sobre.querySelector('.placa b').style.fontSize = (13.5 * 16 / fam.nombre.length).toFixed(1) + 'cqi';
+  ponerNombre(sobre.querySelector('.placa b'), 12, 'cqi'); sobre.querySelector('.placa span').textContent = 'Válida para ' + personas;
   const sello = sobre.querySelector('.sello'); sello.style.left = SB.selloX + '%'; sello.style.top = SB.selloY + '%';
   const vid = sobre.querySelector('video'); vid.poster = SB.imagen; vid.style.backgroundImage = url(SB.imagen); vid.src = SB.video;
   vid.muted = true; vid.defaultMuted = true;      // el video va sin sonido para no cortar la canción (iPhone)
