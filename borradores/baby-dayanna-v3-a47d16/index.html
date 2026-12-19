@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby Shower · Eithan Mateo</title>
+<meta name="description" content="Estás invitado al baby shower de Eithan Mateo. Toca el sello para abrir el cuento ⭐">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Baby Shower · Eithan Mateo ⭐">
+<meta property="og:description" content="Sábado 20 de febrero de 2027. Toca el sello para abrir el cuento ✨">
+<meta property="og:image" content="https://eleganciadeamor.com/borradores/baby-dayanna-v3-a47d16/recursos/vista-previa.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Sobre terracota con sello de estrella en la sabana al atardecer">
+<meta property="og:url" content="https://eleganciadeamor.com/borradores/baby-dayanna-v3-a47d16/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eleganciadeamor.com/borradores/baby-dayanna-v3-a47d16/recursos/vista-previa.jpg">
+<link rel="icon" href="recursos/vista-previa.jpg">
+<link rel="preload" as="image" href="recursos/sobre.webp" fetchpriority="high">
+<script>
+/* ===================== DATOS DE LA INVITACIÓN (cambiar aquí) ===================== */
+const CONFIG = {
+  bebe: "Eithan Mateo",                            // puede cambiar: se cambia SOLO aquí y en los 5 textos de arriba (title, description, og)
+  fecha: "Sábado 20 de febrero de 2027",
+  fechaCorta: "20 de febrero de 2027",
+  hora: "4:00 p. m. a 9:00 p. m.",
+  cuentaHasta: "2027-02-20T16:00:00-06:00",        // hora de Costa Rica
+  termina: "2027-02-20T21:00:00-06:00",
+  frase: "Dicen que las estrellas bajan a la sabana cuando alguien muy especial está por llegar. La nuestra ya viene en camino, ¡y queremos celebrarla contigo!",
+  lugar: { nombre: "Rancho Pan Pan", direccion: "", mapa: "https://www.google.com/maps/place/Rancho+Pan+Pan/@10.0370954,-84.098827,17z/data=!3m1!4b1!4m6!3m5!1s0x8fa0effd017e179d:0xa72c6a58b37ec34f!8m2!3d10.0370954!4d-84.098827!16s%2Fg%2F11g8zq_dsg" },  // dirección: la clienta solo dio el nombre; ponerla cuando la confirme,
+  confirmacion: { whatsapp: "", mensaje: "¡Hola! Confirmo mi asistencia al baby shower de Eithan Mateo ⭐" },
+  musica: "recursos/musica.mp3",                   // música original hecha para esta invitación (no es la de la película)
+  sobreVideo: "recursos/sobre-video.mp4",
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" },
+  credito: { texto: "Invitación hecha con amor por", marca: "Invitaciones de Amor", enlace: "https://eleganciadeamor.com/#nuestros-trabajos", boton: "Ver nuestros trabajos" }
+};
+</script>
+<style>
+@font-face { font-family: "Caprasimo"; src: url(recursos/fuente-caprasimo.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Nunito"; src: url(recursos/fuente-nunito.woff2) format("woff2"); font-weight: 600 800; font-display: swap; }
+:root { --w: min(56.25svh, 106vw); --teal: #0f4c57; --terra: #a8422a; --crema: #fff3d9; --tinta: #4a2a18; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #ecc98a; overflow-x: clip; }
+body { font-family: "Nunito", system-ui, sans-serif; font-weight: 700; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+body.cerrado { overflow: hidden; height: 100svh; }
+@media (max-aspect-ratio: 10/16) { :root { --w: 106vw; } }
+#escena { position: relative; width: var(--w); margin-left: 50%; translate: -50% 0; container-type: inline-size; overflow: clip; }
+#escena .rebanadas img { display: block; width: 100%; height: auto; }
+#escena .rebanadas img:not(:last-child) { margin-bottom: -.5556cqw; }  /* 6 px que se repiten: sin rayita entre imágenes */
+.capa { position: absolute; left: 9cqw; width: 82cqw; text-align: center; z-index: 4; }
+.t { font-family: "Caprasimo", Georgia, serif; font-weight: 400; line-height: 1.04; color: var(--teal); text-wrap: balance; }
+.p { font-size: 4.7cqw; line-height: 1.38; text-wrap: balance; }
+.halo { text-shadow: 0 0 1cqw #fff6e2, 0 0 2.6cqw #fff6e2; }
+.noche .t { color: #ffd98a; text-shadow: 0 .4cqw 1.6cqw rgba(3, 20, 34, .75); }
+.noche .p { color: var(--crema); text-shadow: 0 .2cqw 1.2cqw rgba(3, 20, 34, .9); }
+#portada { left: 4cqw; width: 74cqw; }
+#portada .ceja { font: 400 6.4cqw/1 "Caprasimo", serif; color: var(--terra); }
+#portada .t { font-size: 14.6cqw; line-height: .9; margin-top: 1.2cqw; }
+#portada-fecha { left: 4cqw; width: 62cqw; font-size: 4.9cqw; font-weight: 800; line-height: 1.3; color: var(--crema); text-shadow: 0 .2cqw 1cqw rgba(94, 30, 14, .75); }
+#mensaje { left: 6cqw; width: 88cqw; }
+#mensaje .t { font-size: 8.6cqw; margin-bottom: 1.6cqw; } #mensaje .p { font-size: 4.4cqw; }
+#fecha .t { font-size: 8.6cqw; white-space: nowrap; }
+#fecha .p { margin: .5cqw 0 0; font-weight: 800; color: var(--terra); font-size: 5cqw; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 1.8cqw 6.4cqw; border: 0; border-radius: 99px; cursor: pointer; text-decoration: none; font: 800 4.4cqw/1.15 "Nunito", sans-serif; color: var(--crema); background: var(--teal); box-shadow: 0 .8cqw 2cqw rgba(40, 20, 8, .28); }
+.boton:active { transform: scale(.97); } .boton:focus-visible, input:focus-visible, .mas:focus-visible { outline: 3px solid #ffd98a; outline-offset: 2px; }
+#recordar .boton { font-size: 4.1cqw; padding: 1.4cqw 5cqw; }
+#calendario { left: 22.4cqw; width: 55.2cqw; }
+#calendario .mes { font: 400 6cqw/1 "Caprasimo", serif; color: var(--terra); margin-bottom: 1.6cqw; }
+#calendario .dias { display: grid; grid-template-columns: repeat(7, 1fr); }
+#calendario .dias span { height: 7.6cqw; display: grid; place-items: center; font-size: 3.9cqw; font-variant-numeric: tabular-nums; }
+#calendario .dias .s { height: 5.6cqw; color: var(--teal); font-weight: 800; }
+#calendario .dias .hoy { position: relative; color: #fff8e8; font-weight: 800; }
+#calendario .dias .hoy::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 7cqw; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--terra); box-shadow: 0 0 0 .5cqw #f2b544; animation: late 2.4s ease-in-out infinite; }
+@keyframes late { 50% { scale: 1.1; } }
+#falta .t { font-size: 13cqw; } #falta .p { margin-top: 1cqw; }
+#cuenta { left: 4cqw; width: 92cqw; height: 0; }
+#cuenta div { position: absolute; top: 0; width: 18cqw; translate: -50% 0; }
+#cuenta b { display: block; translate: 0 -50%; font: 400 7cqw/1 "Caprasimo", serif; color: var(--terra); font-variant-numeric: tabular-nums; }
+#cuenta span { position: absolute; left: 0; right: 0; top: 18.4cqw; font-size: 4cqw; font-weight: 800; color: var(--teal); }
+#lugar .t { font-size: 10cqw; white-space: nowrap; } #lugar .p { margin-top: 1cqw; } #lugar .hora { font-weight: 800; color: var(--terra); font-size: 5.2cqw; } #lugar .boton { margin-top: 2.8cqw; }
+#confirma .t { font-size: 9.6cqw; } #confirma .p { margin: 1.4cqw 0 2.8cqw; }
+#confirma form { display: grid; gap: 2.4cqw; width: 74cqw; margin: 0 auto; }
+#confirma input { width: 100%; height: 11.6cqw; border: 0; border-radius: 99px; padding: 0 5cqw; text-align: center; font: 700 max(16px, 4.4cqw) "Nunito", sans-serif; color: var(--tinta); background: var(--crema); }
+#confirma input::placeholder { color: #7c5a42; opacity: 1; }
+.cuantos { display: flex; align-items: center; justify-content: space-between; height: 11.6cqw; border-radius: 99px; background: var(--crema); color: var(--tinta); font-size: 4.4cqw; padding: 0 1.3cqw; }
+.mas { width: 9.4cqw; height: 9.4cqw; border: 0; border-radius: 50%; font: 800 6cqw/1 "Nunito", sans-serif; color: var(--crema); background: var(--teal); cursor: pointer; }
+#confirma .boton { background: #e07a4c; color: #2a1208; min-height: 12cqw; }
+#cierre .t { font-size: 11.4cqw; white-space: nowrap; } #cierre .p { margin-top: 2cqw; }
+.revela { opacity: 0; transform: translateY(4cqw); transition: opacity 1.1s ease, transform 1.1s ease; } .revela.visto { opacity: 1; transform: none; }
+.brillo { position: absolute; z-index: 3; width: 1cqw; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: #fff3c4; box-shadow: 0 0 1.6cqw .6cqw rgba(255, 205, 96, .75); animation: vuela var(--t) ease-in-out infinite, brilla calc(var(--t) / 3) ease-in-out infinite; animation-delay: var(--d); }
+@keyframes vuela { 33% { translate: 3cqw -4cqw; } 66% { translate: -2.5cqw -1.5cqw; } }
+@keyframes brilla { 0%, 100% { opacity: .05; } 50% { opacity: .9; } }
+/* sobre */
+#sobre { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #f3d39a; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .8s ease; }
+#sobre .marco { background: url("data:image/webp;base64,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") center / cover; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100vw, 56.25svh); height: max(100svh, 177.78vw); }
+@media (min-aspect-ratio: 10/16) { #sobre .marco { height: 100svh; width: 56.25svh; } }
+#sobre img, #sobre video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#sobre video { opacity: 0; } #sobre.video video { opacity: 1; } #sobre.video img { opacity: 0; }
+#sobre .sello { position: absolute; left: 50.1%; top: 57.5%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 140, .7), rgba(255, 215, 120, 0) 68%); animation: latido 2.4s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { opacity: .15; scale: .9; } 50% { opacity: .9; scale: 1.1; } }
+#sobre .luz { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, #fffbe6, #ffe39a 55%, #f7c66c); opacity: 0; transition: opacity .6s ease; }
+#sobre.final .luz { opacity: 1; } #sobre.fuera { opacity: 0; pointer-events: none; }
+#sobre .toca { position: absolute; left: 50%; bottom: max(7%, env(safe-area-inset-bottom) + 20px); translate: -50% 0; white-space: nowrap; padding: .75em 1.6em; border-radius: 99px; font: 800 clamp(15px, 4.2vw, 18px) "Nunito", sans-serif; color: var(--crema); background: var(--teal); border: 2px solid var(--crema); box-shadow: 0 4px 16px rgba(60, 30, 10, .3); transition: opacity .3s; }
+#sobre.cargando .toca, #sobre.cargando .sello { opacity: 0; animation: none; }
+#sobre.abierto .toca, #sobre.abierto .sello { opacity: 0; animation: none; }
+#musica-boton { position: fixed; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 90; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--crema); cursor: pointer; background: var(--terra); color: var(--crema); font-size: 20px; display: none; }
+#musica-boton.ver { display: block; } #musica-boton.pausado { opacity: .65; }
+#aviso { position: fixed; left: 50%; bottom: 80px; translate: -50% 0; z-index: 120; padding: .8em 1.4em; border-radius: 99px; background: var(--crema); color: var(--tinta); font-size: 16px; box-shadow: 0 6px 20px rgba(20, 10, 4, .4); opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; } #aviso.ver { opacity: 1; }
+footer { padding: 24px 16px 40px; text-align: center; font-size: 15px; line-height: 1.6; color: #d9e6e2; background: #1c3b49; } footer a { color: #ffd98a; text-decoration: none; }
+#marca-agua { position: fixed; inset: 0; z-index: 110; pointer-events: none; background: var(--marca) 0 0 / 360px 260px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } body.muestra input { -webkit-user-select: text; user-select: text; } body.muestra img { pointer-events: none; -webkit-user-drag: none; }
+@media print { body.muestra > * { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .brillo, #sobre .sello, .hoy::before { animation: none !important; } .revela { transition: none; } }
+#portada { top: 29.00cqw; }
+#portada-fecha { top: 84.00cqw; }
+#mensaje { top: 220.37cqw; }
+#fecha { top: 321.15cqw; }
+#calendario { top: 364.35cqw; }
+#recordar { top: 338.15cqw; }
+#falta { top: 509.83cqw; }
+#cuenta { top: 543.23cqw; }
+#lugar { top: 687.31cqw; }
+#confirma { top: 800.67cqw; }
+#cierre { top: 972.15cqw; }
+</style>
+</head>
+<body class="cerrado">
+<div id="sobre" role="button" tabindex="0" aria-label="Abrir la invitación">
+  <div class="marco"><img src="recursos/sobre.webp" alt=""><video id="sobre-video" playsinline webkit-playsinline muted preload="none"></video><div class="sello"></div></div>
+  <div class="luz"></div><div class="toca">Toca el sello para abrir</div>
+</div>
+<main id="escena">
+  <div class="rebanadas"><img src="recursos/escena-01.webp" alt="" width="1080" height="1926" fetchpriority=low><img src="recursos/escena-02.webp" alt="" width="1080" height="1926" loading=lazy><img src="recursos/escena-03.webp" alt="" width="1080" height="1926" loading=lazy><img src="recursos/escena-04.webp" alt="" width="1080" height="1926" loading=lazy><img src="recursos/escena-05.webp" alt="" width="1080" height="1926" loading=lazy><img src="recursos/escena-06.webp" alt="" width="1080" height="1926" loading=lazy><img src="recursos/escena-07.webp" alt="" width="1080" height="424" loading=lazy></div>
+  <div class="capa" id="portada"><p class="ceja">Baby Shower</p><h1 class="t" id="nombre-bebe"></h1></div>
+  <div class="capa" id="portada-fecha" data-campo="fechaCorta"></div>
+  <div class="capa halo revela" id="mensaje"><h2 class="t">Había una vez…</h2><p class="p" data-campo="frase"></p></div>
+  <div class="capa halo revela" id="fecha"><h2 class="t">Reserva la fecha</h2><p class="p" data-campo="fecha"></p></div>
+  <div class="capa revela" id="calendario"><p class="mes">Febrero 2027</p><div class="dias" id="dias"></div></div>
+  <div class="capa revela" id="recordar"><a class="boton" id="recordatorio">Guardar recordatorio</a></div>
+  <div class="capa halo revela" id="falta"><h2 class="t">Falta poco</h2><p class="p">para celebrar a <span class="bebe"></span></p></div>
+  <div class="capa" id="cuenta"><div style="left:12.2cqw"><b id="c0">0</b><span>Días</span></div><div style="left:34.8cqw"><b id="c1">00</b><span>Horas</span></div><div style="left:57.4cqw"><b id="c2">00</b><span>Min</span></div><div style="left:80.0cqw"><b id="c3">00</b><span>Seg</span></div></div>
+  <div class="capa revela" id="lugar"><h2 class="t" id="lugar-nombre"></h2><p class="p" id="lugar-dir"></p><p class="p" data-campo="fecha"></p><p class="p hora" data-campo="hora"></p><a class="boton" id="lugar-mapa" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="capa noche revela" id="confirma"><h2 class="t">Confirma tu asistencia</h2><p class="p">Manda tu respuesta en el barquito de la estrella</p>
+    <form id="formulario"><input id="nombre" autocomplete="name" placeholder="Tu nombre" aria-label="Tu nombre">
+      <div class="cuantos"><button type="button" class="mas" data-d="-1" aria-label="Menos personas">−</button><span id="personas">1 persona</span><button type="button" class="mas" data-d="1" aria-label="Más personas">+</button></div>
+      <button class="boton" id="confirmacion-boton" type="submit">Confirmar por WhatsApp</button></form></div>
+  <div class="capa noche revela" id="cierre"><h2 class="t">¡Te esperamos!</h2><p class="p">Gracias por ser parte del<br>cuento de <span class="bebe"></span></p></div>
+</main>
+<footer id="credito"></footer>
+<button id="musica-boton" aria-label="Pausar o poner la música">♪</button><audio id="musica" loop preload="none"></audio><div id="aviso" role="status"></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), C = CONFIG, L = C.lugar;
+  document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
+  C.bebe.split(' ').forEach((p, i) => { if (i) $('nombre-bebe').append(document.createElement('br')); $('nombre-bebe').append(p); });
+  document.querySelectorAll('.bebe').forEach(e => e.textContent = C.bebe);
+  $('lugar-nombre').textContent = L.nombre; if (L.direccion) $('lugar-dir').textContent = L.direccion; else $('lugar-dir').remove(); $('lugar-mapa').href = L.mapa;
+  const cr = C.credito; $('credito').innerHTML = cr.texto + '<br><a href="' + cr.enlace + '" target="_blank" rel="noopener">' + cr.marca + '<br>' + cr.boton + ' ›</a>';
+  /* calendario: febrero de 2027 empieza en lunes */
+  $('dias').innerHTML = ['L','M','M','J','V','S','D'].map(d => '<span class="s">' + d + '</span>').join('') + Array.from({ length: 28 }, (_, i) => '<span' + (i === 19 ? ' class="hoy"' : '') + '>' + (i + 1) + '</span>').join('');
+  /* recordatorio: iPhone abre el archivo de calendario; los demás, Google Calendar */
+  const z = s => new Date(s).toISOString().replace(/[-:]|\.\d+/g, '');
+  $('recordatorio').href = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'recursos/baby-shower.ics' :
+    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Baby Shower de ' + C.bebe) + '&dates=' + z(C.cuentaHasta) + '/' + z(C.termina) + '&location=' + encodeURIComponent([L.nombre, L.direccion].filter(Boolean).join(', '));
+  $('recordatorio').target = '_blank'; $('recordatorio').rel = 'noopener';
+  /* confirmación */
+  let n = 1, tA; const aviso = $('aviso');
+  const avisar = t => { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ver'), 2400); };
+  document.querySelectorAll('.mas').forEach(b => b.addEventListener('click', () => { n = Math.min(10, Math.max(1, n + +b.dataset.d)); $('personas').textContent = n + (n === 1 ? ' persona' : ' personas'); }));
+  $('formulario').addEventListener('submit', e => { e.preventDefault();
+    const nombre = $('nombre').value.trim(); if (!nombre) { avisar('Escribe tu nombre'); $('nombre').focus(); return; }
+    if (C.muestra.activa || !C.confirmacion.whatsapp) return avisar(C.muestra.aviso);
+    location.href = 'https://wa.me/' + C.confirmacion.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.confirmacion.mensaje + '\nNombre: ' + nombre + '\nPersonas: ' + n); });
+  /* marca de agua antes del pago */
+  if (C.muestra.activa) {
+    document.body.classList.add('muestra');
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><g transform='rotate(-28 180 130)'><text x='180' y='135' text-anchor='middle' textLength='310' font-family='Georgia,serif' font-size='15' font-weight='700' fill='rgba(255,255,255,.62)' stroke='rgba(60,40,20,.45)' stroke-width='.6'>" + C.muestra.texto + "</text></g></svg>";
+    const m = document.createElement('div'); m.id = 'marca-agua'; m.setAttribute('aria-hidden', 'true'); m.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.appendChild(m);
+    ['contextmenu', 'dragstart'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+  }
+  const meta = new Date(C.cuentaHasta).getTime(), dos = x => String(x).padStart(2, '0');
+  const cuenta = () => { const r = Math.max(0, meta - Date.now()); $('c0').textContent = Math.floor(r / 864e5); $('c1').textContent = dos(Math.floor(r % 864e5 / 36e5)); $('c2').textContent = dos(Math.floor(r % 36e5 / 6e4)); $('c3').textContent = dos(Math.floor(r % 6e4 / 1e3)); };
+  cuenta(); setInterval(cuenta, 1000);
+  for (let i = 0; i < 34; i++) { const l = document.createElement('i'); l.className = 'brillo'; l.style.left = (4 + Math.random() * 92) + '%'; l.style.top = (i < 14 ? Math.random() * 68 : 69 + Math.random() * 30) + '%'; l.style.setProperty('--t', (6 + Math.random() * 7).toFixed(1) + 's'); l.style.setProperty('--d', (-Math.random() * 8).toFixed(1) + 's'); $('escena').appendChild(l); }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.revela').forEach(e => io.observe(e));
+  /* música y sobre */
+  const musica = $('musica'), mb = $('musica-boton'); musica.src = C.musica;
+  const tocar = () => { const p = musica.play(); if (p) p.then(() => mb.classList.remove('pausado')).catch(() => mb.classList.add('pausado')); };
+  mb.addEventListener('click', () => { if (musica.paused) tocar(); else { musica.pause(); mb.classList.add('pausado'); } });
+  const sobre = $('sobre'), video = $('sobre-video'); let cerrando = false, falla = !C.sobreVideo;
+  const quitar = () => { if (cerrando) return; cerrando = true; sobre.classList.add('final'); setTimeout(() => { sobre.classList.add('fuera'); document.body.classList.remove('cerrado'); scrollTo(0, 0); }, 600); setTimeout(() => sobre.remove(), 1500); };
+  if (C.sobreVideo) { video.src = C.sobreVideo; video.addEventListener('error', () => { falla = true; if (sobre.classList.contains('abierto')) quitar(); });
+    video.addEventListener('playing', () => sobre.classList.add('video')); video.addEventListener('timeupdate', () => { if (video.duration && video.currentTime > video.duration - .6) quitar(); }); video.addEventListener('ended', quitar); }
+  /* el botón sale cuando el sobre ya se ve; a los 6 s sale igual */
+  const foto = sobre.querySelector('img'), bajar = () => { if (sobre.classList.contains('abierto')) return; for (const m of [video, musica]) { m.preload = 'auto'; m.load(); } };
+  let ya = false; const listo = () => { if (ya) return; ya = true; sobre.classList.remove('cargando'); bajar(); };  // primero la foto; después video y música
+  if (!foto.complete) { sobre.classList.add('cargando'); foto.addEventListener('load', listo); foto.addEventListener('error', listo); setTimeout(listo, 6000); } else listo();
+  const abrir = () => { if (sobre.classList.contains('abierto')) return; sobre.classList.add('abierto'); musica.currentTime = 0; tocar(); mb.classList.add('ver');
+    if (falla) return setTimeout(quitar, 500); const p = video.play(); if (p) p.catch(quitar); setTimeout(() => { if (video.currentTime < .1) quitar(); }, 5000); setTimeout(quitar, 14000); };
+  sobre.addEventListener('click', abrir); sobre.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') abrir(); });
+})();
+</script>
+</body>
+</html>
