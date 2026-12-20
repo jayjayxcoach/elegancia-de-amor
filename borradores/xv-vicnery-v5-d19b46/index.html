@@ -276,7 +276,7 @@ pon('m1', C.mensaje[0]); pon('m2', C.mensaje[1] || ''); pon('firma', C.nombre);
   f.appendChild(el('p', 'caps revela', C.familia.titulo));
   const n = el('p', 'revela', null, 'margin-top: 4cqw');
   C.familia.nombres.forEach((x, i) => { if (i) n.appendChild(el('span', 'y', '&')); const s = el('span', 'script', x); s.style.setProperty('--tam', Math.min(11, 150 / Math.max(...C.familia.nombres.map(z => z.length))).toFixed(1) + 'cqw'); n.appendChild(s); n.appendChild(document.createElement('br')); });
-  if (!C.familia.nombres.length && C.familia.porConfirmar) { const sp = el('div', 'sep revela', null, 'margin: 3cqw auto 4cqw'); sp.innerHTML = '<i></i>'; f.appendChild(sp); n.style.marginTop = '0'; n.appendChild(el('h2', 'script', C.familia.porConfirmar, '--tam: 11cqw')); }
+  if (!C.familia.nombres.length && C.familia.porConfirmar) { const sp = el('div', 'sep revela', null, 'margin: 3cqw auto 4cqw'); sp.innerHTML = '<i></i>'; f.appendChild(sp); n.style.marginTop = '0'; const h = el('h2', 'script', null, '--tam: 11cqw'); h.innerHTML = C.familia.porConfirmar; n.appendChild(h); }
   f.appendChild(n);
 })();
 pon('invito', C.invitacion); pon('reserva', C.reserva); pon('falta', C.faltaPoco);
