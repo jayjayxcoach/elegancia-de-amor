@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra Boda · Frankie & Illelipsy</title>
+<link rel="icon" href="recursos/sobre-sello.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Nuestra Boda · Frankie & Illelipsy">
+<meta property="og:description" content="3 de abril de 2027. Toca el sello para abrir tu invitación 💙">
+<meta property="og:url" content="https://eleganciadeamor.com/borradores/boda-illelipsy-y-frankie-v10-c6e1b9/">
+<meta property="og:image" content="https://eleganciadeamor.com/borradores/boda-illelipsy-y-frankie-v10-c6e1b9/recursos/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1000">
+<script>
+/* Todo lo que se lee en la invitación sale de este bloque. */
+const CONFIG = {
+  novios: "Frankie & Illelipsy",
+  fechaTexto: "3 de abril de 2027",
+  fechaLarga: "Sábado, 3 de abril de 2027",
+  hora: "6:00 pm",
+  momento: Date.UTC(2027, 3, 3, 22, 0),        // 6:00 pm en Puerto Rico (UTC-4)
+
+  sobre: { textoAbrir: "Toca para abrir" },
+
+  portada: {
+    lugar: "Ocean View",
+    titulo: "¡Te invitamos a nuestra boda!",
+    subtitulo: "¡Celebremos juntos el mejor día de nuestras vidas!",
+    foto: "recursos/portada.jpg"
+  },
+  mensaje: {
+    titulo: "¡Queridos familia y amigos!",
+    texto: "Nos emociona anunciarles un día muy especial: ¡nuestra boda! No estaría completo sin nuestros seres queridos, por eso los invitamos con mucho cariño a acompañarnos y celebrar juntos esta alegre ocasión.",
+    cierre: "¡No vemos la hora de compartir este momento tan especial con ustedes!"
+  },
+  cuenta: {
+    titulo: "Nuestra boda comienza en:",
+    etiquetas: ["Días", "Horas", "Minutos", "Segundos"],
+    terminado: "¡Llegó el gran día!",
+    foto: "recursos/cuenta.jpg"
+  },
+  lugar: {
+    titulo: "¿Cuándo y dónde?",
+    nombre: "Ocean View",
+    direccion: "Porto Caribe, Ponce, PR",
+    boton: "Cómo llegar",
+    mapa: "https://www.google.com/maps/place/Ocean+View/@17.9828906,-66.633447,17z/data=!3m1!4b1!4m6!3m5!1s0x8c1d29f6244cc92d:0x39a88696a1183aef!8m2!3d17.9828906!4d-66.633447!16s%2Fg%2F11d_7nj0sr",
+    foto: "recursos/lugar.jpg"
+  },
+  ninos: {
+    titulo: "Notas importantes",
+    resaltado: "exclusiva para adultos",
+    texto: "Con mucho cariño, hemos decidido que nuestra boda sea una celebración exclusiva para adultos, para que todos puedan disfrutar de esta noche tan especial junto a nosotros. Agradecemos de corazón su comprensión y que nos acompañen en este día tan importante de nuestras vidas."
+  },
+  regalos: {
+    titulo: "Regalos",
+    texto: "Su presencia es nuestro mayor regalo. Si desean tener un detalle con nosotros, con mucho cariño agradeceremos su obsequio en efectivo."
+  },
+  vestimenta: {
+    titulo: "Código de vestimenta",
+    tipo: "Formal",
+    textoEvitar: "Favor evitar estos colores, ya que son reservados para el séquito:",
+    textoAlternativas: "Colores que sí pueden usar:",
+    alternativas: [["Azul", "#3d6c9e"], ["Gris", "#8d949b"], ["Amarillo", "#e6bf3f"], ["Negro", "#1b1b1d"], ["Plata", "linear-gradient(120deg,#a9adb3,#e6e8eb 48%,#a4a8ae)"], ["Ciruela", "#6b2d5c"], ["Vino", "#5a1a2b"]],
+    notaVino: "El vino es burgundy, no es rojo.",
+    colores: [["Rosa Blush", "#dba79d"], ["Verde Sage", "#868e61"], ["Crema", "#ecdac0"], ["Brown", "#70442c"], ["Champagne", "linear-gradient(120deg,#c9a67a,#e9d0ae 48%,#c8a478)"], ["Blanco", "#ffffff"]]
+  },
+  confirmacion: {
+    titulo: "Confirma tu asistencia",
+    limite: "Último día para confirmar: domingo 31 de enero de 2027",
+    campoNombre: "Tu nombre",
+    campoAsistencia: "¿Asistirás?",
+    opciones: ["Sí, asistiré", "Lamentablemente no podré", "Les confirmo más adelante"],
+    campoPersonas: "¿Cuántos adultos asistirán?",
+    campoMensaje: "Un mensaje para los novios",
+    boton: "Enviar",
+    gracias: "¡Gracias por confirmar!"
+  },
+  despedida: { titulo: "¡Esperamos verte ahí!", foto: "recursos/despedida.jpg" },
+  musica: "recursos/musica.mp3",
+
+  // Invitación por familia: cada familia abre SU enlace …/?f=<código> y ve su nombre y sus cupos.
+  // Aquí va la lista de los novios. Sin ?f= la invitación es general (en la muestra se ve la familia de ejemplo).
+  porFamilia: {
+    saludo: "están cordialmente invitados",
+    valida: "Invitación válida para {cupos}",
+    confirmar: "{familia}, tienen {cupos} en nuestra boda.",
+    // invitación de una sola persona
+    saludoUno: "te invitamos con mucho cariño",
+    confirmarUno: "{familia}, tienes {cupos} en nuestra boda.",
+    ejemplo: "frances-rivera-y-miguel"
+  },
+  familias: {
+    "frances-rivera-y-miguel": { nombre: "Frances Rivera y Miguel", cupos: 2 },
+    "frankie-jr-rivera-y-familia": { nombre: "Frankie Jr Rivera y familia", cupos: 3 },
+    "sophia-rubi-lassanta": { nombre: "Sophia Rubi Lassanta", cupos: 1 },
+    "maribel-rivera-y-esposo": { nombre: "Maribel Rivera y esposo", cupos: 2 },
+    "leenahir-ortiz-y-familia": { nombre: "Leenahir Ortiz y familia", cupos: 3 },
+    "madeline-rivera-y-esposo": { nombre: "Madeline Rivera y esposo", cupos: 2 },
+    "elaine-y-albert": { nombre: "Elaine y Albert", cupos: 2 },
+    "ivelisse-y-acompanante": { nombre: "Ivelisse y acompañante", cupos: 2 },
+    "luis-rivera-y-esposa": { nombre: "Luis Rivera y esposa", cupos: 2 },
+    "luis-perez-ginorio-y-acompanante": { nombre: "Luis Perez Ginorio y acompañante", cupos: 2 },
+    "hector-perez-ginorio-y-acompanante": { nombre: "Hector Perez Ginorio y acompañante", cupos: 2 },
+    "jenny-arenas-y-esposo": { nombre: "Jenny Arenas y esposo", cupos: 2 },
+    "rafael-diaz-y-esposa": { nombre: "Rafael Diaz y esposa", cupos: 2 },
+    "wanda": { nombre: "Wanda", cupos: 1 },
+    "odette-pabey-y-acompanante": { nombre: "Odette Pabey y acompañante", cupos: 2 },
+    "marylee-hernandez": { nombre: "Marylee Hernandez", cupos: 1 },
+    "lordnie-torres": { nombre: "Lordnie Torres", cupos: 1 },
+    "roselyn-cedeno": { nombre: "Roselyn Cedeño", cupos: 1 },
+    "melanie-irizarry": { nombre: "Melanie Irizarry", cupos: 1 },
+    "marta-gomez-y-acompanante": { nombre: "Marta Gomez y acompañante", cupos: 2 },
+    "abigail-rodriguez-y-esposo": { nombre: "Abigail Rodriguez y esposo", cupos: 2 },
+    "norma-casanova-y-acompanante": { nombre: "Norma Casanova y acompañante", cupos: 2 },
+    "lymarie-colon-y-familia": { nombre: "Lymarie Colon y familia", cupos: 3 },
+    "victor-rodriguez-y-esposa": { nombre: "Victor Rodriguez y esposa", cupos: 2 },
+    "catin-orellana-y-esposo": { nombre: "Catin Orellana y esposo", cupos: 2 },
+    "viviana-torres": { nombre: "Viviana Torres", cupos: 1 },
+    "frances-reyes": { nombre: "Frances Reyes", cupos: 1 },
+    "jeannette-vega": { nombre: "Jeannette Vega", cupos: 1 },
+    "yanis-marin": { nombre: "Yanis Marin", cupos: 1 },
+    "jesus-martinez-y-esposa": { nombre: "Jesus Martinez y esposa", cupos: 2 },
+    "jannette-cardona-y-esposo": { nombre: "Jannette Cardona y esposo", cupos: 2 },
+    "yolanda-miranda-y-esposo": { nombre: "Yolanda Miranda y esposo", cupos: 2 },
+    "zelideth-ortiz-y-esposo": { nombre: "Zelideth Ortiz y esposo", cupos: 2 },
+    "annette-roman-y-esposo": { nombre: "Annette Roman y esposo", cupos: 2 },
+    "elizabeth-acosta-y-esposo": { nombre: "Elizabeth Acosta y esposo", cupos: 2 },
+    "yoly-mass-y-esposo": { nombre: "Yoly Mass y esposo", cupos: 2 },
+    "wilda-diaz": { nombre: "Wilda Diaz", cupos: 1 },
+    "sarahi-burgos-y-esposo": { nombre: "Sarahi Burgos y esposo", cupos: 2 },
+    "juan-garcia-y-familia": { nombre: "Juan Garcia y familia", cupos: 3 },
+    "luis-perez-y-esposa": { nombre: "Luis Perez y esposa", cupos: 2 },
+    "jowy-y-acompanante": { nombre: "Jowy y acompañante", cupos: 2 },
+    "mayra-y-acompanante": { nombre: "Mayra y acompañante", cupos: 2 },
+    "edry-y-familia": { nombre: "Edry y familia", cupos: 3 },
+    "berty-y-acompanante": { nombre: "Berty y acompañante", cupos: 2 },
+    "carlos-y-acompanante": { nombre: "Carlos y acompañante", cupos: 2 },
+    "osvaldo-y-acompanante": { nombre: "Osvaldo y acompañante", cupos: 2 },
+    "diana-y-acompanante": { nombre: "Diana y acompañante", cupos: 2 },
+    "rose-y-esposo": { nombre: "Rose y esposo", cupos: 2 },
+    "jose-luis-y-familia": { nombre: "Jose Luis y familia", cupos: 3 },
+    "mirna": { nombre: "Mirna", cupos: 1 },
+    "maritza": { nombre: "Maritza", cupos: 1 },
+    "edry-eduardo-y-esposa": { nombre: "Edry Eduardo y esposa", cupos: 2 },
+    "omar-eduardo-y-esposa": { nombre: "Omar Eduardo y esposa", cupos: 2 },
+    "wiso-y-sara": { nombre: "Wiso y Sara", cupos: 2 },
+    "exor-y-esposa": { nombre: "Exor y esposa", cupos: 2 },
+    "victor-pacheco-y-esposa": { nombre: "Victor Pacheco y esposa", cupos: 2 },
+    "orlando-y-acompanante": { nombre: "Orlando y acompañante", cupos: 2 },
+    "willie-y-esposa": { nombre: "Willie y esposa", cupos: 2 },
+    "licenciada-y-esposo": { nombre: "Licenciada y esposo", cupos: 2 },
+    "johnny-y-esposa": { nombre: "Johnny y esposa", cupos: 2 },
+    "amilcar-y-esposa": { nombre: "Amilcar y esposa", cupos: 2 },
+    "teddy-y-esposa": { nombre: "Teddy y esposa", cupos: 2 },
+    "macoco-y-esposa": { nombre: "Macoco y esposa", cupos: 2 },
+    "nelma-y-acompanante": { nombre: "Nelma y acompañante", cupos: 2 },
+    "kevin-y-esposa": { nombre: "Kevin y esposa", cupos: 2 },
+    "juny-rivera-y-familia": { nombre: "Juny Rivera y familia", cupos: 3 },
+    "yamilette-rivera-y-familia": { nombre: "Yamilette Rivera y familia", cupos: 5 },
+    "jose-martinez-y-esposa": { nombre: "Jose Martinez y esposa", cupos: 2 },
+    "pedro-guzman": { nombre: "Pedro Guzman", cupos: 1 },
+    "felix-y-esposa": { nombre: "Felix y esposa", cupos: 2 },
+    "mario-sepulveda-y-esposa": { nombre: "Mario Sepulveda y esposa", cupos: 2 }
+  },
+  familiasPagadas: false,   // al pagar: true (quita la marca de la página de envío /enviar/)
+
+  // Vista previa para la clienta (antes del pago)
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨", fotoEjemplo: "Foto de ejemplo" }
+};
+</script>
+<style>
+@font-face { font-family: 'Beau Rivage'; font-display: swap; src: url('recursos/fuente-beau-rivage.woff2') format('woff2'); }
+@font-face { font-family: 'Great Vibes'; font-display: swap; src: url('recursos/fuente-great-vibes.woff2') format('woff2'); }
+@font-face { font-family: 'Rufina'; font-display: swap; src: url('recursos/fuente-rufina.woff2') format('woff2'); }
+:root { --texto: #3f4548; --azul: #12749c; --azul-sobre: #45748c; --script: 'Beau Rivage', cursive; --serif: 'Rufina', Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: #fff; color: var(--texto); font-family: var(--serif); font-size: 19px; line-height: 1.5; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.bloqueado { overflow: hidden; height: 100vh; height: 100svh; }
+img { display: block; max-width: 100%; }
+button { font: inherit; }
+.invitacion { position: relative; width: 100%; max-width: 440px; margin: 0 auto; overflow: hidden; container-type: inline-size; background: #fff; }
+section { position: relative; isolation: isolate; text-align: center; }
+.titulo { font-family: var(--script); font-weight: 400; font-size: 9.4cqw; line-height: 1.3; padding: 0 5cqw; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 34px; border: 0; border-radius: 15px; background: var(--azul); color: #fff; font-family: var(--serif); font-size: 19px; text-decoration: none; cursor: pointer; box-shadow: 0 6px 16px rgba(18,116,156,.25); }
+.aparece { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1s ease; }
+.aparece.visible { opacity: 1; transform: none; }
+/* Fotos de borde a borde: el cielo nace del blanco y abajo vuelve al blanco */
+.escena { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none; -webkit-mask-image: linear-gradient(#0000 0, #000 30%, #000 89%, #0000 100%); mask-image: linear-gradient(#0000 0, #000 30%, #000 89%, #0000 100%); }
+
+/* 1. Sobre */
+#sobre { position: fixed; inset: 0; z-index: 100; background: #f8f8f8; overflow: hidden; cursor: pointer; transition: opacity .6s ease; }
+#sobre.solapas { background: transparent; }
+#sobre.abierto { opacity: 0; pointer-events: none; }
+.sobre-caja { position: absolute; left: 50%; top: 50%; width: 1012px; height: 850px; margin: -425px 0 0 -506px; transform: scale(var(--esc, 1)); }
+.sobre-caja img { position: absolute; max-width: none; }
+.solapa-izq { left: 4px; top: -7px; width: 467px; } .solapa-der { left: 541px; top: -7px; width: 467px; }
+.solapa-arr { left: 0; top: 0; width: 1012px; } .solapa-aba { left: 1px; top: 277px; width: 1011px; }
+.sello { left: 386px; top: 289px; width: 241px; z-index: 2; }
+.sobre-texto { position: absolute; left: 0; right: 0; top: 484px; text-align: center; font-size: 20px; font-weight: 700; color: var(--azul-sobre); }
+.sobre-caja img, .sobre-texto { transition: transform 1.6s ease-in-out, opacity .8s ease; }
+#sobre.abriendo .sello { transform: scale(1.22); opacity: 0; transition: transform 1.5s ease, opacity 1.5s ease; }
+#sobre.abriendo .sobre-texto, #sobre.abriendo .destinatario { opacity: 0; }
+/* Nombre de la familia y sus cupos, escritos en el sobre */
+.destinatario { position: absolute; left: 50%; top: 527px; width: 330px; margin-left: -165px; text-align: center; color: var(--texto); transition: opacity .6s ease; }
+.destinatario b { display: block; font-family: var(--script); font-weight: 400; font-size: 46px; line-height: 1.2; text-wrap: balance; }
+.destinatario span { display: block; font-size: 18px; line-height: 1.35; }
+.destinatario strong { display: inline-block; margin-top: 10px; padding: 6px 16px; border-top: 1px solid #c9a052; border-bottom: 1px solid #c9a052; font-size: 17px; line-height: 1.35; }
+.destinatario em, .pase em { display: block; margin-top: 8px; font-style: normal; font-size: 14px; color: #2f5e74; }
+.pase { margin: 5cqw auto 1cqw; padding: 12px 16px; border-top: 1px solid #c9a052; border-bottom: 1px solid #c9a052; font-size: 19px; line-height: 1.4; text-wrap: balance; }
+#sobre.solapas .solapa-arr { transform: translateY(-430px); } #sobre.solapas .solapa-aba { transform: translateY(596px); }
+#sobre.solapas .solapa-izq { transform: translateX(-560px); transition-duration: 2s; } #sobre.solapas .solapa-der { transform: translateX(559px); transition-duration: 2s; }
+
+/* 2. Portada */
+#portada { height: max(100svh, 202cqw); min-height: 202cqw; }
+#portada .escena { width: 114%; left: -7%; -webkit-mask-image: linear-gradient(#0000 0, rgba(0,0,0,.5) 18%, #000 36%, #000 90%, #0000); mask-image: linear-gradient(#0000 0, rgba(0,0,0,.5) 18%, #000 36%, #000 90%, #0000); }
+#portada .textos { position: relative; z-index: 2; padding-top: 8.5cqw; }
+#portada .datos { display: flex; justify-content: center; gap: 9cqw; line-height: 1.25; }
+#portada .datos b { display: block; font-weight: 400; font-size: 4.9cqw; white-space: nowrap; } #portada .datos small { font-size: 3.8cqw; }
+#portada .linea { width: 70cqw; height: 2px; margin: 2.5cqw auto 6.5cqw; }
+#portada .nombres { font-family: var(--script); font-weight: 400; font-size: 14cqw; line-height: 1.25; white-space: nowrap; }
+#portada .sub1 { font-size: 6.7cqw; line-height: 1.25; margin: 1.5cqw auto 0; max-width: 76cqw; text-wrap: balance; }
+#portada .sub2 { font-size: 4.4cqw; line-height: 1.3; margin: 2cqw auto 0; max-width: 62cqw; text-shadow: 0 0 10px #fff, 0 0 18px #fff; }
+
+/* 3. Mensaje */
+#mensaje { padding: 12cqw 9cqw 4cqw; background: linear-gradient(#fff, #eef6fa 45%, #fff); }
+#mensaje .titulo { padding: 0; }
+#mensaje p, #notas p { text-wrap: pretty; }
+#mensaje p { margin-top: 4.5cqw; }
+#mensaje .paloma { width: 31cqw; margin: 2cqw 0 0 auto; }
+
+/* 4. Cuenta regresiva */
+#cuenta { height: 186cqw; }
+#cuenta .escena { -webkit-mask-image: linear-gradient(#0000 0, #000 17%, #000 88%, #0000); mask-image: linear-gradient(#0000 0, #000 17%, #000 88%, #0000); }
+#cuenta .titulo { position: relative; z-index: 2; padding-top: 5cqw; }
+#contador { position: relative; z-index: 2; display: flex; justify-content: center; gap: 3.4cqw; margin-top: 3cqw; }
+#contador .numero { font-size: 12cqw; line-height: 1.1; min-width: 18cqw; font-family: 'Times New Roman', Times, serif; font-variant-numeric: lining-nums tabular-nums; }
+#contador .etiqueta { font-size: 3.9cqw; }
+#contador .terminado { font-family: var(--script); font-size: 10cqw; }
+
+/* 5. Cuándo y dónde */
+#lugar { height: 190cqw; }
+#lugar .textos { position: relative; z-index: 2; padding-top: 7cqw; }
+#lugar .fecha { font-size: 5.6cqw; margin-top: 3cqw; } #lugar .hora { font-size: 9cqw; line-height: 1.25; color: var(--azul); }
+#lugar .sitio { font-size: 7cqw; line-height: 1.25; margin-top: 3cqw; } #lugar .direccion { font-size: 4.9cqw; margin-bottom: 4.5cqw; }
+
+/* 6. Notas sobre la arena */
+#notas { padding: 10cqw 0 16cqw; }
+#notas::before { content: ""; position: absolute; inset: 0; background: url('recursos/arena.jpg') center / 170% 100% no-repeat; -webkit-mask-image: linear-gradient(#0000, #000 9%, #000 91%, #0000); mask-image: linear-gradient(#0000, #000 9%, #000 91%, #0000); }
+#notas > * { position: relative; }
+#notas .circulo { width: 100cqw; aspect-ratio: 900 / 749; background: url('recursos/bienvenida-marco.png') center / contain no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; filter: drop-shadow(0 8px 14px rgba(90,110,120,.18)); }
+#notas .circulo .titulo { font-size: 9cqw; padding: 0; white-space: nowrap; } #notas .circulo p { width: 57cqw; font-size: 3.35cqw; line-height: 1.38; margin-top: 1.5cqw; }
+#notas .regalo { width: 52cqw; margin: 7cqw auto 2cqw; filter: drop-shadow(0 8px 12px rgba(90,110,120,.25)); }
+#notas .nota { width: 63cqw; margin: 0 auto; }
+#notas .nota .titulo { padding: 0; font-size: 9cqw; white-space: nowrap; }
+#notas .nota p { margin-top: 2cqw; }
+
+/* 6b. Vestimenta */
+#vestimenta { padding: 4cqw 8cqw 12cqw; }
+#vestimenta .titulo { padding: 0; } #vestimenta .tipo { font-size: 8cqw; line-height: 1.3; color: var(--azul); }
+#vestimenta .ropa { width: 100cqw; max-width: none; margin: -4cqw 0 -2cqw -8cqw; position: relative; z-index: -1; -webkit-mask-image: linear-gradient(#0000, #000 22%, #000 80%, #0000); mask-image: linear-gradient(#0000, #000 22%, #000 80%, #0000); }
+#vestimenta .aviso-colores { max-width: 76cqw; margin: 0 auto 6cqw; text-wrap: balance; }
+#vestimenta .nota-vino { margin: 5cqw auto 0; font-size: 4cqw; font-style: italic; opacity: .85; }
+#colores, #alternativas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6cqw 5cqw; }
+#vestimenta .formal { margin-top: 12cqw; }
+#vestimenta #alternativas { margin-top: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6cqw 5cqw; text-align: center; }
+#alternativas > div { width: calc((100% - 10cqw) / 3); }
+#notas .circulo p b { color: var(--azul); font-weight: 700; font-size: 1.12em; border-bottom: 2px solid #c9a052; }
+#confirmacion .limite { font-size: 4.3cqw; line-height: 1.35; margin: 3cqw auto 1cqw; max-width: 74cqw; color: var(--azul); font-weight: 700; text-wrap: balance; }
+#colores i, #alternativas i { display: block; height: 25cqw; border-radius: 99cqw 99cqw 2.5cqw 2.5cqw; border: 1px solid #d5e0e5; box-shadow: 0 5px 12px rgba(70,95,110,.16); }
+#colores span, #alternativas span { display: block; font-size: 4.5cqw; line-height: 1.25; margin-top: 2cqw; white-space: nowrap; }
+
+/* 7. Confirmación */
+#confirmacion { padding: 8cqw 8cqw 8cqw; background: linear-gradient(#fff, #e6f2f7 40%, #fff); }
+#confirmacion .titulo { padding: 0; }
+#formulario { text-align: left; margin-top: 4cqw; }
+#formulario label.campo, #formulario .campo { display: block; font-size: 18px; margin: 16px 0 6px; }
+#formulario input[type=text], #formulario select, #formulario textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #9fc3d3; border-radius: 12px; background: #fff; font-family: var(--serif); font-size: 17px; color: var(--texto); outline-color: var(--azul); }
+#formulario textarea { height: 88px; resize: none; }
+#formulario .opcion { display: flex; align-items: center; gap: 10px; min-height: 38px; font-size: 18px; cursor: pointer; }
+#formulario .opcion input { width: 20px; height: 20px; accent-color: var(--azul); }
+#formulario .boton { display: flex; margin: 22px auto 0; }
+#gracias { display: none; font-family: var(--script); font-size: 10cqw; padding: 20cqw 0; }
+
+/* 8. Despedida */
+#despedida { height: 156cqw; }
+#despedida .titulo { position: relative; z-index: 2; padding-top: 8cqw; }
+#despedida .nombres { position: relative; z-index: 2; font-family: var(--script); font-size: 11.6cqw; line-height: 1.3; white-space: nowrap; }
+#despedida .corazon { position: relative; z-index: 2; width: 30px; margin: 2cqw auto; }
+#despedida .escena { bottom: -2px; -webkit-mask-image: linear-gradient(#0000 0, #000 22%); mask-image: linear-gradient(#0000 0, #000 22%); }
+
+/* Música */
+#musica-boton { position: fixed; right: 18px; bottom: 18px; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--azul); box-shadow: 0 4px 10px rgba(0,0,0,.18); z-index: 90; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s; cursor: pointer; }
+#musica-boton.visible { opacity: 1; visibility: visible; } #musica-boton svg { width: 27px; fill: #fff; }
+#musica-boton .play, #musica-boton.pausado .pausa { display: none; } #musica-boton.pausado .play { display: block; }
+
+/* Vista previa (modo muestra) */
+#marca-agua { position: fixed; inset: 0; z-index: 201; pointer-events: none; background: var(--marca) 0 0 / 290px 170px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra input, body.muestra textarea { -webkit-user-select: text; user-select: text; }
+body.muestra img { pointer-events: none; -webkit-user-drag: none; }
+.foto-ejemplo { position: absolute; left: 14px; bottom: 15cqw; z-index: 3; padding: 4px 13px; border-radius: 99px; background: rgba(255,255,255,.85); color: #2f5e74; font-size: 14px; }
+#aviso { position: fixed; left: 50%; top: 110px; z-index: 203; padding: 11px 20px; border-radius: 99px; background: #2f5e74; color: #fff; font-size: 16px; white-space: nowrap; opacity: 0; transform: translate(-50%,10px); transition: .3s; pointer-events: none; }
+#aviso.ver { opacity: 1; transform: translate(-50%,0); }
+@media print { body.muestra > * { display: none !important; } }
+</style>
+</head>
+<body class="bloqueado">
+<div id="sobre" role="button" aria-label="Abrir la invitación">
+  <div class="sobre-caja">
+    <img class="solapa-aba" src="recursos/sobre-solapa-abajo.png" alt=""><img class="solapa-izq" src="recursos/sobre-solapa-izquierda.png" alt="">
+    <img class="solapa-der" src="recursos/sobre-solapa-derecha.png" alt=""><img class="solapa-arr" src="recursos/sobre-solapa-arriba.png" alt="">
+    <img class="sello" src="recursos/sobre-sello.png" alt="Sello dorado con un corazón">
+    <div class="sobre-texto" data-t="sobre.textoAbrir"></div>
+    <div class="destinatario" id="destinatario" hidden></div>
+  </div>
+</div>
+
+<main class="invitacion">
+  <section id="portada">
+    <div class="textos" data-bloque>
+      <div class="datos"><div><b data-t="fechaTexto"></b><small>fecha</small></div><div><b data-t="portada.lugar"></b><small>lugar</small></div></div>
+      <img class="linea" src="recursos/linea.png" alt="">
+      <h1 class="nombres aparece" data-t="novios"></h1>
+      <p class="sub1 aparece" data-t="portada.titulo"></p>
+      <p class="sub2 aparece" data-t="portada.subtitulo"></p>
+    </div>
+    <img class="escena" data-src="portada.foto" alt="">
+  </section>
+
+  <section id="mensaje">
+    <div data-bloque><h2 class="titulo aparece" data-t="mensaje.titulo"></h2><p class="aparece" data-t="mensaje.texto"></p><p class="aparece" data-t="mensaje.cierre"></p></div>
+    <img class="paloma aparece" src="recursos/mensaje-adorno.png" alt="">
+  </section>
+
+  <section id="cuenta">
+    <h2 class="titulo" data-t="cuenta.titulo" data-bloque></h2>
+    <div id="contador" data-bloque></div>
+    <img class="escena" data-src="cuenta.foto" alt="">
+  </section>
+
+  <section id="lugar">
+    <div class="textos" data-bloque>
+      <h2 class="titulo aparece" data-t="lugar.titulo"></h2>
+      <p class="fecha aparece" data-t="fechaLarga"></p><p class="hora aparece" data-t="hora"></p>
+      <p class="sitio aparece" data-t="lugar.nombre"></p><p class="direccion aparece" data-t="lugar.direccion"></p>
+      <a class="boton" id="mapa-boton" target="_blank" rel="noopener" data-t="lugar.boton"></a>
+    </div>
+    <img class="escena" data-src="lugar.foto" alt="">
+  </section>
+
+  <section id="notas">
+    <div class="circulo aparece" data-bloque><h2 class="titulo" data-t="ninos.titulo"></h2><p data-t="ninos.texto"></p></div>
+    <img class="regalo aparece" src="recursos/regalo.webp" alt="">
+    <div class="nota aparece" data-bloque><h2 class="titulo" data-t="regalos.titulo"></h2><p data-t="regalos.texto"></p></div>
+  </section>
+
+  <section id="vestimenta">
+    <div data-bloque class="aparece"><h2 class="titulo" data-t="vestimenta.titulo"></h2></div>
+    <p class="aviso-colores aparece" data-t="vestimenta.textoEvitar" data-bloque></p>
+    <div id="colores" class="aparece" data-bloque></div>
+    <div data-bloque class="aparece formal"><p class="tipo" data-t="vestimenta.tipo"></p></div>
+    <img class="ropa aparece" src="recursos/vestimenta.jpg" alt="Vestido largo y traje formal">
+    <p class="aviso-colores aparece" data-t="vestimenta.textoAlternativas" data-bloque></p>
+    <div id="alternativas" class="colores aparece" data-bloque></div>
+    <p class="aviso-colores aparece nota-vino" data-t="vestimenta.notaVino" data-bloque></p>
+  </section>
+
+  <section id="confirmacion">
+    <h2 class="titulo" data-t="confirmacion.titulo" data-bloque></h2>
+    <p class="limite" data-t="confirmacion.limite" data-bloque></p>
+    <div class="pase" id="pase" data-bloque hidden></div>
+    <form id="formulario" autocomplete="off" data-bloque>
+      <label class="campo" for="f-nombre" data-t="confirmacion.campoNombre"></label><input type="text" id="f-nombre" required>
+      <div class="campo" data-t="confirmacion.campoAsistencia"></div><div id="opciones"></div>
+      <label class="campo" for="f-personas" data-t="confirmacion.campoPersonas"></label>
+      <select id="f-personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <label class="campo" for="f-mensaje" data-t="confirmacion.campoMensaje"></label><textarea id="f-mensaje"></textarea>
+      <button class="boton" type="submit" id="confirmacion-boton" data-t="confirmacion.boton"></button>
+    </form>
+    <div id="gracias" data-t="confirmacion.gracias"></div>
+  </section>
+
+  <section id="despedida">
+    <h2 class="titulo aparece" data-t="despedida.titulo"></h2>
+    <p class="nombres aparece" data-t="novios"></p>
+    <img class="corazon" src="recursos/despedida-corazon.png" alt="">
+    <img class="escena" data-src="despedida.foto" alt="">
+  </section>
+</main>
+
+<audio id="musica" loop preload="auto"></audio>
+<button id="musica-boton" class="pausado" type="button" aria-label="Música">
+  <svg class="pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  <svg class="play" viewBox="0 0 24 24"><polygon points="6,4 19,12 6,20"/></svg>
+</button>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const de = ruta => ruta.split('.').reduce((o, k) => o[k], CONFIG);
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = de(e.dataset.t); });
+  document.querySelectorAll('[data-src]').forEach(e => { e.src = de(e.dataset.src); });
+  $('mapa-boton').href = CONFIG.lugar.mapa;
+  CONFIG.confirmacion.opciones.forEach((op, i) => {
+    const l = document.createElement('label'); l.className = 'opcion';
+    const r = document.createElement('input'); r.type = 'radio'; r.name = 'asistencia'; r.value = op; r.required = i === 0;
+    const s = document.createElement('span'); s.textContent = op; l.append(r, s); $('opciones').append(l);
+  });
+
+  [[CONFIG.vestimenta.colores, 'colores'], [CONFIG.vestimenta.alternativas, 'alternativas']].forEach(([lista, caja]) => lista.forEach(([n, c]) => {
+    const d = document.createElement('div'), i = document.createElement('i'), s = document.createElement('span');
+    i.style.background = c; s.textContent = n; d.append(i, s); $(caja).append(d);
+  }));
+  /* Resalta «exclusiva para adultos» en las notas */
+  { const p = document.querySelector('#notas .circulo p'), k = CONFIG.ninos.resaltado, t = CONFIG.ninos.texto, j = t.indexOf(k);
+    if (j >= 0) { const b = document.createElement('b'); b.textContent = k; p.replaceChildren(t.slice(0, j), b, t.slice(j + k.length)); } }
+
+  /* Invitación por familia: su nombre en el sobre y nunca más personas que sus cupos */
+  const FA = CONFIG.porFamilia, codigo = new URLSearchParams(location.search).get('f'), tiene = k => Object.prototype.hasOwnProperty.call(CONFIG.familias, k);
+  const clave = codigo && tiene(codigo) ? codigo : (CONFIG.muestra.activa ? FA.ejemplo : null), familia = clave && CONFIG.familias[clave];
+  if (familia) {
+    const n = familia.cupos, une = t => t.replace('{familia}', familia.nombre);
+    const poner = (caja, partes) => { partes.forEach(([e, t]) => { const x = document.createElement(e); x.textContent = t; caja.append(x); }); caja.hidden = false; };
+    poner($('destinatario'), [['b', familia.nombre], ['span', n === 1 ? FA.saludoUno : FA.saludo], ['strong', FA.valida.replace('{cupos}', n + (n === 1 ? ' persona' : ' personas'))]]);
+    poner($('pase'), [['span', une(n === 1 ? FA.confirmarUno : FA.confirmar).replace('{cupos}', n + (n === 1 ? ' lugar reservado' : ' lugares reservados'))]]);
+    $('f-personas').replaceChildren(...Array.from({ length: n }, (_, i) => new Option(i + 1)));
+  }
+
+  /* Sobre: cubre también los celulares altos */
+  const sobre = $('sobre'), musica = $('musica'), mb = $('musica-boton');
+  const medir = () => sobre.style.setProperty('--esc', Math.max(1, innerHeight / 836, innerWidth / 1000)); medir(); addEventListener('resize', medir);
+  musica.src = CONFIG.musica;
+  const sonar = () => { musica.play().then(() => mb.classList.remove('pausado')).catch(() => mb.classList.add('pausado')); };
+  const observador = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); } }), { threshold: .15 });
+  const entrar = () => { document.body.classList.remove('bloqueado'); mb.classList.add('visible'); document.querySelectorAll('.aparece').forEach(e => observador.observe(e)); };
+  let abierto = false;
+  sobre.addEventListener('click', () => {
+    if (abierto) return; abierto = true; sonar();                 // la música arranca en el mismo toque
+    sobre.classList.add('abriendo');
+    setTimeout(() => sobre.classList.add('solapas'), 900);
+    setTimeout(() => { sobre.classList.add('abierto'); entrar(); setTimeout(() => sobre.remove(), 700); }, 2700);
+  });
+  if (new URLSearchParams(location.search).has('directo')) { abierto = true; sobre.remove(); entrar(); }
+  mb.addEventListener('click', () => { if (musica.paused) sonar(); else { musica.pause(); mb.classList.add('pausado'); } });
+
+  /* Cuenta regresiva con la hora de Puerto Rico */
+  const cont = $('contador'), nums = CONFIG.cuenta.etiquetas.map(t => {
+    const b = document.createElement('div'), n = document.createElement('div'), e = document.createElement('div');
+    n.className = 'numero'; e.className = 'etiqueta'; e.textContent = t; b.append(n, e); cont.append(b); return n;
+  });
+  const tic = () => {
+    const r = CONFIG.momento - Date.now();
+    if (r <= 0) { cont.innerHTML = '<div class="terminado"></div>'; cont.firstChild.textContent = CONFIG.cuenta.terminado; clearInterval(reloj); return; }
+    [r / 864e5, r % 864e5 / 36e5, r % 36e5 / 6e4, r % 6e4 / 1e3].forEach((v, i) => { nums[i].textContent = String(Math.floor(v)).padStart(2, '0'); });
+  };
+  const reloj = setInterval(tic, 1000); tic();
+
+  /* Vista previa: marca de agua, aviso y protección */
+  const MU = CONFIG.muestra, aviso = document.createElement('div'); aviso.id = 'aviso'; aviso.textContent = MU.aviso; document.body.append(aviso);
+  let t; const avisar = () => { aviso.classList.add('ver'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ver'), 2400); };
+  if (MU.activa) {
+    document.body.classList.add('muestra');
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='290' height='170'><text x='145' y='90' transform='rotate(-28 145 85)' text-anchor='middle' font-family='Georgia,serif' font-size='12' font-weight='700' letter-spacing='1.6' fill='rgba(15,8,8,.42)' stroke='rgba(255,255,255,.3)' stroke-width='.4'>" + MU.texto + "</text></svg>";
+    const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden', 'true');
+    capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.append(capa);
+    document.querySelectorAll('#lugar .escena').forEach(i => { const e = document.createElement('div'); e.className = 'foto-ejemplo'; e.textContent = MU.fotoEjemplo; i.parentNode.append(e); });
+    ['contextmenu', 'dragstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+  }
+  $('formulario').addEventListener('submit', e => {
+    e.preventDefault();
+    if (MU.activa) { avisar(); return; }                         // en la muestra no se guarda nada
+    $('formulario').style.display = 'none'; $('gracias').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
