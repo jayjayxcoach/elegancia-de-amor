@@ -7,6 +7,7 @@
 <link rel="icon" href="/checkout/recursos/sello-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="/checkout/recursos/config.js?v=fb0e7708"></script>
+<script src="/checkout/recursos/medir.js?v=6e5f72bf"></script>
 <style>
 :root{--vino:#5c0f1f;--vino2:#7d1a2e;--rojo:#a3182f;--oro:#c9a15a;--oro2:#e8cf96;--crema:#fbf6f1;--tinta:#2b1418;--gris:#6f5b5e;--linea:#ecdfd8;--ok:#1d7a4c}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
@@ -109,6 +110,7 @@ dt{color:var(--gris)}dd{margin:0;font-weight:600;text-align:right;overflow-wrap:
 .ref{font-size:12px;color:var(--gris);margin-top:14px}
 .cargando{justify-content:center}
 </style>
+<script>idaMedir('PageView');</script>
 </head><body>
 <header class="top"><div class="in">
 <img class="sello" src="/checkout/recursos/sello.webp" alt="" width="46" height="46">
@@ -187,6 +189,7 @@ dt{color:var(--gris)}dd{margin:0;font-weight:600;text-align:right;overflow-wrap:
       const r = await res.json().catch(() => ({}));
       if (res.ok && (r.statusCode === 3 || r.transactionStatus === 'Approved')) {
         try { localStorage.setItem(AVISO + id, JSON.stringify(r)); } catch (e) {}
+        window.idaMedir && idaMedir('PagoAprobado', { value: (r.amount || 0) / 100, currency: 'USD', content_category: 'checkout' });
         aprobado(r);
       } else if (res.ok) { ver('sNo'); }
       else { throw new Error(res.status); }
