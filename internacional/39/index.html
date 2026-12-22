@@ -61,12 +61,12 @@ main{max-width:1080px;margin:auto;padding:28px 20px 40px;display:grid;grid-templ
 .pasos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vino);color:var(--oro2);font:700 15px/1 Inter,sans-serif;margin-bottom:10px}
 .pasos b{display:block;color:var(--vino);font-size:15.5px;margin-bottom:4px}
 .pasos span{font-size:14px;color:var(--gris)}
-.testis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.testis figure{margin:0;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:12px}
-.testis blockquote{margin:0;font:500 18px/1.38 'Cormorant Garamond',Georgia,serif;color:var(--tinta)}
-.testis blockquote::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--oro);margin-bottom:4px}
-.testis figcaption{margin-top:auto;font-size:13px;color:var(--gris)}
+.testis{columns:3;column-gap:16px}
+.testis figure{margin:0 0 18px;break-inside:avoid}
+.testis img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);box-shadow:0 10px 24px -20px rgba(43,20,24,.5)}
+.testis figcaption{margin:7px 4px 0;font-size:13px;color:var(--gris)}
 .testis figcaption b{color:var(--vino2);font-size:14px}
+.bloque .bajada{text-align:center;margin:-10px 0 20px;color:var(--gris);font-size:14.5px}
 #pp-button{min-height:120px}
 #pp-button,#pp-button *{font-family:Inter,system-ui,sans-serif!important}
 #pp-button .btn-card-brand{border-color:var(--rojo)!important;box-shadow:0 0 0 3px rgba(163,24,47,.1)!important}
@@ -95,7 +95,7 @@ footer b{font:600 16px 'Cormorant Garamond',Georgia,serif;color:var(--vino)}
 .vista .c{height:46px;border:1px solid var(--linea);border-radius:10px;margin-bottom:10px;background:#fff;display:flex;align-items:center;padding:0 12px;color:#b9a9ab;font-size:14px}
 .vista .d{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vista p{font-size:12px;color:var(--gris);margin:4px 0 0;text-align:center}
-@media(max-width:820px){.pasos,.testis{grid-template-columns:minmax(0,1fr)}.garantia{padding:0 14px;margin-top:16px}.garantia div{padding:16px;gap:14px}.garantia img{width:46px;height:46px}.garantia b{font-size:22px}.bloque{padding:4px 14px 24px}
+@media(max-width:820px){.pasos{grid-template-columns:minmax(0,1fr)}.testis{columns:1;max-width:420px;margin:auto}.garantia{padding:0 14px;margin-top:16px}.garantia div{padding:16px;gap:14px}.garantia img{width:46px;height:46px}.garantia b{font-size:22px}.bloque{padding:4px 14px 24px}
 main{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 14px 30px}.pedido{padding:24px 22px}.pedido h1{font-size:30px}.monto b{font-size:46px}.pago{padding:22px 18px}.seg span{display:none}}
 @media(prefers-reduced-motion:reduce){.cargando i{animation:none}}
 
@@ -145,7 +145,7 @@ main{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 14px 30px}.pedido
 <li><b>Recibes tu comprobante al instante</b><span>Se lo mandas a Vale por WhatsApp con un solo toque.</span></li>
 <li><b>Tu invitación final llega enseguida</b><span>Sin la marca de PRUEBA y lista para enviar a todos tus invitados.</span></li>
 </ol></section>
-<section class="bloque" aria-label="Lo que dicen nuestras clientas"><h3>Lo que dicen nuestras clientas</h3><div class="testis"><figure><blockquote>Fue toda una aventura extraordinaria, ya que con toda la experiencia, paciencia y profesionalismo de mis creadores, lograron plasmar mi historia de la manera mágica que yo quería. Mil gracias por todo.</blockquote><figcaption><b>Gloria</b>, novia de Thomas</figcaption></figure><figure><blockquote>Fue magnífico todo, la atención fue 24/7 y siempre dispuestos a solucionar cualquier inquietud. Se nota que fue hecha con mucho amor, dedicación y profesionalismo.</blockquote><figcaption><b>Alba Luz</b>, mamá de María Victoria</figcaption></figure><figure><blockquote>Me sentí súper bien, muy amable, muy detallista. Lo que me gustó de la invitación fueron todos los detalles que tuvieron en ella, me encantó.</blockquote><figcaption><b>Duliana</b>, mamá de Dalianys Marie</figcaption></figure></div></section>
+<section class="bloque" aria-label="Gracias por la confianza"><h3>Gracias por la confianza</h3><p class="bajada">Mensajes reales de nuestras clientas en WhatsApp</p><div class="testis"><figure><img src="/checkout/recursos/resenas/keylin.webp" width="762" height="863" loading="lazy" alt="WhatsApp de Keylin: La verdad, mi experiencia con ustedes fue muy bonita. Me sentí muy bien atendida, siempre estuvieron pendientes de cada detalle. Quedó hermosa, delicada y muy especial, tal como imaginaba. Sin duda, las recomendaría."><figcaption><b>Keylin</b>, mamá de Niralys</figcaption></figure><figure><img src="/checkout/recursos/resenas/gloria.webp" width="762" height="389" loading="lazy" alt="WhatsApp de Gloria: Vivi una experiencia maravillosa. Lograron plasmar mi historia de la manera mágica que yo quería. Mil gracias por todo. Me encantó mi tarjeta de invitación y me siento muy feliz."><figcaption><b>Gloria</b>, novia de Thomas</figcaption></figure><figure><img src="/checkout/recursos/resenas/duliana.webp" width="762" height="229" loading="lazy" alt="WhatsApp de Duliana: Me sentí súper bien, muy amable, muy detallista. Lo que me gustó de la invitación fueron todos los detalles que tuvieron en ella me encantó."><figcaption><b>Duliana</b>, mamá de Dalianys Marie</figcaption></figure><figure><img src="/checkout/recursos/resenas/isabel.webp" width="762" height="149" loading="lazy" alt="WhatsApp de Isabel: En lo personal me encantó, y la atención fue excelente"><figcaption><b>Isabel</b>, mamá de Kristel</figcaption></figure><figure><img src="/checkout/recursos/resenas/albaluz.webp" width="762" height="469" loading="lazy" alt="WhatsApp de Alba Luz: Fue magnífico todo, la atención fue 24/7 y siempre dispuestos a solucionar cualquier inquietud. Se nota que fue hecha con mucho amor, dedicación y profesionalismo."><figcaption><b>Alba Luz</b>, mamá de María Victoria</figcaption></figure><figure><img src="/checkout/recursos/resenas/sindy.webp" width="762" height="227" loading="lazy" alt="WhatsApp de Sindy: Esta más bella por que es como video definitivamente mil gracias y bendiciones del Dios todo poderoso para sus vidas y su emprendimiento"><figcaption><b>Sindy</b>, mamá de Sharón</figcaption></figure><figure><img src="/checkout/recursos/resenas/sindy2.webp" width="762" height="149" loading="lazy" alt="WhatsApp de Sindy: Definitivamente los recomendaré a las futuras madres de 15añeras"><figcaption><b>Sindy</b>, mamá de Sharón</figcaption></figure></div></section>
 <footer><b>Invitaciones de Amor</b><br>invitacionesdeamor.com · Pagos internacionales procesados de forma segura por Whop<br>
 <a href="/Terminos%20y%20condiciones/">Términos</a> · <a href="/Politica%20de%20privacidad/">Privacidad</a></footer>
 

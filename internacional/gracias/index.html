@@ -56,12 +56,12 @@ main{max-width:1080px;margin:auto;padding:28px 20px 40px;display:grid;grid-templ
 .pasos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vino);color:var(--oro2);font:700 15px/1 Inter,sans-serif;margin-bottom:10px}
 .pasos b{display:block;color:var(--vino);font-size:15.5px;margin-bottom:4px}
 .pasos span{font-size:14px;color:var(--gris)}
-.testis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.testis figure{margin:0;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:12px}
-.testis blockquote{margin:0;font:500 18px/1.38 'Cormorant Garamond',Georgia,serif;color:var(--tinta)}
-.testis blockquote::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--oro);margin-bottom:4px}
-.testis figcaption{margin-top:auto;font-size:13px;color:var(--gris)}
+.testis{columns:3;column-gap:16px}
+.testis figure{margin:0 0 18px;break-inside:avoid}
+.testis img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linea);box-shadow:0 10px 24px -20px rgba(43,20,24,.5)}
+.testis figcaption{margin:7px 4px 0;font-size:13px;color:var(--gris)}
 .testis figcaption b{color:var(--vino2);font-size:14px}
+.bloque .bajada{text-align:center;margin:-10px 0 20px;color:var(--gris);font-size:14.5px}
 #pp-button{min-height:120px}
 #pp-button,#pp-button *{font-family:Inter,system-ui,sans-serif!important}
 #pp-button .btn-card-brand{border-color:var(--rojo)!important;box-shadow:0 0 0 3px rgba(163,24,47,.1)!important}
@@ -90,7 +90,7 @@ footer b{font:600 16px 'Cormorant Garamond',Georgia,serif;color:var(--vino)}
 .vista .c{height:46px;border:1px solid var(--linea);border-radius:10px;margin-bottom:10px;background:#fff;display:flex;align-items:center;padding:0 12px;color:#b9a9ab;font-size:14px}
 .vista .d{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vista p{font-size:12px;color:var(--gris);margin:4px 0 0;text-align:center}
-@media(max-width:820px){.pasos,.testis{grid-template-columns:minmax(0,1fr)}.garantia{padding:0 14px;margin-top:16px}.garantia div{padding:16px;gap:14px}.garantia img{width:46px;height:46px}.garantia b{font-size:22px}.bloque{padding:4px 14px 24px}
+@media(max-width:820px){.pasos{grid-template-columns:minmax(0,1fr)}.testis{columns:1;max-width:420px;margin:auto}.garantia{padding:0 14px;margin-top:16px}.garantia div{padding:16px;gap:14px}.garantia img{width:46px;height:46px}.garantia b{font-size:22px}.bloque{padding:4px 14px 24px}
 main{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 14px 30px}.pedido{padding:24px 22px}.pedido h1{font-size:30px}.monto b{font-size:46px}.pago{padding:22px 18px}.seg span{display:none}}
 @media(prefers-reduced-motion:reduce){.cargando i{animation:none}}
 
