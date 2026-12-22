@@ -1,2 +1,2 @@
 // Cajita de Pagos de PayPhone · app «Invitaciones de Amor» (dominio invitacionesdeamor.com)
-window.IDA_PAGO = { token: '', storeId: 'b65bb958-84df-4dc3-9509-e2550ad20513' };
+window.IDA_PAGO = { token: 'pob-duXVYq3ArKIAbLE3FR3FYskk-25Eey3D9_K28qIOnPgi0iS_fluvcp1sMXoOc6VkH7TEpDHkhoCeyqiYKVI6DR4wFOvPFfmc3CtqE2dS5-8LjpkLeMsunsnCDOInaWCtJNYu63AftATWgU8dS3jsZM0ixQzrY8lOzxgHld5R1J5y7ji7cHnDpaElsja4RJYM6DoDVHqi7z_AZR6EkVj9Bfpv9wttB5XbpRqoeHC91IBXq7mqjsDoVZ8vPPwJ95oPc71Ijz1JzQ5zA1om8xxM-gijtKZLd9RQiCwl23GTEvLjhx0FvvcEc8kCHrs4WjvQP8We9FSE_eZ5resSFhwdTzQ', storeId: 'b65bb958-84df-4dc3-9509-e2550ad20513' };
