@@ -99,6 +99,7 @@ footer b{font:600 16px 'Cormorant Garamond',Georgia,serif;color:var(--vino)}
 main{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 14px 30px}.pedido{padding:24px 22px}.pedido h1{font-size:30px}.monto b{font-size:46px}.pago{padding:22px 18px}.seg span{display:none}}
 @media(prefers-reduced-motion:reduce){.cargando i{animation:none}}
 
+#whop{min-height:360px}
 </style>
 </head><body>
 <header class="top"><div class="in">
@@ -125,8 +126,11 @@ main{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 14px 30px}.pedido
   <h2>Pago internacional</h2>
   <p class="sub">Tarjetas de crédito y débito de cualquier país, Apple Pay o Google Pay. Se cobra en la moneda de tu país.</p>
   <div class="tarjetas" aria-label="Formas de pago aceptadas"><svg viewBox="0 0 46 30" role="img" aria-label="Visa"><rect width="46" height="30" fill="#fff"/><text x="23" y="19.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="12.5" font-weight="900" font-style="italic" fill="#1a1f71" letter-spacing=".3">VISA</text></svg><svg viewBox="0 0 46 30" role="img" aria-label="Mastercard"><rect width="46" height="30" fill="#fff"/><circle cx="18.5" cy="15" r="8.5" fill="#eb001b"/><circle cx="27.5" cy="15" r="8.5" fill="#f79e1b"/><path d="M23 7.8a8.5 8.5 0 0 1 0 14.4 8.5 8.5 0 0 1 0-14.4z" fill="#ff5f00"/></svg><svg viewBox="0 0 46 30" role="img" aria-label="American Express"><rect width="46" height="30" fill="#2e77bc"/><text x="23" y="18.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="800" fill="#fff" letter-spacing=".4">AMEX</text></svg><svg viewBox="0 0 46 30" role="img" aria-label="Apple Pay"><rect width="46" height="30" fill="#000"/><text x="23" y="19.2" text-anchor="middle" font-family="-apple-system,Arial,sans-serif" font-size="8.6" font-weight="600" fill="#fff">Apple Pay</text></svg><svg viewBox="0 0 46 30" role="img" aria-label="Google Pay"><rect width="46" height="30" fill="#fff"/><text x="23" y="19.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#5f6368"><tspan fill="#4285f4">G</tspan> Pay</text></svg></div>
-  <a class="btn" style="min-height:58px;font-size:17px" href="https://whop.com/checkout/plan_z9QK4dfvrsA44" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Pagar 59 USD de forma segura</a>
-  <p class="sub" style="margin:10px 0 0;text-align:center">Se abre la pantalla de pago segura con el sello de Invitaciones de Amor. Al terminar vuelves aquí con tu comprobante.</p>
+  <div id="whop"><div class="cargando"><i></i>Preparando tu pago seguro…</div></div>
+  <div class="respaldo" id="respaldo">
+    <p style="margin:0 0 12px">¿No te aparece el formulario? Abre la pantalla segura de pago:</p>
+    <a class="btn" href="https://whop.com/checkout/plan_z9QK4dfvrsA44" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Pagar 59 USD de forma segura</a>
+  </div>
   <p class="pci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Pagos procesados por Whop con certificación PCI DSS</p>
   <div class="confia">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Conexión cifrada</div>
@@ -186,7 +190,26 @@ main{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 14px 30px}.pedido
   }
 }
 </script>
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
 <script>
+{
   try { localStorage.setItem('ida_pedido_int', JSON.stringify({ clave: "59-save", usd: 59.0, concepto: "Invitación digital + Save the Date", t: Date.now() })); } catch (e) {}
+  const caja = document.getElementById('whop');
+  const respaldo = () => document.getElementById('respaldo').classList.add('on');
+  const vino = { backgroundColor: '#a3182f', borderColor: '#a3182f', color: '#ffffff', borderRadius: '14px', fontWeight: '700' };
+  function iniciar() {
+    try {
+      const checkout = window.WhopElements().checkout.create({
+        plan: "plan_z9QK4dfvrsA44", locale: 'es',
+        returnUrl: 'https://invitacionesdeamor.com/internacional/gracias/?v=' + encodeURIComponent("59-save"),
+        appearance: { classes: { 'whop-CheckoutPayButton': vino } }
+      });
+      caja.innerHTML = '';
+      checkout.create('checkout').mount('#whop');
+    } catch (e) { respaldo(); }
+  }
+  (function esperar(n) { if (window.WhopElements) iniciar(); else if (n < 100) setTimeout(() => esperar(n + 1), 100); else respaldo(); })(0);
+  setTimeout(() => { if (!caja.querySelector('iframe')) respaldo(); }, 12000);
+}
 </script>
 </body></html>
