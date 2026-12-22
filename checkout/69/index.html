@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pago seguro · Invitación digital diseñada desde cero · Invitaciones de Amor</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Paga tu invitación digital diseñada desde cero de 69 USD con tarjeta, de forma segura.">
+<meta property="og:title" content="Pago seguro · Invitaciones de Amor">
+<meta property="og:description" content="Invitación digital diseñada desde cero · 69 USD · Tarjeta de crédito o débito">
+<meta property="og:image" content="https://invitacionesdeamor.com/checkout/recursos/sello-180.png">
+<meta property="og:url" content="https://invitacionesdeamor.com/checkout/69/">
+<meta name="theme-color" content="#5c0f1f">
+<link rel="icon" href="/checkout/recursos/sello-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.css">
+<script type="module" src="https://cdn.payphonetodoesposible.com/box/v2.0/payphone-payment-box.js"></script>
+<script src="/checkout/recursos/config.js"></script>
+<style>
+:root{--vino:#5c0f1f;--vino2:#7d1a2e;--rojo:#a3182f;--oro:#c9a15a;--oro2:#e8cf96;--crema:#fbf6f1;--tinta:#2b1418;--gris:#6f5b5e;--linea:#ecdfd8;--ok:#1d7a4c}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.55 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+a{color:var(--vino2)}
+.top{background:var(--vino);color:#fff;border-bottom:2px solid var(--oro)}
+.top .in{max-width:1080px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.sello{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(232,207,150,.55),0 4px 14px rgba(0,0,0,.35)}
+.marca{font:600 24px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.3px}
+.marca small{display:block;font:500 11px/1.4 Inter,sans-serif;letter-spacing:.12em;color:var(--oro2);margin-top:4px}
+.seg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--oro2);font-weight:600}
+.seg svg{width:18px;height:18px}
+main{max-width:1080px;margin:auto;padding:28px 20px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+.pedido{background:linear-gradient(160deg,var(--vino2),var(--vino) 70%);color:#fff;border-radius:22px;padding:30px 28px;position:relative;overflow:hidden;box-shadow:0 18px 40px -18px rgba(92,15,31,.6)}
+.agua{position:absolute;right:-46px;bottom:-46px;width:210px;height:210px;border-radius:50%;opacity:.16;pointer-events:none;filter:saturate(1.2)}
+.pedido>*:not(.agua){position:relative}
+.pedido::after{content:"";position:absolute;inset:10px;border:1px solid rgba(232,207,150,.35);border-radius:16px;pointer-events:none}
+.kick{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--oro2)}
+.pedido h1{font:600 34px/1.08 'Cormorant Garamond',Georgia,serif;margin:8px 0 18px}
+.monto{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-top:1px solid rgba(232,207,150,.3);border-bottom:1px solid rgba(232,207,150,.3)}
+.monto b{font:700 54px/1 'Cormorant Garamond',Georgia,serif;color:var(--oro2)}
+.monto span{font-size:14px;color:#f1dfe2}
+.pedido ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.pedido li{display:flex;gap:10px;font-size:15px;color:#fbeff1}
+.pedido li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--oro)}
+.nota{margin:18px 0 0;font-size:13px;color:#e9cdd2}
+.pago{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:28px;box-shadow:0 18px 40px -26px rgba(43,20,24,.35)}
+.pago h2{font:600 28px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--vino);margin:0}
+.sub{margin:6px 0 16px;color:var(--gris);font-size:14px}
+.tarjetas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tarjetas span{font:700 11px/1 Inter,sans-serif;letter-spacing:.04em;padding:7px 9px;border:1px solid var(--linea);border-radius:7px;color:var(--tinta);background:#fff}
+#pp-button{min-height:120px}
+.cargando{display:flex;align-items:center;gap:10px;color:var(--gris);font-size:14px;padding:18px 0}
+.cargando i{width:18px;height:18px;border:2px solid var(--linea);border-top-color:var(--rojo);border-radius:50%;animation:g 0.8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.respaldo{display:none;margin-top:14px;padding:16px;border:1px dashed var(--oro);border-radius:14px;background:#fffaf2;font-size:14px}
+.respaldo.on{display:block}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;border-radius:14px;background:var(--rojo);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;padding:0 18px;width:100%}
+.btn:hover{background:var(--vino2)}.btn:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.alt{background:#fff;color:var(--vino);border:1.5px solid var(--vino)}
+.confia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--linea)}
+.confia div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:12px;color:var(--gris);line-height:1.35}
+.confia svg{width:22px;height:22px;color:var(--vino2)}
+.ayuda{margin:18px 0 0;font-size:14px;color:var(--gris);text-align:center}
+footer{max-width:1080px;margin:auto;padding:8px 20px 34px;text-align:center;font-size:12.5px;color:var(--gris)}
+footer b{font:600 16px 'Cormorant Garamond',Georgia,serif;color:var(--vino)}
+.vista{border:1px solid var(--linea);border-radius:14px;padding:18px;background:#fdfbfa}
+.vista .c{height:46px;border:1px solid var(--linea);border-radius:10px;margin-bottom:10px;background:#fff;display:flex;align-items:center;padding:0 12px;color:#b9a9ab;font-size:14px}
+.vista .d{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vista p{font-size:12px;color:var(--gris);margin:4px 0 0;text-align:center}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 14px 30px}.pedido{padding:24px 22px}.pedido h1{font-size:30px}.monto b{font-size:46px}.pago{padding:22px 18px}.seg span{display:none}}
+@media(prefers-reduced-motion:reduce){.cargando i{animation:none}}
+</style>
+</head><body>
+<header class="top"><div class="in">
+<img class="sello" src="/checkout/recursos/sello.webp" alt="" width="46" height="46">
+<div class="marca">Invitaciones de Amor<small>PAGO SEGURO</small></div>
+<div class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Conexión cifrada</span></div>
+</div></header>
+<main>
+<section class="pedido" aria-label="Tu pedido">
+  <img class="agua" src="/checkout/recursos/sello.webp" alt="">
+  <div class="kick">TU PEDIDO</div>
+  <h1>Invitación digital diseñada desde cero</h1>
+  <div class="monto"><b>$69</b><span>USD · pago único</span></div>
+  <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Diseñada a tu gusto, con tus fotos y tu música</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Mapa, cuenta regresiva y confirmación de asistencia</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Cambios hasta que te encante</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><span>Lista para compartir por WhatsApp</span></li></ul>
+  <p class="nota">Pagas una sola vez. Sin suscripciones ni cobros escondidos.</p>
+</section>
+<section class="pago" aria-label="Pago con tarjeta">
+  <h2>Pago con tarjeta</h2>
+  <p class="sub">Crédito o débito, de cualquier país.</p>
+  <div class="tarjetas" aria-label="Tarjetas aceptadas"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>DINERS</span><span>DISCOVER</span></div>
+  <div id="pp-button"><div class="cargando"><i></i>Preparando tu pago seguro…</div></div>
+  <div class="respaldo" id="respaldo">
+    <p style="margin:0 0 12px">¿No te aparece el formulario? Abre la pantalla segura de PayPhone:</p>
+    <a class="btn" href="https://ppls.me/9AO8YF8HsdOFuEyzQexQ" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Pagar 69 USD con tarjeta</a>
+  </div>
+  <div class="confia">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Conexión cifrada</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Nunca vemos ni guardamos tu tarjeta</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Te ayudamos por WhatsApp</div>
+  </div>
+  <p class="ayuda">¿Tienes dudas? <a href="https://wa.me/593939097369?text=Hola%20Vale%2C%20quiero%20pagar%2069%20USD%20y%20tengo%20una%20duda">Escríbele a Vale</a> y te ayuda al instante.</p>
+</section>
+</main>
+<footer><b>Invitaciones de Amor</b><br>invitacionesdeamor.com · Pagos procesados de forma segura por PayPhone<br>
+<a href="/Terminos%20y%20condiciones/">Términos</a> · <a href="/Politica%20de%20privacidad/">Privacidad</a></footer>
+<script>
+{
+  const CLAVE = "69", CENTAVOS = 6900, CONCEPTO = "Invitación digital diseñada desde cero";
+  const cfg = window.IDA_PAGO || {};
+  const box = document.getElementById('pp-button');
+  const respaldo = () => document.getElementById('respaldo').classList.add('on');
+  if (!cfg.token) {
+    box.innerHTML = '<div class="vista"><div class="c">Número de tarjeta</div><div class="d"><div class="c">MM / AA</div><div class="c">CVV</div></div><div class="c">Titular de la tarjeta</div><p>Vista previa: aquí aparece el formulario de PayPhone.</p></div>';
+    respaldo();
+  } else {
+    const tx = 'IDA' + CLAVE.replace(/[^0-9a-z]/gi, '').toUpperCase() + '-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+    try { localStorage.setItem('ida_pedido', JSON.stringify({ clave: CLAVE, centavos: CENTAVOS, concepto: CONCEPTO, tx: tx, t: Date.now() })); } catch (e) {}
+    let listo = false;
+    const iniciar = () => {
+      try {
+        box.innerHTML = '';
+        new PPaymentButtonBox({
+          token: cfg.token, storeId: cfg.storeId, clientTransactionId: tx,
+          amount: CENTAVOS, amountWithoutTax: CENTAVOS, currency: 'USD',
+          reference: CONCEPTO + ' · Invitaciones de Amor', lang: 'es', defaultMethod: 'card', timeZone: -5
+        }).render('pp-button');
+        listo = true;
+      } catch (e) { respaldo(); }
+    };
+    (function esperar(n) { if (window.PPaymentButtonBox) iniciar(); else if (n < 80) setTimeout(() => esperar(n + 1), 100); else respaldo(); })(0);
+    setTimeout(() => { if (!listo || !box.children.length) respaldo(); }, 9000);
+  }
+}
+</script>
+</body></html>
