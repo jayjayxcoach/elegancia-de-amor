@@ -46,6 +46,14 @@ main{max-width:1080px;margin:auto;padding:28px 20px 40px;display:grid;grid-templ
 .tarjetas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .tarjetas span{font:700 11px/1 Inter,sans-serif;letter-spacing:.04em;padding:7px 9px;border:1px solid var(--linea);border-radius:7px;color:var(--tinta);background:#fff}
 #pp-button{min-height:120px}
+#pp-button,#pp-button *{font-family:Inter,system-ui,sans-serif!important}
+#pp-button .btn-card-brand{border-color:var(--rojo)!important;box-shadow:0 0 0 3px rgba(163,24,47,.1)!important}
+#pp-button .selected-flag{background:var(--vino2)!important}
+#pp-button .ppb-text-amount,#pp-button .ppb-m-3,#pp-button .ppb-text-amount-h4{color:var(--vino)!important;border-color:var(--oro)!important}
+#pp-button .ppb-btn-pay{background:var(--rojo)!important;border-color:var(--rojo)!important;border-radius:14px!important;font-weight:700!important;min-height:52px}
+#pp-button .ppb-btn-pay:hover{background:var(--vino2)!important}
+#pp-button input:focus,#pp-button select:focus{border-color:var(--rojo)!important;box-shadow:0 0 0 3px rgba(163,24,47,.14)!important;outline:0}
+
 .cargando{display:flex;align-items:center;gap:10px;color:var(--gris);font-size:14px;padding:18px 0}
 .cargando i{width:18px;height:18px;border:2px solid var(--linea);border-top-color:var(--rojo);border-radius:50%;animation:g 0.8s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}
@@ -86,7 +94,6 @@ footer b{font:600 16px 'Cormorant Garamond',Georgia,serif;color:var(--vino)}
 <section class="pago" aria-label="Pago con tarjeta">
   <h2>Pago con tarjeta</h2>
   <p class="sub">Crédito o débito, de cualquier país.</p>
-  <div class="tarjetas" aria-label="Tarjetas aceptadas"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>DINERS</span><span>DISCOVER</span></div>
   <div id="pp-button"><div class="cargando"><i></i>Preparando tu pago seguro…</div></div>
   <div class="respaldo" id="respaldo">
     <p style="margin:0 0 12px">¿No te aparece el formulario? Abre la pantalla segura de PayPhone:</p>
