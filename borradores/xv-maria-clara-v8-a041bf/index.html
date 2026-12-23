@@ -42,7 +42,7 @@ const CONFIG = {
   gracias: ["Doy gracias a Dios por mis padres, mi hermano y mi familia, por su amor, sus cuidados y su apoyo incondicional.", "También doy gracias a los pocos y verdaderos amigos que al día de hoy están a mi lado, por enseñarme el valor de una buena y sincera amistad, y a todos ustedes por hacer parte de mi vida."],
   familia: ["Por tal motivo mis padres", "y yo, María Clara González Buitrago, queremos compartir contigo esta celebración tan importante para mí."],
   padres: ["Juan Antonio González", "Duván García Castro", "Paula Andrea Buitrago"],
-  fotos: { titulo: "Comparte tus fotos", texto: "Ayúdame a guardar cada recuerdo de mi recepción. Toca el botón o escanea el código para subir tus fotos.", boton: "Subir mis fotos", enlace: "" },   // al pagar: enlace del álbum (el QR se rehace solo)
+  fotos: { titulo: "Comparte tus fotos", texto: "Ayúdame a guardar cada recuerdo de mi recepción. Toca el botón o escanea el código para enviarme tus fotos.", boton: "Enviar mis fotos", enlace: "" },   // al pagar: su WhatsApp (el QR se rehace solo)
   invitacion: "¡Te esperamos!\nEn la celebración de\nmis",
   reserva: "Reserva la fecha",
   faltaPoco: "Falta poco",
@@ -52,7 +52,7 @@ const CONFIG = {
   recomendaciones: "Sé puntual y prepárate para que juntos hagamos de este día el más especial para mí.",
   mirar: ["Quiero mirar alrededor esa noche y ver a las personas que me vieron crecer, que me cuidaron, que me hicieron reír y que, sin saberlo, me ayudaron a convertirme en quien soy hoy."],
   parte: "Si estás leyendo esto, es porque eres parte de mi historia. Y quiero que también seas parte de este comienzo.",
-  confirmacion: { titulo: "Confirma tu Asistencia", texto: "Los puestos son limitados y asignados a las personas a quienes va dirigida. Agradecemos confirmar hasta el 8 de enero.",
+  confirmacion: { titulo: "Confirma tu Asistencia", texto: "Invitación válida para las personas indicadas. Los puestos son limitados y asignados. Agradecemos confirmar hasta el 8 de enero.",
                   boton: "Confirmar por WhatsApp", whatsapp: "", saludo: "¡Hola! Soy {nombre}. {asiste} los XV años de María Clara el 16 de enero 🩵" },
   despedida: { frase: "Estoy muy feliz de compartir este día contigo", titulo: "¡Te esperamos!" },
   musica: "recursos/musica.mp3",           // Tiempo de Vals: arranca cuando se abren las puertas
@@ -455,13 +455,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   <section class="escena conmarco" id="grande" style="--ty: var(--tt3); --l: 23.2%; --t: 29.74%; --w: 53.8%; --h: 50.67%">
     <div class="marco una" id="m-grande"><img src="recursos/flor.webp" alt="María Clara con una flor en el cabello" class="ver"></div><div class="frente" style="background-image: url('recursos/h2.webp')"></div>
   </section>
-  <!-- 7c · la pista vacía, esperando el vals (sin fotos de ella) -->
-  <section class="escena" id="s-pista" style="--img: url('recursos/pista.webp'); --ty: 15%; --vy: 24%; --vh: 24%; --vo: 0.5">
-    <div class="toma con-vivo" style="background-image: url('recursos/pista.webp')"><video class="vivo" data-src="recursos/vivo-pista.mp4" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="velo"></div>
-    <img class="ella-pista" id="ella-pista" src="recursos/ella-pista.webp" alt="María Clara de espaldas con su vestido de quinceañera, en blanco y negro, en la pista de baile">
-    <div class="texto"><p class="parrafo revela" id="parte" style="font-size: 6cqw"></p></div>
-  </section>
   <!-- 7d · las fotos de los invitados: botón y código QR -->
   <section class="escena" id="s-fotos" style="--img: url('recursos/camara.webp'); --ty: 9%; --vy: 31%; --vh: 30%; --vo: .35">
     <div class="toma con-vivo" style="background-image: url('recursos/camara.webp')"><video class="vivo" data-src="recursos/vivo-camara.mp4" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div>
@@ -487,6 +480,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     <div class="toma con-vivo" style="background-image: url('recursos/e09-castillo-noche.webp?v=1')"><video class="vivo" data-src="recursos/vivo-cierre.mp4" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div>
     <div class="velo"></div>
     <div class="texto"><p class="parrafo revela" id="frase"></p><h2 class="script revela" id="cierre-titulo" style="--tam: 16.5cqw; margin-top: 2cqw"></h2><h3 class="script revela" id="cierre-nombre" style="--tam: 12cqw"></h3><p class="caps revela fecha-corta" id="fecha-corta"></p></div>
+  </section>
+  <!-- 7c · la pista vacía, esperando el vals (sin fotos de ella) -->
+  <section class="escena" id="s-pista" style="--img: url('recursos/pista.webp'); --ty: 15%; --vy: 24%; --vh: 24%; --vo: 0.5">
+    <div class="toma con-vivo" style="background-image: url('recursos/pista.webp')"><video class="vivo" data-src="recursos/vivo-pista.mp4" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div>
+    <div class="velo"></div>
+    <img class="ella-pista" id="ella-pista" src="recursos/ella-pista.webp" alt="María Clara de espaldas con su vestido de quinceañera, en blanco y negro, en la pista de baile">
+    <div class="texto"><p class="parrafo revela" id="parte" style="font-size: 6cqw"></p></div>
   </section>
   <a id="credito" href="https://invitacionesdeamor.com/#nuestros-trabajos" target="_blank" rel="noopener"><span>Página hecha con amor por</span><b>Invitaciones de Amor</b><em>Ver nuestros trabajos ›</em></a>
 </div>
