@@ -794,7 +794,7 @@ section { position: relative; background: var(--crema); }
     if (audioDesbloqueado || !hayMusica) return;
     audioDesbloqueado = true;
     const p = musica.play();
-    if (p && p.then) p.then(() => { musica.pause(); musica.currentTime = 0; }).catch(() => {});
+    if (p && p.then) p.then(() => { if (abierto) return; musica.pause(); musica.currentTime = 0; }).catch(() => {});
   }
 
   function abrirSobre() {
