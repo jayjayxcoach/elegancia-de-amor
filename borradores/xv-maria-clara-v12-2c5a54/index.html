@@ -36,7 +36,7 @@ const CONFIG = {
   fecha: { anio: 2027, mes: 1, dia: 16, hora: 18, minuto: 0 },
   zonaUTC: -5,
   textoAbrir: "Toca el sello para abrir",
-  videoSobre: "recursos/sobre-video.mp4?v=12",
+  videoSobre: "recursos/sobre-video.mp4?v=13",
   velocidadSobre: 1.25,
   mensaje: ["Hoy iniciaré un nuevo camino lleno de felicidad, dejando atrás mi niñez, esa de la cual tengo tantos hermosos recuerdos;", "este día empieza otra etapa en mi vida y aunque siento dudas y temor por lo que vendrá, también me siento llena de esperanza y sueños que quiero cumplir..."],
   gracias: ["Doy gracias a Dios por mis padres, mi hermano y mi familia, por su amor, sus cuidados y su apoyo incondicional.", "También doy gracias a los pocos y verdaderos amigos que al día de hoy están a mi lado, por enseñarme el valor de una buena y sincera amistad, y a todos ustedes por hacer parte de mi vida."],
@@ -247,7 +247,7 @@ body.muestra .formulario input { -webkit-user-select: text; user-select: text; }
 .nace { position: absolute; left: 48%; top: 74%; width: 0; height: 0; perspective: 90cqw; }
 .nace .halo { position: absolute; left: -16cqw; top: -16cqw; width: 32cqw; height: 32cqw; border-radius: 50%; background: radial-gradient(circle, rgba(230, 246, 255, .95), rgba(170, 215, 255, .4) 40%, transparent 70%); opacity: 0; }
 .mp { position: absolute; left: -15cqw; top: calc(-15cqw / 1.329); width: 30cqw; aspect-ratio: 1.329; opacity: 0; transform-style: preserve-3d; filter: drop-shadow(0 0 2.4cqw rgba(190, 230, 255, .95)); }
-.mp b { position: absolute; top: 0; width: 50%; height: 100%; background: url('recursos/ala.webp?v=12') 0 0 / 200% 100% no-repeat; --a: 1; }
+.mp b { position: absolute; top: 0; width: 50%; height: 100%; background: url('recursos/ala.webp?v=13') 0 0 / 200% 100% no-repeat; --a: 1; }
 .mp .iz { left: 0; transform-origin: 100% 50%; } .mp .de { right: 0; background-position: 100% 0; transform-origin: 0 50%; }
 .nace.sale .halo { animation: halo 9s ease-out infinite; }
 .nace.sale .mp { animation: nace 9s cubic-bezier(.4, 0, .3, 1) infinite; }
@@ -302,7 +302,7 @@ body.muestra .formulario input { -webkit-user-select: text; user-select: text; }
 .mari { position: absolute; top: 0; width: var(--w); aspect-ratio: 1.329; perspective: 300px; opacity: 0; filter: drop-shadow(0 0 5px rgba(190, 225, 255, .8)); }
 .mari.va { animation: va var(--d) var(--r) linear infinite; } .mari.viene { animation: viene var(--d) var(--r) linear infinite; }
 .mari .cuerpo { position: absolute; inset: 0; transform-style: preserve-3d; }
-.mari b { position: absolute; top: 0; width: 50%; height: 100%; background: url('recursos/ala.webp?v=12') 0 0 / 200% 100% no-repeat; }
+.mari b { position: absolute; top: 0; width: 50%; height: 100%; background: url('recursos/ala.webp?v=13') 0 0 / 200% 100% no-repeat; }
 .mari .iz { left: 0; transform-origin: 100% 50%; animation: bate-iz var(--b) ease-in-out infinite alternate; } .mari .de { right: 0; background-position: 100% 0; transform-origin: 0 50%; animation: bate-de var(--b) ease-in-out infinite alternate; }
 @keyframes bate-iz { from { transform: rotateY(8deg); } to { transform: rotateY(70deg); } } @keyframes bate-de { from { transform: rotateY(-8deg); } to { transform: rotateY(-70deg); } }
 @keyframes va { 0% { opacity: 0; transform: translate(-60px, 78svh) rotate(28deg); } 6% { opacity: 1; } 25% { transform: translate(calc(var(--an) * .06), 58svh) rotate(12deg); } 50% { transform: translate(calc(var(--an) * -.03), 34svh) rotate(22deg); } 75% { transform: translate(calc(var(--an) * .05), 16svh) rotate(6deg); } 94% { opacity: 1; } 100% { opacity: 0; transform: translate(-60px, -8svh) rotate(-20deg); } }
@@ -365,7 +365,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 <div id="apertura" role="button" aria-label="Toca el sello para abrir la invitación">
   <div class="fondo"></div>
   <div class="caja"><img src="recursos/sobre.webp?v=1" alt="Sobre azul cristal con sello de plata"><video id="sobre-video" playsinline webkit-playsinline muted preload="auto"></video><div class="sello"></div><div class="luz"></div></div>
-  <div class="castillo" id="castillo" aria-hidden="true"><img src="recursos/puertas.webp" alt=""><video id="puertas-video" src="recursos/puertas-abren.mp4?v=12" playsinline webkit-playsinline muted preload="auto"></video></div>
+  <div class="castillo" id="castillo" aria-hidden="true"><img src="recursos/puertas.webp" alt=""><video id="puertas-video" src="recursos/puertas-abren.mp4?v=13" playsinline webkit-playsinline muted preload="auto"></video></div>
   <div class="blanco"></div>
   <div class="toca"></div>
 </div>
