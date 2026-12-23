@@ -1,0 +1,3 @@
+# Copias livianas que se abren dentro de la portada: no van a Google
+/demos/*
+  X-Robots-Tag: noindex
