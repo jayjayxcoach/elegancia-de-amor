@@ -310,6 +310,7 @@ body.muestra .formulario input { -webkit-user-select: text; user-select: text; }
 #recepcion .parrafo { margin-top: 1cqw; }
 @media (prefers-reduced-motion: reduce) { .corre span { opacity: 1; transform: none; filter: none; } .toma, .marco.una img { animation: none !important; } #mariposas { display: none; } }
 </style>
+<style>#s-carta { background-color: #d3e2ef; }</style>
 </head>
 <body class="cerrado">
 <div id="apertura" role="button" aria-label="Toca el sello para abrir la invitación">
@@ -404,7 +405,7 @@ body.muestra .formulario input { -webkit-user-select: text; user-select: text; }
   <section class="escena conmarco" id="grande" style="--ty: var(--tt3); --l: 23.2%; --t: 29.74%; --w: 53.8%; --h: 50.67%">
     <div class="marco una" id="m-grande"><img src="recursos/flor.webp" alt="María Clara con una flor en el cabello" class="ver"></div><div class="frente" style="background-image: url('recursos/h2.webp')"></div>
   </section>
-  <!-- 7c · su prueba de vestido, en blanco y negro -->
+  <!-- 7c · la pista vacía, esperando el vals (sin fotos de ella) -->
   <section class="escena" id="s-pista" style="--img: url('recursos/pista.webp'); --ty: 15%; --vy: 24%; --vh: 24%; --vo: 0.5">
     <div class="toma con-vivo" style="background-image: url('recursos/pista.webp')"><video class="vivo" data-src="recursos/vivo-pista.mp4" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true"></video></div>
     <div class="velo"></div>
@@ -566,6 +567,21 @@ if (C.muestra.activa && !location.search.includes('sinmarca')) {
   ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
   document.addEventListener('keydown', e => { const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey; if (e.key === 'F12' || (mod && ['s', 'u', 'p', 'c', 'a'].includes(k))) e.preventDefault(); });
 }
+</script>
+<script>
+// ---- guardián: si la red deja colgado un fondo, una foto o una letra, se vuelve a pedir solo ----
+(() => {
+  const otra = (u, n) => u + (u.includes('?') ? '&' : '?') + 'r=' + n;
+  const pedir = (u, listo, n = 0) => { const im = new Image(); let ya = false; const fin = ok => { if (ya) return; ya = true; clearTimeout(t); if (ok) { if (n) listo(im.src); } else if (n < 4) pedir(u, listo, n + 1); };
+    const t = setTimeout(() => fin(false), 6000 + n * 3000); im.onload = () => fin(true); im.onerror = () => setTimeout(() => fin(false), 600); im.src = n ? otra(u, n) : u; };
+  document.querySelectorAll('main *, #apertura *, section, section *').forEach(e => {
+    if (e.tagName === 'IMG') { if (e.src && !e.complete) pedir(e.src, u => { if (!e.complete || !e.naturalWidth) e.src = u; }); return; }
+    const m = getComputedStyle(e).backgroundImage.match(/^url\("([^"]*recursos[^"]*)"\)$/); if (m) pedir(m[1], u => { e.style.backgroundImage = `url("${u}")`; });
+  });
+  if (window.FontFace) setTimeout(() => [['Great Vibes', 'great-vibes', '400', 'normal'], ['Cinzel', 'cinzel-600', '600', 'normal'], ['Cormorant', 'cormorant-500-italica', '500', 'italic'], ['Cormorant', 'cormorant-600', '600', 'normal']].forEach(([f, a, weight, style]) => {
+    if ([...document.fonts].some(x => x.family.replace(/["']/g, '') === f && x.weight === weight && x.status === 'loaded')) return;
+    new FontFace(f, `url(recursos/fuente-${a}.woff2?r=1)`, { weight, style }).load().then(x => document.fonts.add(x)).catch(() => {}); }), 4000);
+})();
 </script>
 </body>
 </html>
