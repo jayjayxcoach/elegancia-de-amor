@@ -48,7 +48,7 @@ const CONFIG = {
   faltaPoco: "Falta poco",
   recepcion: { titulo: "Fiesta", lugar: "Finca La Aldea", direccion: "El Carmen de Viboral, Antioquia", hora: "6:00 p. m.", mapa: "https://www.google.com/maps/place/Finca+La+Aldea+Piscina/@6.0541837,-75.3288472,17z/data=!3m1!4b1!4m6!3m5!1s0x8e46a30011e53e2d:0xe81b59c15c3ee7dc!8m2!3d6.0541837!4d-75.3288472!16s%2Fg%2F11vs_854_y?hl=es", boton: "Cómo llegar" },
   vestimenta: { titulo: "Código de Vestuario", estilo: "Semi-formal", nota: "", reservado: "Se reserva el azul en todos\nsus tonos para la quinceañera", colores: ["#d3e8f8", "#a3cbec", "#6ba3d8", "#3b78bd", "#24508f", "#16305f"] },
-  regalos: { titulo: "Lluvia de Sobres", texto: "Si quieres tener un detalle conmigo te dejo esta opción 💌" },
+  regalos: { titulo: "Lluvia de Sobres", texto: "Si quieres tener un detalle conmigo te dejo esta opción" },
   recomendaciones: "Ser puntual y prepararse para que juntos hagamos de este día el más especial para mí.",
   mirar: ["Quiero mirar alrededor esa noche y ver a las personas que me vieron crecer, que me cuidaron, que me hicieron reír y que, sin saberlo, me ayudaron a convertirme en quien soy hoy."],
   parte: "Si estás leyendo esto, es porque eres parte de mi historia. Y quiero que también seas parte de este comienzo.",
@@ -345,6 +345,8 @@ body.muestra .formulario input { -webkit-user-select: text; user-select: text; }
 @media (prefers-reduced-motion: reduce) { .script, .quince, .estilo { animation: none; } }
 </style>
 <style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+#recom-titulo, #padres span { max-width: 100%; overflow-wrap: break-word; }
 .ella-pista { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateY(1.5cqw); transition: opacity 2.4s ease, transform 2.4s ease; pointer-events: none; }
 .ella-pista.ver { opacity: 1; transform: none; }
 </style>
@@ -538,6 +540,9 @@ contar(); setInterval(contar, 1000);
 // ---- los mensajes se van desplegando palabra por palabra ----
 ['m1', 'm2', 'g1', 'g2', 'familia', 'familia2', 'mirar', 'parte', 'frase'].forEach(id => { const p = $(id), t = p.textContent; p.setAttribute('aria-label', t); p.textContent = ''; p.classList.add('corre');
   t.split(' ').forEach((w, i) => { const x = el('span', null, w, `--i:${i}`); x.setAttribute('aria-hidden', 'true'); p.append(x, ' '); }); });
+// ---- nombres y títulos siempre completos, aunque el celular agrande la letra ----
+function encajar() { document.querySelectorAll('#padres span, #recom-titulo, .lugar b, .script, .estilo, .pt-xv').forEach(e => { if (!e.clientWidth) return; let px = parseFloat(getComputedStyle(e).fontSize), i = 0; while (e.scrollWidth > e.clientWidth + 1 && i++ < 40) { px *= .95; e.style.fontSize = px + 'px'; } }); }
+addEventListener('load', encajar); addEventListener('resize', encajar); if (document.fonts) { document.fonts.ready.then(encajar); document.fonts.addEventListener('loadingdone', encajar); }
 // ---- aparecer al bajar ----
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .2 });
 const observar = () => document.querySelectorAll('.revela').forEach(x => io.observe(x));
