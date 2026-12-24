@@ -62,7 +62,13 @@ const CONFIG = {
   lluvia: { titulo: "Lluvia de Sobres", texto: "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, el día de la fiesta habrá un baúl para la lluvia de sobres." },
   confirmacion: { texto: "Me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
                   boton: "Confirmar", whatsapp: "",            // vista previa: sin número (se activa al pagar)
-                  mensaje: "¡Hola! Confirmo mi asistencia a los XV años de María Paula 💚" },
+                  mensaje: "¡Hola! Confirmo mi asistencia a los XV años de María Paula 💚",
+                  // formulario DENTRO de la invitación (la mamá: que las familias puedan poner los nombres de varios). Guarda en la hoja del equipo.
+                  formulario: { titulo: "Confirma tu Asistencia", nombre: "Nombre y apellido", asistira: "¿Asistirás?", si: "Sí, allí estaré", no: "No podré",
+                                quienes: "¿Vienes con tu familia?", ayuda: "Agrega el nombre de cada persona que asiste contigo.", agregar: "+ Agregar persona", quien: "Nombre y apellido",
+                                enviar: "Enviar confirmación", gracias: "¡Gracias!", graciasSi: "Tu confirmación quedó registrada. ¡Te espero!", graciasNo: "Gracias por avisarme. Tu respuesta quedó registrada." },
+                  envio: { url: "https://docs.google.com/forms/d/e/1FAIpQLScrgiHc0RcWSmZGHRI0Xo-bM4Bh-WQQtlSNjC295M2FNLA66g/formResponse",
+                           nombre: "entry.1232520511", asiste: "entry.1566639433", cuantos: "entry.2037338092", quienes: "entry.1176476446", si: "Sí, allí estaré", no: "No podré asistir" } },
   despedida: { frase: "Gracias por ser parte de mi cuento", cierre: "Te Espero" },
   musica: "recursos/musica.mp3",                 // «Ma Belle Evangeline» en inglés (la mamá, 1-dic)
   sobre: { imagen: "recursos/sobre-cerrado.webp?v=11", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir" },   // entrada EN CÓDIGO con piezas de Gemini (centro de mando 2-dic 16:10): moño que se desata, sello que brilla, solapa que gira, luz dorada que llena la pantalla; tiempos del video de Paola (~6,8 s), sobre el pantano encantado
@@ -247,6 +253,34 @@ body #desliza.fuera { opacity: 0; visibility: hidden; transition-delay: 0s; }
 #aviso { position: fixed; left: 50%; bottom: 88px; translate: -50% 0; z-index: 120; padding: .8em 1.4em; border-radius: 99px; background: rgba(20, 60, 45, .94); color: #fdf6e2;
   font-family: "Cormorant", serif; font-weight: 600; font-size: 17px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; }
 #aviso.ver { opacity: 1; }
+/* ventana de confirmación */
+body.con-ventana { overflow: hidden; }
+#ventana-confirma { position: fixed; inset: 0; z-index: 104; display: none; overflow-y: auto; background: rgba(4, 22, 15, .78); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+#ventana-confirma.abierta { display: block; }
+#ventana-confirma .caja { position: relative; width: min(92vw, 400px); margin: 8vh auto 14vh; padding: 34px 22px 28px; border-radius: 22px; background: linear-gradient(180deg, #235642, #10301f); border: 1.5px solid #e2bd6a; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); color: #fdf6e2; font-family: "Cormorant", serif; font-weight: 600; }
+#ventana-confirma h2 { font: 400 36px/1.25 "Great Vibes", cursive; color: #fbe7a6; text-align: center; padding: 0 14px; }
+#ventana-confirma .cerrar { position: absolute; top: 6px; right: 10px; width: 44px; height: 44px; border: 0; background: none; color: #fbe7a6; font: 30px/1 Georgia, serif; cursor: pointer; }
+#ventana-confirma label, #ventana-confirma .etq { display: block; margin-top: 20px; font: 600 14px/1.3 "Cinzel", serif; letter-spacing: .08em; text-transform: uppercase; color: #f6dfa4; }
+#ventana-confirma input[type=text] { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid #e2bd6a; background: #fffaf0; color: #1d4636; font: 600 18px/1.2 "Cormorant", serif; letter-spacing: 0; text-transform: none; box-sizing: border-box; -webkit-user-select: text; user-select: text; }
+#ventana-confirma input.falta { box-shadow: 0 0 0 3px #ffb4a8; }
+#ventana-confirma .dos { display: flex; gap: 10px; margin-top: 8px; }
+#ventana-confirma .op { flex: 1; margin: 0; position: relative; }
+#ventana-confirma .op input { position: absolute; opacity: 0; }
+#ventana-confirma .op span { display: block; padding: 13px 6px; border-radius: 12px; border: 1px solid rgba(226, 189, 106, .75); text-align: center; font: 600 18px/1.2 "Cormorant", serif; letter-spacing: 0; text-transform: none; color: #fdf6e2; cursor: pointer; }
+#ventana-confirma .op input:checked + span { background: linear-gradient(180deg, #fbe7a6, #d9ae54); color: #1d4636; border-color: transparent; }
+#ventana-confirma .op input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+#ventana-confirma .ayuda { margin-top: 4px; font-size: 17px; line-height: 1.3; }
+#ventana-confirma .persona { position: relative; }
+#ventana-confirma .persona input { padding-right: 48px; }
+#ventana-confirma .persona button { position: absolute; right: 0; top: 0; width: 46px; height: 100%; border: 0; background: none; color: #1d4636; font: 24px/1 Georgia, serif; cursor: pointer; }
+#ventana-confirma .agregar { display: block; width: 100%; margin-top: 10px; padding: 12px; border: 1px dashed #e2bd6a; border-radius: 12px; background: none; color: #fbe7a6; font: 600 18px/1.2 "Cormorant", serif; cursor: pointer; }
+#ventana-confirma .enviar { display: block; width: 100%; margin-top: 26px; padding: 16px 8px; border: 0; border-radius: 99px; background: linear-gradient(180deg, #fbe7a6 0%, #e8c068 38%, #c9952f 70%, #e9c46c 100%); color: #1d4636; font: 600 15px/1 "Cinzel", serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+#ventana-confirma .gracias { display: none; text-align: center; padding: 22px 0 6px; }
+#ventana-confirma .gracias b { display: block; font: 400 42px/1.25 "Great Vibes", cursive; color: #fbe7a6; }
+#ventana-confirma .gracias p { margin-top: 8px; font-size: 20px; line-height: 1.3; }
+#ventana-confirma form.enviado > :not(.gracias):not(.cerrar) { display: none; }
+#ventana-confirma form.enviado .gracias { display: block; }
+#ventana-confirma [hidden] { display: none; }
 footer { padding: 26px 16px 90px; text-align: center; font-size: 15px; color: rgba(240, 248, 240, .8); }
 footer a { color: #ecc96f; text-decoration: none; }
 #marca-agua { position: fixed; inset: 0; z-index: 110; pointer-events: none; background: var(--marca) 0 0 / 260px 200px repeat; }
@@ -375,6 +409,26 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   <svg class="icono-play" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
 </button>
 <audio id="musica" loop preload="auto"></audio>
+<div id="ventana-confirma" role="dialog" aria-modal="true" aria-labelledby="vf-titulo">
+  <form class="caja" id="vf-form" novalidate>
+    <button type="button" class="cerrar" id="vf-cerrar" aria-label="Cerrar">×</button>
+    <h2 id="vf-titulo" data-t="titulo"></h2>
+    <label><span data-t="nombre"></span><input type="text" name="nombre" autocomplete="name" maxlength="80"></label>
+    <p class="etq" data-t="asistira"></p>
+    <div class="dos">
+      <label class="op"><input type="radio" name="asiste" value="si" checked><span data-t="si"></span></label>
+      <label class="op"><input type="radio" name="asiste" value="no"><span data-t="no"></span></label>
+    </div>
+    <div id="vf-quienes">
+      <p class="etq" data-t="quienes"></p>
+      <p class="ayuda" data-t="ayuda"></p>
+      <div class="lista"></div>
+      <button type="button" class="agregar" data-t="agregar"></button>
+    </div>
+    <button type="submit" class="enviar" data-t="enviar"></button>
+    <div class="gracias" role="status"><b data-t="gracias"></b><p id="vf-gracias"></p></div>
+  </form>
+</div>
 <div id="aviso"></div>
 
 <script>
@@ -399,6 +453,43 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   const mostrarAviso = e => { e.preventDefault(); aviso.classList.add('ver'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ver'), 2200); };
   const boton = $('confirmacion-boton');
   if (C.confirmacion.whatsapp && !C.muestra.activa) boton.href = 'https://wa.me/' + C.confirmacion.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.confirmacion.mensaje);
+  else if (C.confirmacion.envio && !C.muestra.activa) {
+    /* formulario dentro de la invitación → hoja de confirmaciones */
+    const FT = C.confirmacion.formulario, EN = C.confirmacion.envio, vf = $('ventana-confirma'), fm = $('vf-form'), bq = $('vf-quienes'), lista = bq.querySelector('.lista'), MAX = 11;
+    const decir = t => { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ver'), 2600); };
+    vf.querySelectorAll('[data-t]').forEach(x => x.textContent = FT[x.dataset.t] || '');
+    boton.removeAttribute('href'); boton.removeAttribute('target'); boton.setAttribute('role', 'button'); boton.tabIndex = 0;
+    const cerrar = () => { vf.classList.remove('abierta'); document.body.classList.remove('con-ventana'); };
+    const abrir = e => { e.preventDefault(); if (fm.classList.contains('enviado')) { fm.reset(); lista.textContent = ''; bq.hidden = false; masBoton.hidden = false; fm.classList.remove('enviado'); } vf.classList.add('abierta'); document.body.classList.add('con-ventana'); };
+    const masBoton = bq.querySelector('.agregar');
+    masBoton.addEventListener('click', () => {
+      const fila = document.createElement('div'), i = document.createElement('input'), x = document.createElement('button');
+      fila.className = 'persona'; i.type = 'text'; i.maxLength = 60; i.autocomplete = 'off'; i.placeholder = FT.quien; i.setAttribute('aria-label', FT.quien + ' de quien te acompaña');
+      i.addEventListener('input', () => i.classList.remove('falta'));
+      x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Quitar persona'); x.addEventListener('click', () => { fila.remove(); masBoton.hidden = false; });
+      fila.append(i, x); lista.appendChild(fila); i.focus(); masBoton.hidden = lista.children.length >= MAX;
+    });
+    fm.querySelectorAll('input[name=asiste]').forEach(x => x.addEventListener('change', () => { bq.hidden = fm.asiste.value !== 'si'; }));
+    boton.addEventListener('click', abrir); boton.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') abrir(e); });
+    $('vf-cerrar').addEventListener('click', cerrar); vf.addEventListener('click', e => { if (e.target === vf) cerrar(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+    fm.nombre.addEventListener('input', () => fm.nombre.classList.remove('falta'));
+    let enviando = false;
+    fm.addEventListener('submit', e => {
+      e.preventDefault(); if (enviando) return;
+      const nombre = fm.nombre.value.trim(), va = fm.asiste.value === 'si';
+      if (!nombre) { fm.nombre.classList.add('falta'); fm.nombre.focus(); decir('Escribe tu nombre'); return; }
+      const campos = va ? [...lista.querySelectorAll('input')] : [], vacio = campos.find(i => !i.value.trim());
+      if (vacio) { vacio.classList.add('falta'); vacio.focus(); decir('Escribe el nombre o quítalo con la ×'); return; }
+      const todos = [nombre, ...campos.map(i => i.value.trim())], datos = new URLSearchParams();
+      datos.append(EN.nombre, nombre); datos.append(EN.asiste, va ? EN.si : EN.no); datos.append(EN.cuantos, va ? todos.length : '0');
+      if (va) datos.append(EN.quienes, todos.join(', '));
+      enviando = true;
+      fetch(EN.url, { method: 'POST', mode: 'no-cors', body: datos })
+        .then(() => { $('vf-gracias').textContent = va ? FT.graciasSi : FT.graciasNo; fm.classList.add('enviado'); vf.scrollTop = 0; }, () => decir('No se pudo enviar. Revisa tu internet'))
+        .finally(() => { enviando = false; });
+    });
+  }
   else { boton.removeAttribute('href'); boton.addEventListener('click', mostrarAviso); }
 
   /* marca de agua (antes del pago); ?sinmarca solo la quita para revisar */
