@@ -74,7 +74,11 @@ const CONFIG = {
     opciones: ["Sí, asistiré", "Lamentablemente no podré", "Les confirmo más adelante"],
     campoMensaje: "Un mensaje para los novios",
     boton: "Enviar",
-    gracias: "¡Gracias por confirmar!"
+    gracias: "¡Gracias por confirmar!",
+    error: "No se pudo enviar. Inténtalo otra vez, por favor.",
+    // cada confirmación se anota sola en la hoja de los novios
+    hoja: { url: "https://docs.google.com/forms/d/e/1FAIpQLSerjIMgrC_BZyfQOeDO-kDSvWgDHHiMkw1zeNdPadksADDOXQ/formResponse",
+            nombre: "entry.1232520511", asistencia: "entry.1566639433", mensaje: "entry.1176476446" }
   },
   despedida: { titulo: "¡Esperamos verte ahí!", foto: "recursos/despedida.jpg" },
   musica: "recursos/musica.mp3",
@@ -356,7 +360,13 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
   $('formulario').addEventListener('submit', e => {
     e.preventDefault();
     if (MU.activa) { avisar(); return; }                         // en la muestra no se guarda nada
-    $('formulario').style.display = 'none'; $('gracias').style.display = 'block';
+    const H = CONFIG.confirmacion.hoja, d = new URLSearchParams(), btn = $('confirmacion-boton');
+    if (btn.disabled) return; btn.disabled = true;               // un toque = una respuesta
+    d.append(H.nombre, $('f-nombre').value.trim()); d.append(H.asistencia, document.querySelector('input[name=asistencia]:checked').value);
+    d.append(H.mensaje, $('f-mensaje').value.trim());
+    fetch(H.url, { method: 'POST', mode: 'no-cors', body: d, keepalive: true })
+      .then(() => { $('formulario').style.display = 'none'; $('gracias').style.display = 'block'; })
+      .catch(() => { btn.disabled = false; aviso.textContent = CONFIG.confirmacion.error; avisar(); });
   });
 })();
 </script>
