@@ -1,4 +1,4 @@
-# Publica eleganciadeamor.com en Cloudflare Pages en cada push a main (2-dic-2026).
+# Publica invitacionesdeamor.com (y eleganciadeamor.com, que redirige) en Cloudflare Pages en cada push a main (2-dic-2026).
 # Motivo: GitHub Pages solo acepta 1 GB y el sitio pasó de 1,8 GB. Cloudflare no tiene límite de peso total
 # (solo 25 MB por archivo y 20.000 archivos en el plan gratis).
 # Sube la página ya armada (no usa los "builds" de Cloudflare, que en el plan gratis son 500 al mes).
@@ -33,6 +33,15 @@ jobs:
           cat > ../sitio/_routes.json <<'JSON'
           {"version": 1, "include": ["/*.mp4", "/*.m4v", "/*.mov", "/*.webm", "/*.mp3", "/*.m4a", "/*.aac", "/*.ogg", "/*.wav"], "exclude": []}
           JSON
+
+      # 25-dic-2026 (Jay): todo sale de invitacionesdeamor.com. eleganciadeamor.com redirige ahí (regla en Cloudflare),
+      # así que ninguna página publicada debe decir el dominio viejo (vista previa de WhatsApp/Facebook, canonical, botones).
+      # Solo cambia la copia que se publica; crm., tareas. y produccion. no se tocan.
+      - name: Poner el dominio nuevo en las páginas
+        run: |
+          grep -rlIZ --include='*.html' --include='*.js' --include='*.css' --include='*.xml' --include='*.txt' --include='*.json' \
+            -E 'https?://(www\.)?eleganciadeamor\.com' ../sitio | xargs -0 -r sed -i -E 's#https?://(www\.)?eleganciadeamor\.com#https://invitacionesdeamor.com#g'
+          echo "Quedan con el dominio viejo: $(grep -rlI 'https://eleganciadeamor\.com' ../sitio | wc -l)"
 
       - uses: actions/setup-node@v4
         with:
