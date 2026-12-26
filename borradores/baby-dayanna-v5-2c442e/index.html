@@ -179,7 +179,7 @@ body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callo
     if (C.muestra.activa || !C.confirmacion.whatsapp) return avisar(C.muestra.aviso);
     location.href = 'https://wa.me/' + C.confirmacion.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.confirmacion.mensaje + '\nNombre: ' + nombre + '\nPersonas: ' + n); });
   /* marca de agua antes del pago (también va grabada en el video del sobre) */
-  if (C.muestra.activa) {
+  if (C.muestra.activa && !/[?&]sinmarca/.test(location.search)) {
     document.body.classList.add('muestra');
     const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><g transform='rotate(-28 180 130)'><text x='180' y='135' text-anchor='middle' textLength='310' font-family='Georgia,serif' font-size='15' font-weight='700' fill='rgba(255,255,255,.62)' stroke='rgba(60,40,20,.45)' stroke-width='.6'>" + C.muestra.texto + "</text></g></svg>";
     const m = document.createElement('div'); m.id = 'marca-agua'; m.setAttribute('aria-hidden', 'true'); m.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.appendChild(m);
