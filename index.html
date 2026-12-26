@@ -394,6 +394,7 @@ $('v-n').textContent=n;$('v-t').textContent=sobre?'Tócalo para abrirlo y mira l
 const w=$('v-w');w.dataset.wa=sobre?`Hola Vale 💕 Me gustó el sobre «${n}» (${T[t]})`:`Hola Vale 💕 Me gustó el diseño ${n} (${T[t]})`;w.href=url(w.dataset.wa);
 document.documentElement.style.overflow='hidden';visor.showModal();try{history.pushState({visor:1},'')}catch(e){}window.fbq&&fbq('track','ViewContent',{content_name:n})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-d],[data-s]');if(!b)return;const s=b.dataset.s;abrir(...(s?S:D).find(d=>d[0]===(s||b.dataset.d)),!!s)});
+{const v=new URLSearchParams(location.search).get('ver'),d=D.find(x=>x[0]===v);if(d)abrir(...d,false)} // enlaces de Pinterest y redes: ?ver=xv-cristal-azul abre esa invitación
 let volviendo=false; // al cerrar con la × el aviso de «atrás» llega un instante después: no debe cerrar otra que ya se abrió
 const limpiar=()=>{marco.replaceChildren();document.documentElement.style.overflow=''},cerrar=()=>{limpiar();visor.close();if(history.state?.visor&&!volviendo){volviendo=true;history.back()}};
 visor.addEventListener('cancel',e=>{e.preventDefault();cerrar()});
