@@ -81,13 +81,17 @@ main { width: min(100vw, 480px); margin: 0 auto; container-type: inline-size; ov
 #reloj span { font-family: "Cinzel", serif; font-size: 3.2cqw; letter-spacing: .1em; text-transform: uppercase; }
 
 /* marco rojo: dentro del arco */
-#m { top: 49cqw; width: 48cqw; }
+#m { top: 47.5cqw; width: 48cqw; }
 #m .t { font-size: 9cqw; white-space: nowrap; }
 #m .lugar { font-size: 4.8cqw; margin-top: 1cqw; }
 #m .d { font-size: 4.2cqw; line-height: 1.25; }
 #m .sep { width: 20cqw; height: 1px; background: #e8c46a; margin: 3cqw auto 1.6cqw; }
-#m .t2 { font-size: 8.4cqw; line-height: 1.05; }
+#m .t2 { font-size: 7.6cqw; line-height: 1.05; }
 .boton { display: inline-block; margin-top: 3cqw; padding: 2.8cqw 6cqw; border-radius: 99px; border: 0; cursor: pointer; text-decoration: none; white-space: nowrap; font-family: "Cinzel", serif; font-weight: 600; font-size: 3.8cqw; letter-spacing: .1em; text-transform: uppercase; color: #4a0614; background: linear-gradient(180deg, #fff1b3, #f2c24b 50%, #c9891a); box-shadow: 0 .6cqw 1.8cqw rgba(0, 0, 0, .45); }
+
+.boton.chico { font-size: 3.2cqw; padding: 1.8cqw 4cqw; margin-top: 1.6cqw; }
+#m .sep { margin: 2cqw auto .6cqw; }
+#m #confirmacion-boton { margin-top: 1.6cqw; }
 
 /* pergamino */
 #t { top: 41cqw; width: 60cqw; color: #4a1a12; }
@@ -169,6 +173,7 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
       <p class="d" data-campo="direccion"></p>
       <p class="d"><span data-campo="fechaLarga"></span><br><span data-campo="hora"></span></p>
       <p class="d">Santa Misa:<br><span data-campo="misa"></span></p>
+      <a class="boton chico" id="mapa-boton" href="https://www.google.com/maps" target="_blank" rel="noopener">Ver ubicación</a>
       <div class="sep"></div>
       <div class="t2 script oro">Confirma tu<br>asistencia</div>
       <p class="d">¡El tiempo se acaba y no querrás perdértelo!</p>
