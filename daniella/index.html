@@ -53,10 +53,12 @@ const CONFIG = {
   sesion: { titulo: "Mi sesión de XV" },
   confirmacion: { titulo: "Confirma tu Asistencia", texto: "Me encantaría compartir esta noche mágica contigo. Escribe tu respuesta y la lechuza me la traerá.",
                   validez: "Invitación válida para\nlas personas indicadas",   // Farrah eligió esta opción (24-dic)
-                  boton: "Confirmar", whatsapp: "50762320840",   // no lo pidió: eligió lista
-                  // Farrah eligió LISTA (23-dic). Al entregar la final: formulario de Google de Daniella, igual que en xv-yideika
-                  // envio: { url: "https://docs.google.com/forms/d/e/…/formResponse", nombre: "entry.…", asiste: "entry.…", personas: "entry.…", telefono: "entry.…", mensaje: "entry.…" }
-                  envio: null,
+                  boton: "Confirmar", whatsapp: "50762320840",   // WhatsApp de Farrah: ahí llega cada confirmación (26-dic)
+                  // copia en su lista (formulario de Google de la cuenta del equipo)
+                  envio: { url: "https://docs.google.com/forms/d/e/1FAIpQLSfBJyLS_GmpdeCeMWJq9YTp83NYiUkHHASbJp33jjTahz-QdA/formResponse",
+                           nombre: "entry.1232520511", asiste: "entry.1566639433", personas: "entry.2037338092", telefono: "entry.1176476446", mensaje: "entry.1106170246",
+                           si: "Sí, allí estaré", no: "No podré asistir" },
+                  aviso: "Ahora toca «Enviar» en WhatsApp.", botonWa: "Abrir WhatsApp",
                   gracias: "¡Gracias por confirmar!" },
   despedida: { frase: "Gracias por ser parte de mi magia" },
   musica: "recursos/musica.mp3",
@@ -207,6 +209,9 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
 .formulario .gracias p { margin-top: 2cqw; font: 600 4.4cqw/1.4 'Cormorant', Georgia, serif; color: #2a1d10; }
 .formulario.enviado > :not(.gracias) { display: none; }
 .formulario.enviado .gracias { display: block; }
+.formulario .gracias p { white-space: pre-line; }
+.formulario .gracias a { display: inline-flex; justify-content: center; margin-top: 5cqw; }
+.formulario .gracias a[hidden] { display: none; }
 body.muestra .formulario input, body.muestra .formulario textarea { -webkit-user-select: text; user-select: text; }
 .pc { font-size: 6cqw; }
 body { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
@@ -333,7 +338,7 @@ body { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
         <label>Teléfono<input type="tel" name="telefono" autocomplete="tel"></label></div>
         <label>Mensaje para Daniella<textarea name="mensaje" rows="2"></textarea></label>
         <button type="submit" class="boton enviar" id="confirmar"><span></span></button>
-        <div class="gracias"><b></b><p></p></div>
+        <div class="gracias"><b></b><p></p><a class="boton" id="wa-confirma" target="_blank" rel="noopener" hidden></a></div>
       </form></div>
   </section>
 
@@ -426,8 +431,20 @@ $('form-confirma').addEventListener('submit', e => {
   if (!nom.value.trim() || !d.get('asiste')) { aviso('Falta tu nombre o tu respuesta'); return; }
   const E = C.confirmacion.envio, listo = ok => { f.querySelector('.gracias b').textContent = ok ? C.confirmacion.gracias : 'Así se verá tu confirmación'; f.querySelector('.gracias p').textContent = ok ? '' : C.muestra.aviso; f.classList.add('enviado'); };
   if (prueba || !E) { listo(false); return; }
-  const q = new URLSearchParams(); ['nombre', 'asiste', 'personas', 'telefono', 'mensaje'].forEach(k => q.append(E[k], d.get(k) || ''));
-  fetch(E.url, { method: 'POST', mode: 'no-cors', body: q, keepalive: true }).then(() => listo(true), () => aviso('No se pudo enviar. Inténtalo otra vez.'));
+  const va = d.get('asiste') === 'Sí', tel = (d.get('telefono') || '').trim(), men = (d.get('mensaje') || '').trim();
+  const q = new URLSearchParams();
+  q.append(E.nombre, nom.value.trim()); q.append(E.asiste, va ? E.si : E.no); q.append(E.personas, va ? d.get('personas') : 0); q.append(E.telefono, tel); q.append(E.mensaje, men);
+  // copia en la lista y aviso al WhatsApp de la mamá
+  const copia = fetch(E.url, { method: 'POST', mode: 'no-cors', body: q, keepalive: true });
+  const wa = (C.confirmacion.whatsapp || '').replace(/\D/g, '');
+  if (!wa) { copia.then(() => listo(true), () => aviso('No se pudo enviar. Inténtalo otra vez.')); return; }
+  copia.catch(() => {});
+  const texto = '¡Hola! ' + (va ? 'Confirmo mi asistencia a los XV años de ' + C.nombre + ' ✨' : 'No podré asistir a los XV años de ' + C.nombre + '.')
+    + '\nNombre: ' + nom.value.trim() + (va ? '\nPersonas: ' + d.get('personas') : '') + (men ? '\nMensaje: ' + men : '');
+  const url = 'https://api.whatsapp.com/send?phone=' + wa + '&text=' + encodeURIComponent(texto);
+  const a = $('wa-confirma'); a.href = url; a.textContent = C.confirmacion.botonWa; a.hidden = false;
+  listo(true); f.querySelector('.gracias p').textContent = C.confirmacion.aviso;
+  location.href = url;
 });
 // ---- modo prueba: marca de agua desde el sobre y protección ----
 if (C.muestra.activa && !location.search.includes('sinmarca')) {
