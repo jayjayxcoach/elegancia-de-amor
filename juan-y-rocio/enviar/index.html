@@ -46,6 +46,28 @@ h1 { font-size: 19px; line-height: 1.25; font-weight: 700; }
 <p id="vacio">No hay ninguna familia con ese nombre.</p>
 
 <script>
+/* 25-dic: mudanza a invitacionesdeamor.com. Las marcas de «Enviada» viven en el teléfono y en cada dominio:
+   si se abre por el dominio de antes, se llevan al nuevo una sola vez y la página sigue allá. */
+(() => {
+  const CLAVES = ['rocio-enviadas'], HECHO = 'rocio-mudanza', viejo = 'elegancia' + 'deamor.com', nuevo = 'https://invitaciones' + 'deamor.com';
+  try {
+    if (location.hostname.replace(/^www\./, '') === viejo) {
+      const d = {}; CLAVES.forEach(k => { const v = localStorage.getItem(k); if (v !== null) d[k] = v; });
+      location.replace(nuevo + location.pathname + location.search + '#mudanza=' + encodeURIComponent(JSON.stringify(d)));
+      return;
+    }
+    if (!location.hash.startsWith('#mudanza=')) return;
+    const d = JSON.parse(decodeURIComponent(location.hash.slice(9)));
+    history.replaceState(null, '', location.pathname + location.search);
+    if (localStorage.getItem(HECHO) || !Object.keys(d).length) return;
+    const antes = JSON.parse(d[CLAVES[0]] || '{}'), aqui = JSON.parse(localStorage.getItem(CLAVES[0]) || '{}');
+    localStorage.setItem(CLAVES[0], JSON.stringify(Object.assign({}, antes, aqui)));
+    CLAVES.slice(1).forEach(k => { if (typeof d[k] === 'string' && localStorage.getItem(k) === null) localStorage.setItem(k, d[k]); });
+    localStorage.setItem(HECHO, '1');
+  } catch (e) {}
+})();
+</script>
+<script>
 (async () => {
   const $ = id => document.getElementById(id);
   /* los datos viven en un solo lugar: el CONFIG de la invitación (../index.html). Aquí solo se leen. */
