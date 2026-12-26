@@ -9,13 +9,13 @@
 <meta property="og:site_name" content="Invitaciones de Amor">
 <meta property="og:title" content="Baby Shower · Eithan Mateo ⭐">
 <meta property="og:description" content="Sábado 20 de febrero de 2027. Toca el sello para abrir el cuento ✨">
-<meta property="og:image" content="https://eleganciadeamor.com/borradores/baby-dayanna-v5-2c442e/recursos/vista-previa.jpg">
+<meta property="og:image" content="https://invitacionesdeamor.com/borradores/baby-dayanna-v5-2c442e/recursos/vista-previa.jpg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Sobre de cuero con sello dorado en la sabana al atardecer">
-<meta property="og:url" content="https://eleganciadeamor.com/borradores/baby-dayanna-v5-2c442e/">
+<meta property="og:url" content="https://invitacionesdeamor.com/borradores/baby-dayanna-v5-2c442e/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://eleganciadeamor.com/borradores/baby-dayanna-v5-2c442e/recursos/vista-previa.jpg">
+<meta name="twitter:image" content="https://invitacionesdeamor.com/borradores/baby-dayanna-v5-2c442e/recursos/vista-previa.jpg">
 <link rel="icon" href="recursos/vista-previa.jpg">
 <link rel="preload" as="image" href="recursos/sobre.webp" fetchpriority="high">
 <script>
@@ -120,7 +120,7 @@ main { width: var(--w); margin: 0 auto; }
 #musica-boton.ver { display: block; } #musica-boton.pausado { opacity: .65; }
 #aviso { position: fixed; left: 50%; bottom: 80px; translate: -50% 0; z-index: 120; padding: .8em 1.4em; border-radius: 99px; background: var(--crema); color: var(--tinta); font-size: 16px; box-shadow: 0 6px 20px rgba(20, 10, 4, .4); opacity: 0; pointer-events: none; transition: opacity .3s; white-space: nowrap; } #aviso.ver { opacity: 1; }
 footer { padding: 24px 16px 40px; text-align: center; font-size: 15px; line-height: 1.6; color: #e9dcef; background: #302c18; } footer a { color: #ffd98a; text-decoration: none; }
-#marca-agua { position: fixed; inset: 0; z-index: 110; pointer-events: none; background: var(--marca) 0 0 / 360px 260px repeat; }
+#marca-agua { position: fixed; inset: 0; z-index: 110; pointer-events: none; background: var(--marca) 0 0 / 360px 260px repeat; transition: opacity .45s ease; } body:has(#sobre.video:not(.fuera)) #marca-agua { opacity: 0; } /* el video del sobre ya lleva su propia marca */
 body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } body.muestra input { -webkit-user-select: text; user-select: text; } body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: none; }
 @media print { body.muestra > * { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .brillo, #sobre .sello, .hoy::before { animation: none !important; } .revela { transition: none; } }
@@ -179,7 +179,7 @@ body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callo
     if (C.muestra.activa || !C.confirmacion.whatsapp) return avisar(C.muestra.aviso);
     location.href = 'https://wa.me/' + C.confirmacion.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.confirmacion.mensaje + '\nNombre: ' + nombre + '\nPersonas: ' + n); });
   /* marca de agua antes del pago (también va grabada en el video del sobre) */
-  if (C.muestra.activa && !/[?&]sinmarca/.test(location.search)) {
+  if (C.muestra.activa) {
     document.body.classList.add('muestra');
     const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='260'><g transform='rotate(-28 180 130)'><text x='180' y='135' text-anchor='middle' textLength='310' font-family='Georgia,serif' font-size='15' font-weight='700' fill='rgba(255,255,255,.62)' stroke='rgba(60,40,20,.45)' stroke-width='.6'>" + C.muestra.texto + "</text></g></svg>";
     const m = document.createElement('div'); m.id = 'marca-agua'; m.setAttribute('aria-hidden', 'true'); m.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.appendChild(m);
