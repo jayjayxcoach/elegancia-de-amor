@@ -61,6 +61,7 @@ const CONFIG = {
   vestimenta: { estilo: "", nota: "Los colores verde, dorado y marfil están reservados para la quinceañera" },   // no dijo el código ("" = no aparece)
   lluvia: { titulo: "Lluvia de Sobres", texto: "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, el día de la fiesta habrá un baúl para la lluvia de sobres." },
   confirmacion: { texto: "Me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
+                  plazo: "Por favor confirmar asistencia antes del 20 de enero",   // la mamá, 26-dic (20 ene 2027)
                   boton: "Confirmar", whatsapp: "",            // vista previa: sin número (se activa al pagar)
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de María Paula 💚",
                   // formulario DENTRO de la invitación (la mamá: que las familias puedan poner los nombres de varios). Guarda en la hoja del equipo.
@@ -176,6 +177,7 @@ body.cerrado { overflow: hidden; height: 100svh; }
 #confirma { width: 82cqw; }
 #confirma .titulo { font-size: 13cqw; line-height: 1.05; }
 #confirma .dato { font-size: 5.2cqw; }
+#confirma .plazo { font-size: 5.2cqw; font-weight: 600; line-height: 1.3; margin-top: 1.6cqw; }
 /* cierre */
 #cierre { width: 90cqw; }
 #cierre .frase { font-size: 5.6cqw; font-style: italic; font-weight: 500; margin-bottom: 1cqw; }
@@ -300,8 +302,8 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
 #fiesta { top: 1115.28cqw; }
 #vestimenta { top: 1287.78cqw; }
 #lluvia { top: 1348.24cqw; }
-#confirma { top: 1579.07cqw; }
-#cierre { top: 1658.06cqw; }
+#confirma { top: 1569cqw; }
+#cierre { top: 1664cqw; }
 
 </style>
 <style>#marca,#marca-agua,#lib-marca,.marca-agua{display:none!important}</style>
@@ -390,6 +392,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   <div class="capa recuadro noche revela" id="confirma">
     <div class="titulo script oro sombra-oro-noche">Confirma tu Asistencia</div>
     <p class="dato oscuro" data-sub="confirmacion.texto"></p>
+    <p class="plazo oscuro" data-sub="confirmacion.plazo"></p>
     <a class="boton" id="confirmacion-boton" target="_blank" rel="noopener" data-sub="confirmacion.boton"></a>
   </div>
 
