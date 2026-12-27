@@ -91,13 +91,13 @@ const CONFIG = {
   // ---------- Padres y padrinos ----------
   padres: {
     titulo: "Con todo nuestro amor",
-    nombres: ["Ángela María Parra Giraldo|mamá", "Yolanda Giraldo|abuela", "Ramiro Parra|abuelo", "Diego Mauricio Parra Giraldo|tío"]   // "Nombre|parentesco"
+    nombres: ["Ángela María Parra Giraldo|mamá", "Yolanda Giraldo|abuela", "Ramiro Parra|abuelo", "Diego Mauricio Parra Giraldo|tío", "Juan Manuel Parra Parra|primo"]   // "Nombre|parentesco"
   },
   padrinos: {
     titulo: "y de mis padrinos",
     nombres: []       // [] = no aparece
   },
-  invitacion: "te invitan a celebrar los XV años de María Fernanda",
+  invitacion: "te invitamos a celebrar los XV años de María Fernanda",
   invitacionFamilia: "invitan {a} a celebrar los XV años de María Fernanda",
   // ---------- Invitación por familia (por_familia.py) ----------
   // Cada familia recibe SU enlace: …/?f=<código>. Sin ?f= sale "invitado".
@@ -843,7 +843,10 @@ body.con-ventana { overflow: hidden; }
 #portada .portada-img { -webkit-mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, .8) 62%, rgba(0, 0, 0, .45) 78%, rgba(0, 0, 0, .15) 90%, transparent 100%); mask-image: linear-gradient(#000 48%, rgba(0, 0, 0, .8) 62%, rgba(0, 0, 0, .45) 78%, rgba(0, 0, 0, .15) 90%, transparent 100%); }
 #portada .funde { height: 58%; background: linear-gradient(rgba(58, 9, 19, 0) 0%, rgba(58, 9, 19, .22) 35%, rgba(58, 9, 19, .55) 65%, rgba(58, 9, 19, .62) 85%, rgba(58, 9, 19, .3) 100%); }
 </style>
-<style>#marca,#marca-agua,#lib-marca,.marca-agua{display:none!important}</style>
+<style>#marca,#marca-agua,#lib-marca,.marca-agua{display:none!important}/* 27-dic (Ángela): «Desliza» no se leía y una invitada esperó a que pasara sola → pastilla con borde dorado */
+#portada .baja { z-index: 6; bottom: 3cqw; padding: 2.6cqw 6cqw 2.4cqw; font-size: 4.6cqw; white-space: nowrap; color: #ffe9b8; text-shadow: none; background: rgba(58, 9, 20, .9); border: 1.5px solid #e8c784; border-radius: 99px; box-shadow: 0 0 14px rgba(255, 214, 130, .55), 0 4px 12px rgba(0, 0, 0, .45); }
+#portada .baja::after { width: 2.8cqw; height: 2.8cqw; margin-top: .8cqw; border-color: #ffe9b8; }
+</style>
 </head>
 
 <body class="bloqueado esperando">
