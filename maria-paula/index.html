@@ -160,6 +160,11 @@ const CONFIG = {
 @font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-600-r-caron.woff2) format("woff2"); font-weight: 600; unicode-range: U+0159; font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500-italica.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 :root { --w: min(55.81svh, 106vw); --verde: #1d4636; --crema: #fbf7ea; }
+/* celular (27-dic, la mamá): el navegador de WhatsApp deja menos alto y el dibujo se encogía con franjas a los lados; ahora llena siempre el ancho */
+@media (max-width: 600px) and (orientation: portrait) {
+  :root { --w: max(100vw, min(55.81svh, 106vw)); }
+  #sobre > div.sobre-caja { width: 100vw; flex: none; translate: 0 min(0px, calc((100svh - 177.78vw) / 2)); }   /* si sobra alto se recorta el cielo, no el sapito */
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: #10261e; overflow-x: clip; }
 body { font-family: "Cormorant", Georgia, serif; color: var(--verde); -webkit-font-smoothing: antialiased; }
@@ -198,7 +203,7 @@ body.cerrado { overflow: hidden; height: 100svh; }
 @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2cqw); } }
 #espejo .interior { position: absolute; left: 19.1%; top: 28.8%; width: 61.8%; height: 52.4%; border-radius: 50%; background: radial-gradient(ellipse at 50% 45%, rgba(253, 252, 244, .97) 55%, rgba(236, 244, 232, .96) 100%);
   display: flex; align-items: center; justify-content: center; }
-#espejo p { width: 72%; text-align: center; font-size: 3.15cqw; line-height: 1.28; font-style: italic; font-weight: 500; color: var(--verde); }
+#espejo p { width: 72%; text-align: center; font-size: 3.4cqw; line-height: 1.28; font-style: italic; font-weight: 500; color: var(--verde); }
 #espejo .erase { display: block; font-family: "Great Vibes", cursive; font-style: normal; font-size: 6.4cqw; line-height: 1.2; margin-bottom: .6cqw; padding-top: .2em; }
 #espejo .firma { display: block; margin-top: .6cqw; font-family: "Great Vibes", cursive; font-style: normal; font-size: 7cqw; line-height: 1.2; white-space: nowrap; padding-top: .2em; }
 
