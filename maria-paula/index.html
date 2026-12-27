@@ -142,8 +142,7 @@ const CONFIG = {
   porFamilia: { saludo: "con mucho cariño los invito a mis XV años", saludoUno: "con mucho cariño te invito a mis XV años", valida: "Válida para",
                 texto: "{nombre}, me encantaría compartir este sueño con ustedes. Ayúdenme confirmando su asistencia.",
                 textoUno: "{nombre}, me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
-                quienes: "¿Quién más viene contigo?", ayuda: "Agrega el nombre de cada persona que asiste. Tu invitación es válida para {cupos}, contándote a ti.",
-                lleno: "Ya completaste los cupos de tu invitación" },
+                quienes: "¿Quién más viene contigo?", ayuda: "Agrega el nombre de cada persona que asiste. Tu invitación es válida para {cupos}, contándote a ti." },
   despedida: { frase: "Gracias por ser parte de mi cuento", cierre: "Te Espero" },
   musica: "recursos/musica.mp3",                 // «Ma Belle Evangeline» en inglés (la mamá, 1-dic)
   sobre: { imagen: "recursos/sobre-cerrado.webp?v=11", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir" },   // entrada EN CÓDIGO con piezas de Gemini (centro de mando 2-dic 16:10): moño que se desata, sello que brilla, solapa que gira, luz dorada que llena la pantalla; tiempos del video de Paola (~6,8 s), sobre el pantano encantado
@@ -576,7 +575,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
       fila.className = 'persona'; i.type = 'text'; i.maxLength = 60; i.autocomplete = 'off'; i.placeholder = FT.quien; i.setAttribute('aria-label', FT.quien + ' de quien te acompaña');
       i.addEventListener('input', () => i.classList.remove('falta'));
       x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Quitar persona'); x.addEventListener('click', () => { fila.remove(); masBoton.hidden = false; });
-      fila.append(i, x); lista.appendChild(fila); i.focus(); masBoton.hidden = lista.children.length >= MAX; if (FAM && masBoton.hidden) decir(PF.lleno);
+      fila.append(i, x); lista.appendChild(fila); i.focus(); masBoton.hidden = lista.children.length >= MAX;
     });
     fm.querySelectorAll('input[name=asiste]').forEach(x => x.addEventListener('change', verQuienes));
     boton.addEventListener('click', abrir); boton.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') abrir(e); });
