@@ -653,6 +653,7 @@ body.esperando #petalos { display: none; }
 /* ===== Niralys: video del sobre ===== */
 #apertura .escena { aspect-ratio: 720 / 1280; width: max(100vw, 100svh * .5625); }
 @media (min-aspect-ratio: 3/4) { #apertura .escena { width: calc(100svh * .5625); } }
+@media (max-height: 700px) and (max-aspect-ratio: 3/4) { #portada .encabezado { translate: 0 -24px; } }   /* pantalla baja: el adorno no queda detrás de la frase */
 #apertura .video { inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 5; opacity: 0; }
 #apertura.con-video .video { opacity: 1; }
 #apertura.con-video.abriendo .escena { scale: 1; transition: opacity .5s ease; }
