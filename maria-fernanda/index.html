@@ -20,15 +20,15 @@
 <meta property="og:title" content="Mis XV Años · María Fernanda">
 <meta property="og:description" content="Están cordialmente invitados a mis XV años · Toca el sello para abrir su invitación ✨">
 <meta property="og:url" content="https://invitacionesdeamor.com/maria-fernanda/">
-<meta property="og:image" content="https://invitacionesdeamor.com/maria-fernanda/recursos/vista-previa.jpg?v=f1798397365">
-<meta property="og:image:secure_url" content="https://invitacionesdeamor.com/maria-fernanda/recursos/vista-previa.jpg?v=f1798397365">
+<meta property="og:image" content="https://invitacionesdeamor.com/maria-fernanda/recursos/vista-previa.jpg?v=f1798399000">
+<meta property="og:image:secure_url" content="https://invitacionesdeamor.com/maria-fernanda/recursos/vista-previa.jpg?v=f1798399000">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Sobre rojo vino con el nombre María Fernanda, sello dorado MF, mariposas doradas y rosas vino">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://invitacionesdeamor.com/maria-fernanda/recursos/vista-previa.jpg?v=f1798397365">
-<link rel="icon" href="recursos/vista-previa.jpg?v=f1798397365">
+<meta name="twitter:image" content="https://invitacionesdeamor.com/maria-fernanda/recursos/vista-previa.jpg?v=f1798399000">
+<link rel="icon" href="recursos/vista-previa.jpg?v=f1798399000">
 <!-- Lo primero que baja: las puertas (si cambias estas imágenes en el CONFIG, cambia también estas 3 líneas) -->
 <link rel="preload" href="recursos/apertura-marco.webp" as="image" fetchpriority="high">
 <link rel="preload" href="recursos/sello-mf.webp" as="image" fetchpriority="high">
@@ -101,22 +101,8 @@ const CONFIG = {
   invitacionFamilia: "invitan {a} a celebrar los XV años de María Fernanda",
   // ---------- Invitación por familia (por_familia.py) ----------
   // Cada familia recibe SU enlace: …/?f=<código>. Sin ?f= sale "invitado".
-  invitado: {"nombre": "Familia López", "cupos": 2},
-  familias: {
-      "lopez": {
-          "nombre": "Familia López",
-          "cupos": 2
-      },
-      "martinez": {
-          "nombre": "Familia Martínez",
-          "cupos": 4
-      },
-      "ramirez": {
-          "nombre": "Familia Ramírez",
-          "cupos": 5
-      }
-  },
-
+  invitado: null,                         // invitación GENERAL (la que pagó el 27-dic); las de cada familia son un adicional
+  familias: {},
 
   // ---------- Cuenta regresiva ----------
   cuentaRegresiva: {
@@ -176,24 +162,25 @@ const CONFIG = {
   // ---------- Confirmación (por WhatsApp) ----------
   confirmacion: {
     titulo: "Confirma tu asistencia",
-    texto: "Me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
+    texto: "Invitación válida para las personas indicadas. Me encantaría compartir este sueño contigo, ayúdame confirmando tu asistencia.",
     textoFamilia: "{familia}, me encantaría compartir este sueño con ustedes.\nSu invitación es válida para {cupos}.",
     limite: "Por favor confirma tu asistencia antes del 30 de enero",                             // "" = no aparece (falta que Keylin nos diga la fecha)
     boton: "Confirmar asistencia",
-    hoja: "",                               // URL /exec del puente a la hoja de Google (se pone en la final, al pagar)
+    hoja: "https://docs.google.com/forms/d/e/1FAIpQLScIFax9zfV9Kg6xDw2GuTXbkYZOTR43N8_55fP5t9WUkh3Ywg/formResponse",   // cada confirmación cae en la hoja de Ángela
+    campos: { nombre: "entry.1100856608", asiste: "entry.1706992348", acompanantes: "entry.1928205503", nombres_acompanantes: "entry.778407757", whatsapp: "entry.2051469339", mensaje: "entry.1547901905" },
     formulario: {                           // lo que vio y eligió Ángela (23-nov): sin restricción alimentaria
       titulo: "Confirma tu asistencia",
       nombre: "Tu nombre",
       asistira: "¿Asistirás?", si: "Sí, asistiré", no: "No podré",
       acompanantes: "¿Cuántos acompañantes llevas?",
       nombresAcomp: "Nombres de tus acompañantes",
-      whatsapp: "573042401331",
+      whatsapp: "Tu WhatsApp",
       mensaje: "Un mensaje para María Fernanda (opcional)",
       enviar: "Enviar confirmación",
       gracias: "¡Gracias por confirmar!",
       graciasTexto: "Tu respuesta ya le llegó a la familia de María Fernanda 💕"
     },
-    whatsapp: "",                           // MUESTRA: sin número. Ella pidió las confirmaciones en hoja de cálculo (se conecta en la final)
+    whatsapp: "",                           // las confirmaciones van a la hoja de arriba
     mensaje: ""
   },
 
@@ -1370,7 +1357,8 @@ body.con-ventana { overflow: hidden; }
       e.preventDefault();
       if (!fm.nombre.value.trim()) { fm.nombre.focus(); fm.nombre.classList.add('falta'); return; }
       if ((CONFIG.muestra || {}).activa || !co.hoja) { mostrarAviso(e); return; }   // muestra: se activa en la versión final
-      const datos = new URLSearchParams(new FormData(fm)); datos.append('fecha', new Date().toISOString());
+      const f = new FormData(fm), datos = new URLSearchParams(), no = f.get('asiste') === 'No';
+      Object.keys(co.campos).forEach(k => datos.append(co.campos[k], no && k === 'acompanantes' ? '0' : no && k === 'nombres_acompanantes' ? '' : f.get(k) || ''));
       fetch(co.hoja, { method: 'POST', mode: 'no-cors', body: datos }).catch(() => {});
       fm.classList.add('enviado');
     });
