@@ -70,6 +70,80 @@ const CONFIG = {
                                 enviar: "Enviar confirmación", gracias: "¡Gracias!", graciasSi: "Tu confirmación quedó registrada. ¡Te espero!", graciasNo: "Gracias por avisarme. Tu respuesta quedó registrada." },
                   envio: { url: "https://docs.google.com/forms/d/e/1FAIpQLScrgiHc0RcWSmZGHRI0Xo-bM4Bh-WQQtlSNjC295M2FNLA66g/formResponse",
                            nombre: "entry.1232520511", asiste: "entry.1566639433", cuantos: "entry.2037338092", quienes: "entry.1176476446", si: "Sí, allí estaré", no: "No podré asistir" } },
+  // ---------- Invitación por familia: cada invitado recibe SU enlace …/maria-paula/?f=<código> (sin ?f= todo sigue igual). Lista de la mamá, 26-dic; para agregar uno, copiar un renglón ----------
+  familiasPagadas: true,
+  familias: {
+    "abuelos-agustin-y-edith": { nombre: "Abuelos Agustin y Edith", cupos: 2 },
+    "ana-maria-sanchez": { nombre: "Ana María Sánchez", cupos: 1 },
+    "andrea-huertas": { nombre: "Andrea Huertas", cupos: 1 },
+    "daniela-munoz": { nombre: "Daniela Muñoz", cupos: 1 },
+    "daniela-romero": { nombre: "Daniela Romero", cupos: 1 },
+    "derly-figueroa": { nombre: "Derly Figueroa", cupos: 2 },
+    "familia-aldana-marroquin": { nombre: "Familia Aldana Marroquin", cupos: 2 },
+    "familia-aldana-moya": { nombre: "Familia Aldana Moya", cupos: 4 },
+    "familia-aldana-patino": { nombre: "Familia Aldana Patiño", cupos: 3 },
+    "familia-blanco-aldana": { nombre: "Familia Blanco Aldana", cupos: 4 },
+    "familia-gonzalez-vinez": { nombre: "Familia Gonzalez Viñez", cupos: 4 },
+    "familia-hidalgo-rico": { nombre: "Familia Hidalgo Rico", cupos: 4 },
+    "familia-leguizamon-sanchez": { nombre: "Familia Leguizamon Sanchez", cupos: 3 },
+    "familia-ortega-suarez": { nombre: "Familia Ortega Suarez", cupos: 4 },
+    "familia-perez-hidalgo": { nombre: "Familia Perez Hidalgo", cupos: 3 },
+    "familia-rangel-munoz": { nombre: "Familia Rangel Muñoz", cupos: 4 },
+    "familia-rincon-blanco": { nombre: "Familia Rincon Blanco", cupos: 4 },
+    "familia-romero-lopez": { nombre: "Familia Romero Lopez", cupos: 4 },
+    "familia-sanchez-calderon": { nombre: "Familia Sanchez Calderon", cupos: 4 },
+    "gabriel-hidalgo-y-sra": { nombre: "Gabriel Hidalgo y Sra", cupos: 2 },
+    "gabriela-galindo": { nombre: "Gabriela Galindo", cupos: 1 },
+    "helen-melisa-lopez": { nombre: "Helen Melisa Lopez", cupos: 1 },
+    "isabella-maldonado": { nombre: "Isabella Maldonado", cupos: 1 },
+    "isabella-sanchez": { nombre: "Isabella Sánchez", cupos: 1 },
+    "juan-andres-martinez": { nombre: "Juan Andrés Martínez", cupos: 1 },
+    "juanita-tibaquira": { nombre: "Juanita Tibaquira", cupos: 1 },
+    "lida-casallas": { nombre: "Lida Casallas", cupos: 1 },
+    "manuel-causil-y-sra": { nombre: "Manuel Causil y Sra", cupos: 2 },
+    "maria-eugenia-sanchez": { nombre: "Maria Eugenia Sanchez", cupos: 1 },
+    "maria-fernanda-hidalgo": { nombre: "Maria Fernanda Hidalgo", cupos: 1 },
+    "maria-fernanda-moya": { nombre: "Maria Fernanda Moya", cupos: 1 },
+    "maria-jose-aguirre": { nombre: "Maria Jose Aguirre", cupos: 1 },
+    "maria-jose-cruz": { nombre: "María José Cruz", cupos: 1 },
+    "maria-jose-roldan": { nombre: "Maria Jose Roldan", cupos: 1 },
+    "maria-lucia-prada": { nombre: "Maria Lucia Prada", cupos: 1 },
+    "maria-paula-cifuentes": { nombre: "María Paula Cifuentes", cupos: 1 },
+    "maria-valentina-alfonso": { nombre: "Maria Valentina Alfonso", cupos: 1 },
+    "miguel-elias-sudano-monasterios": { nombre: "Miguel Elías Sudano Monasterios", cupos: 1 },
+    "miguel-y-juan-pablo-aldana": { nombre: "Miguel y Juan Pablo Aldana", cupos: 2 },
+    "mireya-quiroga": { nombre: "Mireya Quiroga", cupos: 1 },
+    "montserrat-martin": { nombre: "Montserrat Martín", cupos: 1 },
+    "santiago-y-federico-dvorak": { nombre: "Santiago y Federico Dvořák", cupos: 2 },
+    "sara-cubillos": { nombre: "Sara Cubillos", cupos: 1 },
+    "sra-zaira-munoz": { nombre: "Sra Zaira Muñoz", cupos: 1 },
+    "veronica-pardo": { nombre: "Verónica Pardo", cupos: 1 },
+    "martha-montes-y-valentina-guariyu": { nombre: "Martha Montes y Valentina Guariyu", cupos: 2 },
+    "tomas-gomez": { nombre: "Tomás Gómez", cupos: 1 },
+    "bibiana-chavez": { nombre: "Bibiana Chavez", cupos: 1 },
+    "merlys-rodriguez": { nombre: "Merlys Rodriguez", cupos: 1 },
+    "nohora-jimenez": { nombre: "Nohora Jimenez", cupos: 1 },
+    "manuel-simon-galeano": { nombre: "Manuel Simon Galeano", cupos: 1 },
+    "paula-velandia": { nombre: "Paula Velandia", cupos: 1 },
+    "maria-jose-quijano": { nombre: "María José Quijano", cupos: 1 },
+    "tomas-reyes": { nombre: "Tomás Reyes", cupos: 1 },
+    "jesus-david-banda-causil": { nombre: "Jesus David Banda Causil", cupos: 1 },
+    "camilo-y-maria-camila-buitrago": { nombre: "Camilo y María Camila Buitrago", cupos: 2 },
+    "laura-y-martin-aldana": { nombre: "Laura y Martin Aldana", cupos: 2 },
+    "santiago-y-alejandro-vinez": { nombre: "Santiago y Alejandro Viñez", cupos: 2 },
+    "sra-zoraida-saldana": { nombre: "Sra Zoraida Saldaña", cupos: 1 },
+    "lela": { nombre: "Lela", cupos: 1 },
+    "danna-linares": { nombre: "Danna Linares", cupos: 1 },
+    "familia-hidalgo-lopez": { nombre: "Familia Hidalgo Lopez", cupos: 2 },
+    "familia-hidalgo-rodriguez": { nombre: "Familia Hidalgo Rodriguez", cupos: 2 },
+    "yenny-hidalgo": { nombre: "Yenny Hidalgo", cupos: 1 },
+    "brisa-leguizamo": { nombre: "Brisa Leguizamo", cupos: 1 }
+  },
+  porFamilia: { saludo: "con mucho cariño los invito a mis XV años", saludoUno: "con mucho cariño te invito a mis XV años", valida: "Válida para",
+                texto: "{nombre}, me encantaría compartir este sueño con ustedes. Ayúdenme confirmando su asistencia.",
+                textoUno: "{nombre}, me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
+                quienes: "¿Quién más viene contigo?", ayuda: "Agrega el nombre de cada persona que asiste. Tu invitación es válida para {cupos}, contándote a ti.",
+                lleno: "Ya completaste los cupos de tu invitación" },
   despedida: { frase: "Gracias por ser parte de mi cuento", cierre: "Te Espero" },
   musica: "recursos/musica.mp3",                 // «Ma Belle Evangeline» en inglés (la mamá, 1-dic)
   sobre: { imagen: "recursos/sobre-cerrado.webp?v=11", selloX: 50, selloY: 52.5, texto: "Toca el sello para abrir" },   // entrada EN CÓDIGO con piezas de Gemini (centro de mando 2-dic 16:10): moño que se desata, sello que brilla, solapa que gira, luz dorada que llena la pantalla; tiempos del video de Paola (~6,8 s), sobre el pantano encantado
@@ -79,9 +153,12 @@ const CONFIG = {
 </script>
 <style>
 @font-face { font-family: "Great Vibes"; src: url(recursos/fuente-great-vibes.woff2) format("woff2"); font-display: block; }
+/* la ř de «Dvořák» (las fuentes no la traían) */
+@font-face { font-family: "Great Vibes"; src: url(recursos/fuente-great-vibes-r-caron.woff2) format("woff2"); unicode-range: U+0159; font-display: block; }
 @font-face { font-family: "Cinzel"; src: url(recursos/fuente-cinzel-600.woff2) format("woff2"); font-weight: 600; font-display: block; }
 @font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-600-r-caron.woff2) format("woff2"); font-weight: 600; unicode-range: U+0159; font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500-italica.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 :root { --w: min(55.81svh, 106vw); --verde: #1d4636; --crema: #fbf7ea; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -239,6 +316,20 @@ body.cerrado #luces { display: none; }
 #sobre.abierto .sello { opacity: 0; }
 #sobre.abierto .toca { animation: none; opacity: 0; }
 
+/* invitación por familia: el nombre sobre el sobre y sus cupos */
+#sobre .destinatario { position: absolute; left: 7cqw; right: 7cqw; bottom: calc(100% - 71cqw); z-index: 3; text-align: center; pointer-events: none; transition: opacity .5s ease; }
+#sobre .destinatario b { display: block; font: 400 11.5cqw/1.08 "Great Vibes", cursive; padding: .2em .1em .12em; text-wrap: balance; color: #fff6d8; text-shadow: 0 .25cqw .7cqw rgba(0, 28, 20, .95), 0 0 2.4cqw rgba(0, 32, 22, .85), 0 0 5cqw rgba(0, 32, 22, .6); }
+#sobre .destinatario em { display: block; margin-top: .6cqw; font: italic 600 4.4cqw/1.2 "Cormorant", Georgia, serif; color: #fffbea; text-shadow: 0 .2cqw .6cqw rgba(0, 28, 20, .95), 0 0 2cqw rgba(0, 32, 22, .9); }
+#sobre .destinatario span { display: inline-block; margin-top: 2cqw; padding: 1.5cqw 3.6cqw 1.3cqw; border-radius: 99px; background: rgba(252, 250, 240, .93); border: 1px solid rgba(201, 160, 72, .95); box-shadow: 0 .8cqw 2cqw rgba(0, 30, 20, .3);
+  font: 600 3.1cqw/1 "Cinzel", serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: #1d4636; font-variant-numeric: lining-nums; }
+#sobre.abierto .destinatario { opacity: 0; }
+#confirma.familia { padding: 3.2cqw 4cqw 3.6cqw; }
+#confirma.familia .titulo { font-size: 11.4cqw; }
+#confirma.familia .dato { font-size: 4.6cqw; line-height: 1.22; text-wrap: balance; }
+#confirma.familia .plazo { font-size: 4.6cqw; line-height: 1.22; margin-top: 1cqw; text-wrap: balance; }
+#confirma .cupo { margin-top: 1.4cqw; font: 600 3.7cqw/1.3 "Cinzel", serif; letter-spacing: .06em; text-transform: uppercase; color: #fbe39a; font-variant-numeric: lining-nums; }
+#ventana-confirma .pase { margin-top: 10px; padding: 10px 6px; border-top: 1px solid rgba(226, 189, 106, .7); border-bottom: 1px solid rgba(226, 189, 106, .7); text-align: center; font: 600 20px/1.3 "Cormorant", serif; color: #fdf6e2; }
+#ventana-confirma .pase span { display: block; margin-top: 2px; font: 600 13px/1.5 "Cinzel", serif; letter-spacing: .08em; text-transform: uppercase; color: #fbe7a6; font-variant-numeric: lining-nums; }
 /* música, aviso, pie, marca de agua */
 #musica-boton { position: fixed; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); width: 54px; height: 54px; border-radius: 50%; border: 0; background: linear-gradient(145deg, #f3d58c, #c4923a); box-shadow: 0 4px 12px rgba(0, 30, 20, .4); cursor: pointer; z-index: 102; display: none; justify-content: center; align-items: center; }
 #musica-boton.ver { display: flex; }
@@ -438,6 +529,15 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
 (() => {
   const $ = id => document.getElementById(id);
   const C = CONFIG;
+  /* invitación por familia: ?f=<código> */
+  const FAM = (() => { const f = (new URLSearchParams(location.search).get('f') || '').toLowerCase(); return (Object.prototype.hasOwnProperty.call(C.familias, f) && C.familias[f]) || null; })();
+  const CUPOS = FAM ? FAM.cupos + (FAM.cupos === 1 ? '\u00a0persona' : '\u00a0personas') : '', PF = C.porFamilia;
+  if (FAM) {
+    C.confirmacion.texto = (FAM.cupos === 1 ? PF.textoUno : PF.texto).replace('{nombre}', FAM.nombre);
+    Object.assign(C.confirmacion.formulario, { quienes: PF.quienes, ayuda: PF.ayuda.replace('{cupos}', CUPOS) });
+    $('confirma').classList.add('familia');
+    const cp = document.createElement('p'); cp.className = 'cupo'; cp.textContent = PF.valida + ' ' + CUPOS; $('confirma').querySelector('.dato').after(cp);
+  }
   const sub = r => r.split('.').reduce((o, k) => (o || {})[k], C);
   document.querySelectorAll('[data-campo]').forEach(e => e.textContent = C[e.dataset.campo] || '');
   document.querySelectorAll('[data-sub]').forEach(e => { let v = sub(e.dataset.sub) || ''; if (e.classList.contains('hora-linea')) v = v.replace(' · ', String.fromCharCode(10)); e.textContent = v; if (!v && !e.classList.contains('titulo')) e.style.display = 'none'; });
@@ -458,21 +558,27 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   if (C.confirmacion.whatsapp && !C.muestra.activa) boton.href = 'https://wa.me/' + C.confirmacion.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.confirmacion.mensaje);
   else if (C.confirmacion.envio && !C.muestra.activa) {
     /* formulario dentro de la invitación → hoja de confirmaciones */
-    const FT = C.confirmacion.formulario, EN = C.confirmacion.envio, vf = $('ventana-confirma'), fm = $('vf-form'), bq = $('vf-quienes'), lista = bq.querySelector('.lista'), MAX = 11;
+    const FT = C.confirmacion.formulario, EN = C.confirmacion.envio, vf = $('ventana-confirma'), fm = $('vf-form'), bq = $('vf-quienes'), lista = bq.querySelector('.lista'), MAX = FAM ? FAM.cupos - 1 : 11;   // nadie confirma más que sus cupos
     const decir = t => { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ver'), 2600); };
     vf.querySelectorAll('[data-t]').forEach(x => x.textContent = FT[x.dataset.t] || '');
+    if (FAM) {
+      const ps = document.createElement('p'), cu = document.createElement('span'); ps.className = 'pase'; ps.textContent = FAM.nombre; cu.textContent = PF.valida + ' ' + CUPOS; ps.append(cu); $('vf-titulo').after(ps);
+      if (FAM.cupos === 1) fm.nombre.defaultValue = FAM.nombre;
+    }
+    const verQuienes = () => { bq.hidden = MAX < 1 || fm.asiste.value !== 'si'; }; verQuienes();
     boton.removeAttribute('href'); boton.removeAttribute('target'); boton.setAttribute('role', 'button'); boton.tabIndex = 0;
     const cerrar = () => { vf.classList.remove('abierta'); document.body.classList.remove('con-ventana'); };
-    const abrir = e => { e.preventDefault(); if (fm.classList.contains('enviado')) { fm.reset(); lista.textContent = ''; bq.hidden = false; masBoton.hidden = false; fm.classList.remove('enviado'); } vf.classList.add('abierta'); document.body.classList.add('con-ventana'); };
+    const abrir = e => { e.preventDefault(); if (fm.classList.contains('enviado')) { fm.reset(); lista.textContent = ''; verQuienes(); masBoton.hidden = false; fm.classList.remove('enviado'); } vf.classList.add('abierta'); document.body.classList.add('con-ventana'); };
     const masBoton = bq.querySelector('.agregar');
     masBoton.addEventListener('click', () => {
+      if (lista.children.length >= MAX) return;
       const fila = document.createElement('div'), i = document.createElement('input'), x = document.createElement('button');
       fila.className = 'persona'; i.type = 'text'; i.maxLength = 60; i.autocomplete = 'off'; i.placeholder = FT.quien; i.setAttribute('aria-label', FT.quien + ' de quien te acompaña');
       i.addEventListener('input', () => i.classList.remove('falta'));
       x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Quitar persona'); x.addEventListener('click', () => { fila.remove(); masBoton.hidden = false; });
-      fila.append(i, x); lista.appendChild(fila); i.focus(); masBoton.hidden = lista.children.length >= MAX;
+      fila.append(i, x); lista.appendChild(fila); i.focus(); masBoton.hidden = lista.children.length >= MAX; if (FAM && masBoton.hidden) decir(PF.lleno);
     });
-    fm.querySelectorAll('input[name=asiste]').forEach(x => x.addEventListener('change', () => { bq.hidden = fm.asiste.value !== 'si'; }));
+    fm.querySelectorAll('input[name=asiste]').forEach(x => x.addEventListener('change', verQuienes));
     boton.addEventListener('click', abrir); boton.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') abrir(e); });
     $('vf-cerrar').addEventListener('click', cerrar); vf.addEventListener('click', e => { if (e.target === vf) cerrar(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
@@ -484,8 +590,9 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
       if (!nombre) { fm.nombre.classList.add('falta'); fm.nombre.focus(); decir('Escribe tu nombre'); return; }
       const campos = va ? [...lista.querySelectorAll('input')] : [], vacio = campos.find(i => !i.value.trim());
       if (vacio) { vacio.classList.add('falta'); vacio.focus(); decir('Escribe el nombre o quítalo con la ×'); return; }
+      if (FAM && campos.length > MAX) { decir('Tu invitación es válida para ' + CUPOS); return; }
       const todos = [nombre, ...campos.map(i => i.value.trim())], datos = new URLSearchParams();
-      datos.append(EN.nombre, nombre); datos.append(EN.asiste, va ? EN.si : EN.no); datos.append(EN.cuantos, va ? todos.length : '0');
+      datos.append(EN.nombre, FAM ? (nombre === FAM.nombre ? '' : nombre + ' · ') + FAM.nombre + ' (' + FAM.cupos + (FAM.cupos === 1 ? ' cupo)' : ' cupos)') : nombre); datos.append(EN.asiste, va ? EN.si : EN.no); datos.append(EN.cuantos, va ? todos.length : '0');
       if (va) datos.append(EN.quienes, todos.join(', '));
       enviando = true;
       fetch(EN.url, { method: 'POST', mode: 'no-cors', body: datos })
@@ -553,6 +660,11 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     '<div class="tapa sobre-tapa"><div class="halo"></div><img class="cera" alt="" src="' + E + 'sello.webp"></div>' +
     '<canvas class="chispas"></canvas><img class="destello" alt="" src="' + E + 'destello.webp"><div class="blanco"></div>' +
     '</div><div class="sello"></div></div><div class="toca"></div>';
+  if (FAM) {
+    const d = document.createElement('div'); d.className = 'destinatario'; d.innerHTML = '<b></b><em></em><span></span>';
+    d.querySelector('b').textContent = FAM.nombre; d.querySelector('em').textContent = FAM.cupos === 1 ? PF.saludoUno : PF.saludo; d.querySelector('span').textContent = PF.valida + ' ' + CUPOS;
+    sobre.querySelector('.sobre-caja').appendChild(d);
+  }
   sobre.querySelector('.toca').textContent = SB.texto;
   sobre.querySelector('.sobre-fondo').style.backgroundImage = url(SB.imagen);
   const sello = sobre.querySelector('.sello'); sello.style.left = SB.selloX + '%'; sello.style.top = SB.selloY + '%';
