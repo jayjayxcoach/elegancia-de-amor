@@ -35,7 +35,8 @@ const CONFIG = {
   fiesta: { lugar: "Villa del Carmen", direccion: "Vía Fuente de Oro – Puerto Lleras",
             mapa: "https://waze.com/ul/hd2eesuvx2", boton: "Cómo llegar (Waze)" },   // el enlace de Waze que mandó Kelly
   vestimenta: { estilo: "Ellas divinas\nEllos galanes", nota: "Negro 🖤\nPara esta ocasión especial, queremos que todos nuestros invitados luzcan elegantes vistiendo de negro.\nColor rosado reservado para la quinceañera, en todas sus tonalidades 🌸" },
-  confirmacion: { whatsapp: "573213541011",                  // REGLA: el número va SOLO cuando pague (está en su ficha)
+  confirmacion: { cerrada: true,                             // 27-dic: Kelly pidió cerrar las confirmaciones (ya no hay botón)
+                  whatsapp: "573213541011",                  // REGLA: el número va SOLO cuando pague (está en su ficha)
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Valeri Alejandra Segura Díaz ✨" },
   // ---------- Invitación por familia: cada familia recibe SU enlace …/valeri/?f=<código> (sin ?f= todo sigue igual) ----------
   familiasPagadas: true,   // LIBERAR: familiasPagadas -> true
@@ -376,9 +377,8 @@ footer a { color: #f1c6ab; text-decoration: none; }
 
   <!-- 9. EL PUENTE DE PIEDRA: confirmación -->
   <div class="capa recuadro noche revela" id="confirma">
-    <div class="titulo script oro sombra-oro-noche">Confirma tu Asistencia</div>
-    <p class="dato oscuro" id="confirma-texto">Me encantaría compartir este sueño contigo</p>
-    <a class="boton" id="confirmacion-boton" href="https://wa.me/573213541011?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Valeri%20Alejandra%20Segura%20D%C3%ADaz%20%E2%9C%A8" target="_blank" rel="noopener">Confirmar</a>
+    <div class="titulo script oro sombra-oro-noche">Confirmaciones Cerradas</div>
+    <p class="dato oscuro" id="confirma-texto">Gracias por acompañarme en este sueño</p>
   </div>
 
   <!-- 10. LA NOCHE EN EL CASTILLO: te espero -->
@@ -414,9 +414,8 @@ footer a { color: #f1c6ab; text-decoration: none; }
   $('vestimenta-estilo').textContent = C.vestimenta.estilo; $('vestimenta-nota').textContent = C.vestimenta.nota;
   if (FAM) {
     $('confirma').classList.add('familia');
-    $('confirma-texto').textContent = FAM.cupos === 1 ? FAM.nombre + ', me encantaría compartir este sueño contigo' : FAM.nombre + ', me encantaría compartir este sueño con ustedes';
+    $('confirma-texto').textContent = FAM.nombre + ', gracias por acompañarme en este sueño';
     const cp = document.createElement('p'); cp.className = 'dato caps cupo'; cp.textContent = 'Invitación válida para ' + CUPOS; $('confirma-texto').after(cp);
-    $('confirmacion-boton').href = 'https://wa.me/' + C.confirmacion.whatsapp + '?text=' + encodeURIComponent('¡Hola! ' + FAM.nombre + ': ' + (FAM.cupos === 1 ? 'confirmo mi asistencia' : 'confirmamos nuestra asistencia') + ' a los XV años de Valeri Alejandra Segura Díaz ✨ Invitación válida para máximo ' + CUPOS + '.');
   }
   const cr = C.credito;
   $('credito').innerHTML = cr.texto + '<br><a href="' + cr.enlace + '" target="_blank" rel="noopener">' + cr.marca + ' · ' + cr.boton + ' ›</a>';
