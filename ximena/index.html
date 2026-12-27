@@ -731,6 +731,12 @@ body { background: #3a0913; }
 #portada:not(.sin-imagen) .encabezado { bottom: 17.5%; }
 #portada:not(.sin-imagen) .encabezado::before { display: none; }
 #portada .lema { margin-top: 1cqw; }
+@media (min-aspect-ratio: 1/2) {   /* pantallas bajas (360x640, 390x664): el texto sube para no chocar con el adorno de las rosas */
+  #portada:not(.sin-imagen) .encabezado { bottom: 39cqw; }
+  #portada .p-nombre { width: 54cqw; }
+  #portada .arriba { font-size: 4.2cqw; }
+  #portada .lema { font-size: 3.2cqw; text-wrap: balance; }
+}
 #apertura .sello { top: 51%; width: 17.4%; }
 #apertura .sello.sin-imagen { background: none; box-shadow: none; }
 #apertura .sello.sin-imagen > b { display: none; }
