@@ -139,7 +139,7 @@ const CONFIG = {
     "yenny-hidalgo": { nombre: "Yenny Hidalgo", cupos: 1 },
     "brisa-leguizamo": { nombre: "Brisa Leguizamo", cupos: 1 }
   },
-  porFamilia: { saludo: "Tenemos la bendición y la alegría de invitarlos a celebrar los XV\u00a0años de nuestra amada hija", saludoUno: "Tenemos la bendición y la alegría de invitarte a celebrar los XV\u00a0años de nuestra amada hija", valida: "Válida para",
+  porFamilia: { saludo: "", saludoUno: "", valida: "Válida para",
                 texto: "{nombre}, me encantaría compartir este sueño con ustedes. Ayúdenme confirmando su asistencia.",
                 textoUno: "{nombre}, me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
                 quienes: "¿Quién más viene contigo?", ayuda: "Agrega el nombre de cada persona que asiste. Tu invitación es válida para {cupos}, contándote a ti." },
@@ -664,7 +664,8 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     const d = document.createElement('div'); d.className = 'destinatario'; d.innerHTML = '<b></b><em></em><span></span>';
     const nb = d.querySelector('b'), pt = FAM.nombre.split(/ (?=y )/);   // «Camilo y / María Camila Buitrago»: se corta después de la «y», nunca en medio del nombre
     if (pt.length === 2) { const s1 = document.createElement('span'), s2 = document.createElement('span'); s1.className = s2.className = 'junto'; s1.textContent = pt[0] + ' y'; s2.textContent = pt[1].slice(2); nb.append(s1, ' ', s2); const l = Math.max(s1.textContent.length, s2.textContent.length); if (l > 18) nb.style.fontSize = (11.5 * 18 / l).toFixed(2) + 'cqw'; } else nb.textContent = FAM.nombre;
-    d.querySelector('em').textContent = FAM.cupos === 1 ? PF.saludoUno : PF.saludo; d.lastElementChild.textContent = PF.valida + ' ' + CUPOS;
+    const sd = FAM.cupos === 1 ? PF.saludoUno : PF.saludo, em = d.querySelector('em'); if (sd) em.textContent = sd; else em.remove();   // sin frase: el sobre muestra solo nombre y cupos (la sorpresa queda para adentro)
+    d.lastElementChild.textContent = PF.valida + ' ' + CUPOS;
     sobre.querySelector('.sobre-caja').appendChild(d);
   }
   sobre.querySelector('.toca').textContent = SB.texto;
