@@ -319,7 +319,8 @@ body.cerrado #luces { display: none; }
 #sobre .destinatario { position: absolute; left: 7cqw; right: 7cqw; bottom: calc(100% - 71cqw); z-index: 3; text-align: center; pointer-events: none; transition: opacity .5s ease; }
 #sobre .destinatario b { display: block; font: 400 11.5cqw/1.08 "Great Vibes", cursive; padding: .2em .1em .12em; text-wrap: balance; color: #fff6d8; text-shadow: 0 .25cqw .7cqw rgba(0, 28, 20, .95), 0 0 2.4cqw rgba(0, 32, 22, .85), 0 0 5cqw rgba(0, 32, 22, .6); }
 #sobre .destinatario em { display: block; margin-top: .6cqw; font: italic 600 4.4cqw/1.2 "Cormorant", Georgia, serif; color: #fffbea; text-shadow: 0 .2cqw .6cqw rgba(0, 28, 20, .95), 0 0 2cqw rgba(0, 32, 22, .9); }
-#sobre .destinatario span { display: inline-block; margin-top: 2cqw; padding: 1.5cqw 3.6cqw 1.3cqw; border-radius: 99px; background: rgba(252, 250, 240, .93); border: 1px solid rgba(201, 160, 72, .95); box-shadow: 0 .8cqw 2cqw rgba(0, 30, 20, .3);
+#sobre .destinatario .junto { white-space: nowrap; }
+#sobre .destinatario > span { display: inline-block; margin-top: 2cqw; padding: 1.5cqw 3.6cqw 1.3cqw; border-radius: 99px; background: rgba(252, 250, 240, .93); border: 1px solid rgba(201, 160, 72, .95); box-shadow: 0 .8cqw 2cqw rgba(0, 30, 20, .3);
   font: 600 3.1cqw/1 "Cinzel", serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: #1d4636; font-variant-numeric: lining-nums; }
 #sobre.abierto .destinatario { opacity: 0; }
 #confirma.familia { padding: 3.2cqw 4cqw 3.6cqw; }
@@ -661,7 +662,9 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     '</div><div class="sello"></div></div><div class="toca"></div>';
   if (FAM) {
     const d = document.createElement('div'); d.className = 'destinatario'; d.innerHTML = '<b></b><em></em><span></span>';
-    d.querySelector('b').textContent = FAM.nombre; d.querySelector('em').textContent = FAM.cupos === 1 ? PF.saludoUno : PF.saludo; d.querySelector('span').textContent = PF.valida + ' ' + CUPOS;
+    const nb = d.querySelector('b'), pt = FAM.nombre.split(/ (?=y )/);   // «Camilo y / María Camila Buitrago»: se corta después de la «y», nunca en medio del nombre
+    if (pt.length === 2) { const s1 = document.createElement('span'), s2 = document.createElement('span'); s1.className = s2.className = 'junto'; s1.textContent = pt[0] + ' y'; s2.textContent = pt[1].slice(2); nb.append(s1, ' ', s2); const l = Math.max(s1.textContent.length, s2.textContent.length); if (l > 18) nb.style.fontSize = (11.5 * 18 / l).toFixed(2) + 'cqw'; } else nb.textContent = FAM.nombre;
+    d.querySelector('em').textContent = FAM.cupos === 1 ? PF.saludoUno : PF.saludo; d.lastElementChild.textContent = PF.valida + ' ' + CUPOS;
     sobre.querySelector('.sobre-caja').appendChild(d);
   }
   sobre.querySelector('.toca').textContent = SB.texto;
