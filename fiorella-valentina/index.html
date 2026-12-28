@@ -143,9 +143,9 @@ const CONFIG = {
   regalos: {
     titulo: "Lluvia de sobres",
     texto: "Tu presencia es nuestro mejor regalo, pero si deseas tener un detalle con Fiorella Valentina, habrá lluvia de sobres el día de la fiesta.",
-    // Cuenta para copiar (llamada 28-dic: «las dos opciones»). ejemplo: true = se ve solo en la muestra; en la final no aparece hasta poner los datos reales
+    // Cuenta para copiar (llamada 28-dic: «las dos opciones»). ejemplo: true = sale con la nota «Ejemplo» (Jay la quiere visible); al llegar los datos reales de Leticia, ponerlos y quitar ejemplo
     cuenta: { ejemplo: true, intro: "O si prefieres una transferencia", banco: "Nombre del banco", tipo: "Cuenta de ahorros", numero: "0000000000", titular: "Nombre de la cuenta",
-              boton: "Copiar número", copiado: "¡Número copiado!", nota: "Ejemplo: aquí va tu número de cuenta" }
+              boton: "Copiar número", copiado: "¡Número copiado!", nota: "Ejemplo: aquí va el número de cuenta" }
   },
 
   // ---------- Confirmación: formulario dentro de la página → hoja de Google (Jay, 28-dic; ya no por WhatsApp) ----------
@@ -163,7 +163,7 @@ const CONFIG = {
 
   // ---------- Invitación por familia: cada una recibe SU enlace …/?f=<código>. Sin ?f= sale sin pase ----------
   invitado: { nombre: "", cupos: 10 },   // enlace general (sin ?f=): no sale el pase y el formulario acepta hasta 10 personas
-  familias: { "lopez": { nombre: "Sr. Victor Marcos y familia", cupos: 4, ejemplo: true } },
+  familias: { "victor-marcos": { nombre: "Sr. Victor Marcos y familia", cupos: 4, ejemplo: true } },
 
   sobreFamilia: { varios: "están cordialmente invitados a los XV años de", uno: "Recibe con cariño esta invitación a los XV años de", valida: "Válida para" },
 
@@ -1032,6 +1032,14 @@ body, #apertura, #portada, #fondo-fijo, #fondo-fijo.con-imagen { background-colo
 #apertura.con-video.abriendo .para { animation: sobre-sale .8s ease 4.2s forwards; }
 #apertura.con-video.abriendo .valida { transition: opacity .2s ease .05s; opacity: 0; }
 #apertura.abriendo:not(.con-video) .para, #apertura.abriendo:not(.con-video) .valida { transition: opacity .5s; opacity: 0; }
+/* Jay, 28-dic: «Enero» no se corta (el degradado dorado se recorta al alto de la linea: necesita aire arriba y abajo) */
+#fecha .mes { line-height: 1.5; margin-top: 1.5cqw; padding: .12em .2em 0; }
+.titulo-script, .panel .titulo-script, .nombres, .te-espero-texto { padding-top: .16em; padding-bottom: .06em; }
+#apertura .para { top: 1.6%; }
+#apertura .para b { padding: .22em 0 .08em; background-position: 0 .22em; background-repeat: repeat-y; }
+/* sin rayita en las uniones de la tarjeta: la sombra se colaba por la junta de medio pixel */
+.panel::before { filter: none; background: url("recursos/tarjeta-medio.webp") 0 59.2cqw / 100% calc(100% - 88.6cqw) no-repeat; }   /* la misma pieza por debajo: sin junta en el verde ni en el dorado */
+.panel { background-image: linear-gradient(#0c442f, #073524) !important; }
 </style>
 </head>
 
@@ -1373,7 +1381,7 @@ body, #apertura, #portada, #fondo-fijo, #fondo-fijo.con-imagen { background-colo
 
   if (CONFIG.regalos) { texto('regalos-titulo', CONFIG.regalos.titulo); texto('regalos-texto', CONFIG.regalos.texto); } else quitar('regalos');
   const cb = CONFIG.regalos && CONFIG.regalos.cuenta;
-  if (cb && cb.numero && (!cb.ejemplo || CONFIG.muestra.activa)) {
+  if (cb && cb.numero) {
     texto('cb-intro', cb.intro); texto('cb-banco', cb.banco); texto('cb-tipo', cb.tipo); texto('cb-numero', cb.numero); texto('cb-titular', cb.titular);
     if (cb.ejemplo) texto('cb-nota', cb.nota); else quitar('cb-nota');
     const bc = $('cb-copiar'), et = bc.querySelector('span'); et.textContent = cb.boton;
