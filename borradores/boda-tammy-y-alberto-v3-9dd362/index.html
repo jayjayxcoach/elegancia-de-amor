@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra Boda · Alberto Gabriel & Tammy Lee</title>
+<link rel="icon" href="recursos/sobre-sello.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Nuestra Boda · Alberto Gabriel & Tammy Lee">
+<meta property="og:description" content="6 de marzo de 2027. Toca el sello para abrir tu invitación 🌸">
+<meta property="og:url" content="https://invitacionesdeamor.com/borradores/boda-tammy-y-alberto-v3-9dd362/">
+<meta property="og:image" content="https://invitacionesdeamor.com/borradores/boda-tammy-y-alberto-v3-9dd362/recursos/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1000">
+<script>
+/* Todo lo que se lee en la invitación sale de este bloque. */
+const CONFIG = {
+  novios: "Alberto Gabriel & Tammy Lee",
+  novio: "Alberto Gabriel",
+  novia: "& Tammy Lee",
+  fechaTexto: "6 de marzo de 2027",
+  fechaLarga: "Sábado, 6 de marzo de 2027",
+  hora: "3:00 p. m.",
+  momento: Date.UTC(2027, 2, 6, 19, 0),        // 3:00 p. m. en Puerto Rico (UTC-4)
+
+  sobre: { textoAbrir: "Toca para abrir" },
+
+  portada: {
+    lugar: "Casa Grande",
+    titulo: "¡Te invitamos a nuestra boda!",
+    subtitulo: "¡Celebremos juntos el mejor día de nuestras vidas!",
+    foto: "recursos/portada.webp"
+  },
+  mensaje: {
+    titulo: "¡Queridos familia y amigos!",
+    texto: "Nos emociona anunciarles un día muy especial: ¡nuestra boda! No estaría completo sin nuestros seres queridos, por eso los invitamos con mucho cariño a acompañarnos y celebrar juntos esta alegre ocasión.",
+    cierre: "¡No vemos la hora de compartir este momento tan especial con ustedes!",
+    novio: "Alberto Gabriel García Soto",
+    novia: "Tammy Lee Rivera Calderón"
+  },
+  galeria: {
+    titulo: "Nuestro amor",
+    fotos: ["recursos/foto-1.webp", "recursos/foto-2.webp", "recursos/foto-3.webp", "recursos/foto-4.webp", "recursos/foto-5.webp"]
+  },
+  cuenta: {
+    titulo: "Nuestra boda comienza en:",
+    etiquetas: ["Días", "Horas", "Minutos", "Segundos"],
+    terminado: "¡Llegó el gran día!",
+    foto: "recursos/cuenta.webp"
+  },
+  lugar: {
+    titulo: "¿Cuándo y dónde?",
+    nombre: "Casa Grande",
+    direccion: "Vega Baja, Puerto Rico",
+    referencia: "Queda en la parte de atrás de Tocars Vega Baja",
+    boton: "Cómo llegar",
+    mapa: "https://www.google.com/maps/search/?api=1&query=18.445361%2C-66.405181",   // pin que mandó la novia
+    foto: "recursos/lugar.webp"
+  },
+  notas: { titulo: "Notas importantes", texto: "Boda sin niños\nHorario puntual" },
+  regalos: { titulo: "Regalos", texto: "Lluvia de sobres" },
+  vestimenta: { titulo: "Código de vestimenta", texto: "Casual formal", evitar: "Por favor, evita los colores del séquito:",
+    colores: [["Celeste", "#c1e3ff"], ["Azul oscuro", "#145994"], ["Beige", "#ead7af"]] },
+  confirmacion: {
+    whatsapp: "",                               // al entregar la final: número de los novios con código de país
+    titulo: "Confirma tu asistencia",
+    limite: "Último día para confirmar:",
+    limiteFecha: "Por confirmar",
+    campoNombre: "Tu nombre",
+    campoAsistencia: "¿Asistirás?",
+    opciones: ["Sí, asistiré", "Lamentablemente no podré"],
+    campoPersonas: "¿Cuántas personas asistirán?",
+    maximo: 6,
+    campoMensaje: "Un mensaje para los novios",
+    boton: "Confirmar por WhatsApp",
+    gracias: "¡Gracias por confirmar!"
+  },
+  despedida: { titulo: "¡Esperamos verte ahí!", foto: "recursos/despedida.webp" },
+  musica: "recursos/musica.mp3",
+
+  // Vista previa para la clienta (antes del pago)
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" }
+};
+</script>
+<style>
+@font-face { font-family: 'Beau Rivage'; font-display: swap; src: url('recursos/fuente-beau-rivage.woff2') format('woff2'); }
+@font-face { font-family: 'Great Vibes'; font-display: swap; src: url('recursos/fuente-great-vibes.woff2') format('woff2'); }
+@font-face { font-family: 'Rufina'; font-display: swap; src: url('recursos/fuente-rufina.woff2') format('woff2'); }
+:root { --texto: #4b3f42; --azul: #647a54; --azul-sobre: #5d724e; --cielo: #4f7ea6; --papel: #fffaf3; --script: 'Beau Rivage', cursive; --serif: 'Rufina', Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { background: var(--papel); color: var(--texto); font-family: var(--serif); font-size: 19px; line-height: 1.5; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.bloqueado { overflow: hidden; height: 100vh; height: 100svh; }
+img { display: block; max-width: 100%; }
+button { font: inherit; }
+.invitacion { position: relative; width: 100%; max-width: 440px; margin: 0 auto; overflow: hidden; container-type: inline-size; background: var(--papel); }
+section { position: relative; isolation: isolate; text-align: center; }
+.titulo { font-family: var(--script); font-weight: 400; font-size: 9.4cqw; line-height: 1.3; padding: 0 5cqw; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 34px; border: 0; border-radius: 15px; background: var(--azul); color: #fff; font-family: var(--serif); font-size: 19px; text-decoration: none; cursor: pointer; box-shadow: 0 6px 16px rgba(100,122,84,.3); }
+.aparece { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1s ease; }
+.aparece.visible { opacity: 1; transform: none; }
+/* Fotos de borde a borde: el cielo nace del blanco y abajo vuelve al blanco */
+.escena { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none; -webkit-mask-image: linear-gradient(#0000 0, #000 30%, #000 89%, #0000 100%); mask-image: linear-gradient(#0000 0, #000 30%, #000 89%, #0000 100%); }
+
+/* 1. Sobre */
+#sobre { position: fixed; inset: 0; z-index: 100; background: var(--papel); overflow: hidden; cursor: pointer; transition: opacity .6s ease; }
+#sobre.solapas { background: transparent; }
+#sobre.abierto { opacity: 0; pointer-events: none; }
+.sobre-caja { position: absolute; left: 50%; top: 50%; width: 1012px; height: 850px; margin: -425px 0 0 -506px; transform: scale(var(--esc, 1)); }
+.sobre-caja img { position: absolute; max-width: none; }
+.solapa-izq { left: 4px; top: -7px; width: 467px; } .solapa-der { left: 541px; top: -7px; width: 467px; }
+.solapa-arr { left: 0; top: 0; width: 1012px; } .solapa-aba { left: 1px; top: 277px; width: 1011px; }
+.sobre-caja .solapa-der, .sobre-caja .solapa-izq { filter: drop-shadow(0 2px 5px rgba(90,50,40,.28)); } .sobre-caja .solapa-aba { filter: drop-shadow(0 -3px 7px rgba(90,50,40,.32)); } .sobre-caja .solapa-arr { filter: drop-shadow(0 4px 8px rgba(90,50,40,.36)); }
+.ancho { display: none; } @media (min-aspect-ratio: 58/100) { .ancho { display: block; } .alto { display: none; } }
+.sello { left: 416px; top: 324px; width: 181px; z-index: 2; } .ramillete { left: 340px; top: 468px; width: 332px; filter: drop-shadow(0 3px 4px rgba(90,50,40,.18)); }
+.sobre-texto { position: absolute; left: 0; right: 0; top: 578px; text-align: center; font-size: 20px; font-weight: 700; color: var(--azul-sobre); }
+.sobre-caja img, .sobre-texto { transition: transform 1.6s ease-in-out, opacity .8s ease; }
+#sobre.abriendo .sello, #sobre.abriendo .ramillete { transform: scale(1.22); opacity: 0; transition: transform 1.5s ease, opacity 1.5s ease; }
+#sobre.abriendo .sobre-texto { opacity: 0; }
+#sobre.solapas .solapa-arr { transform: translateY(-430px); } #sobre.solapas .solapa-aba { transform: translateY(596px); }
+#sobre.solapas .solapa-izq { transform: translateX(-560px); transition-duration: 2s; } #sobre.solapas .solapa-der { transform: translateX(559px); transition-duration: 2s; }
+
+/* 2. Portada */
+#portada { height: max(100svh, 244cqw); overflow: hidden; }
+#portada .escena { width: 100%; bottom: -8cqw; -webkit-mask-image: linear-gradient(#0000 0, rgba(0,0,0,.4) 8%, #000 19%); mask-image: linear-gradient(#0000 0, rgba(0,0,0,.4) 8%, #000 19%); }
+#portada .textos { position: relative; z-index: 2; padding-top: 7.5cqw; }
+#portada .datos { display: flex; justify-content: center; gap: 9cqw; line-height: 1.25; }
+#portada .datos b { display: block; font-weight: 400; font-size: 4.9cqw; white-space: nowrap; } #portada .datos small { font-size: 3.8cqw; }
+#portada .linea { width: 70cqw; height: 2px; margin: 2.5cqw auto 4cqw; background: linear-gradient(90deg, #0000, #d8356f 18%, #ef8b1f 38%, #f2c14e 55%, #7c9a3f 72%, #6f9cc9 88%, #0000); }
+#portada .nombres { font-family: var(--script); font-weight: 400; font-size: 16cqw; line-height: 1.13; white-space: nowrap; color: var(--azul); }
+#portada .nombres span { display: block; }
+#portada .sub1 { font-size: 5.8cqw; line-height: 1.25; margin: 1.5cqw auto 0; white-space: nowrap; }
+#portada .sub2 { font-size: 4.2cqw; line-height: 1.3; margin: 1.5cqw auto 0; max-width: 62cqw; text-shadow: 0 0 10px #fff, 0 0 18px #fff; }
+
+/* Guirnaldas de flores sobre cada unión */
+.guirnalda { position: relative; z-index: 5; display: block; width: 116cqw; max-width: none; margin: -30cqw 0 -14cqw -8cqw; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(80,40,40,.22)); }
+
+.guirnalda.espejo { transform: scaleX(-1); }
+
+/* 3. Mensaje */
+#mensaje { padding: 14cqw 9cqw 6cqw; background: linear-gradient(#fffaf300, #fdeef0 45%, #fffaf300); }
+#mensaje .titulo { padding: 0; }
+#mensaje p { margin-top: 4.5cqw; text-wrap: pretty; }
+#mensaje .completos { font-size: 5.3cqw; line-height: 1.35; color: var(--azul); }
+#mensaje .completos i { display: block; font-family: var(--script); font-style: normal; font-size: 8cqw; line-height: 1.15; color: var(--texto); }
+#mensaje .ramo { width: 58cqw; margin: 5cqw auto 0; filter: drop-shadow(0 8px 12px rgba(90,50,50,.22)); }
+
+/* 3b. Sus fotos */
+#galeria { padding: 8cqw 6cqw 12cqw; }
+#galeria .titulo { margin-bottom: 5cqw; font-size: 12cqw; padding: 0; }
+#fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; }
+#fotos figure { background: #fff; padding: 2cqw; box-shadow: 0 8px 20px rgba(110,60,70,.2); }
+#fotos img { width: 100%; height: 100%; object-fit: cover; }
+#fotos figure { aspect-ratio: 2 / 3; } #fotos .g1 { grid-column: 1 / 3; aspect-ratio: 4 / 5; } #fotos .g4 { grid-column: 1 / 3; aspect-ratio: 5 / 4; } #fotos .g5 { grid-column: 1 / 3; aspect-ratio: 3 / 2; }
+
+/* 4. Cuenta regresiva */
+#cuenta { height: 214cqw; background: linear-gradient(#fffaf300, #eef1f3 14%, #eef1f3); }
+#cuenta .escena { -webkit-mask-image: linear-gradient(#0000 0, #000 5.5%); mask-image: linear-gradient(#0000 0, #000 5.5%); }
+#cuenta .titulo { position: relative; z-index: 2; padding-top: 5cqw; }
+#contador { position: relative; z-index: 2; display: flex; justify-content: center; gap: 3.4cqw; margin-top: 3cqw; }
+#contador .numero { color: var(--azul); font-size: 12cqw; line-height: 1.1; min-width: 18cqw; font-family: 'Times New Roman', Times, serif; font-variant-numeric: lining-nums tabular-nums; }
+#contador .etiqueta { font-size: 3.9cqw; }
+#contador .terminado { font-family: var(--script); font-size: 10cqw; }
+
+/* 5. Cuándo y dónde */
+#lugar { height: 214cqw; }
+#lugar .escena { -webkit-mask-image: linear-gradient(#0000 0, #000 22%, #000 90%, #0000); mask-image: linear-gradient(#0000 0, #000 22%, #000 90%, #0000); }
+#lugar .textos { position: relative; z-index: 2; padding-top: 14cqw; }
+#lugar .fecha { font-size: 5.6cqw; margin-top: 3cqw; } #lugar .hora { font-size: 9cqw; line-height: 1.25; color: var(--azul); }
+#lugar .sitio { font-size: 7cqw; line-height: 1.25; margin-top: 3cqw; } #lugar .direccion { font-size: 4.9cqw; } #lugar .referencia { font-size: 4.5cqw; line-height: 1.35; max-width: 70cqw; margin: 1.5cqw auto 4cqw; color: var(--azul); font-weight: 700; }
+
+/* 6. Notas, regalos y vestimenta */
+#notas, #regalos, #vestimenta { padding: 12cqw 0 4cqw; }
+#regalos { padding: 8cqw 0; background: linear-gradient(#fffaf300, #eaf1f9 35%, #eaf1f9 65%, #fffaf300); }
+#vestimenta { padding-bottom: 8cqw; }
+.circulo, .arco { width: 98cqw; margin: 0 auto; background: url('recursos/marco.webp') center / contain no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; filter: drop-shadow(0 8px 14px rgba(110,70,70,.18)); }
+.circulo { aspect-ratio: 1; } .arco { aspect-ratio: 1595 / 1775; background-image: url('recursos/marco-2.webp'); padding-bottom: 20cqw; }
+.circulo .titulo, .arco .titulo { font-size: 11cqw; line-height: 1.15; padding: 0; width: 56cqw; } .arco .titulo { font-size: 10cqw; }
+#regalos .regalo { width: 60cqw; margin: 0 auto 3cqw; filter: drop-shadow(0 8px 12px rgba(110,70,70,.22)); }
+#regalos .titulo { font-size: 12cqw; line-height: 1.15; padding: 0; }
+.detalle { font-size: 5.6cqw; margin-top: 2.5cqw; color: var(--azul); white-space: pre-line; line-height: 1.6; }
+#vestimenta .evitar { font-size: 4.8cqw; line-height: 1.35; max-width: 76cqw; margin: 2cqw auto 4cqw; }
+#colores { display: flex; justify-content: center; gap: 7cqw; }
+#colores div { font-size: 3.9cqw; width: 22cqw; } #colores i { display: block; width: 17cqw; height: 17cqw; margin: 0 auto 1.5cqw; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(90,60,60,.25); }
+#vestimenta .ropa { width: 72cqw; margin: 7cqw auto 0; border: 6px solid #fff; border-radius: 14px; box-shadow: 0 8px 20px rgba(110,60,70,.2); }
+
+/* 7. Confirmación */
+#confirmacion { padding: 8cqw 8cqw 8cqw; background: linear-gradient(#fffaf300, #fdf0e2 30%, #fdeef0 70%, #fffaf300); }
+#confirmacion .titulo { padding: 0; }
+#formulario { text-align: left; margin-top: 4cqw; }
+#formulario label.campo, #formulario .campo { display: block; font-size: 18px; margin: 16px 0 6px; }
+#formulario input[type=text], #formulario select, #formulario textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #b4c3a4; border-radius: 12px; background: #fff; font-family: var(--serif); font-size: 17px; color: var(--texto); outline-color: var(--azul); }
+#formulario textarea { height: 88px; resize: none; }
+#formulario .opcion { display: flex; align-items: center; gap: 10px; min-height: 38px; font-size: 18px; cursor: pointer; }
+#formulario .opcion input { width: 20px; height: 20px; accent-color: var(--azul); }
+#formulario .boton { display: flex; margin: 22px auto 0; }
+#confirmacion .limite { font-size: 4.6cqw; line-height: 1.35; margin: 3cqw auto 1cqw; color: var(--azul); font-weight: 700; }
+#confirmacion-boton { font-size: 17px; padding: 0 18px; }
+#gracias { display: none; font-family: var(--script); font-size: 10cqw; padding: 20cqw 0; }
+
+/* 8. Despedida */
+#despedida { height: 186cqw; }
+#despedida .titulo { position: relative; z-index: 2; padding-top: 8cqw; }
+#despedida .nombres { position: relative; z-index: 2; font-family: var(--script); font-size: 14cqw; line-height: 1.15; white-space: nowrap; color: var(--azul); }
+#despedida .nombres span { display: block; }
+#despedida .escena { bottom: -2px; -webkit-mask-image: linear-gradient(#0000 0, #000 24%); mask-image: linear-gradient(#0000 0, #000 24%); }
+
+/* Música */
+#musica-boton { position: fixed; right: 18px; bottom: 18px; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--azul); box-shadow: 0 4px 10px rgba(0,0,0,.18); z-index: 90; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .3s; cursor: pointer; }
+#musica-boton.visible { opacity: 1; visibility: visible; } #musica-boton svg { width: 27px; fill: #fff; }
+#musica-boton .play, #musica-boton.pausado .pausa { display: none; } #musica-boton.pausado .play { display: block; }
+
+/* Vista previa (modo muestra) */
+#marca-agua { position: fixed; inset: 0; z-index: 201; pointer-events: none; background: var(--marca) 0 0 / 290px 170px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra input, body.muestra textarea { -webkit-user-select: text; user-select: text; }
+body.muestra img { pointer-events: none; -webkit-user-drag: none; }
+.foto-ejemplo { position: absolute; left: 14px; bottom: 44cqw; z-index: 3; padding: 4px 13px; border-radius: 99px; background: rgba(255,255,255,.85); color: #55694a; font-size: 14px; }
+#aviso { position: fixed; left: 50%; top: 110px; z-index: 203; padding: 11px 20px; border-radius: 99px; background: #55694a; color: #fff; font-size: 16px; white-space: nowrap; opacity: 0; transform: translate(-50%,10px); transition: .3s; pointer-events: none; }
+#aviso.ver { opacity: 1; transform: translate(-50%,0); }
+@media print { body.muestra > * { display: none !important; } }
+</style>
+</head>
+<body class="bloqueado">
+<div id="sobre" role="button" aria-label="Abrir la invitación">
+  <div class="sobre-caja">
+    <img class="solapa-aba alto" src="recursos/sobre-abajo-alto.webp" alt=""><img class="solapa-izq alto" src="recursos/sobre-izquierda-alto.webp" alt=""><img class="solapa-der alto" src="recursos/sobre-derecha-alto.webp" alt=""><img class="solapa-arr alto" src="recursos/sobre-arriba-alto.webp" alt=""><img class="solapa-aba ancho" src="recursos/sobre-abajo-ancho.webp" alt=""><img class="solapa-izq ancho" src="recursos/sobre-izquierda-ancho.webp" alt=""><img class="solapa-der ancho" src="recursos/sobre-derecha-ancho.webp" alt=""><img class="solapa-arr ancho" src="recursos/sobre-arriba-ancho.webp" alt="">
+    <img class="ramillete" src="recursos/ramillete.webp" alt=""><img class="sello" src="recursos/sobre-sello.png" alt="Sello dorado con un corazón">
+    <div class="sobre-texto" data-t="sobre.textoAbrir"></div>
+  </div>
+</div>
+
+<main class="invitacion">
+  <section id="portada">
+    <div class="textos" data-bloque>
+      <div class="datos"><div><b data-t="fechaTexto"></b><small>fecha</small></div><div><b data-t="portada.lugar"></b><small>lugar</small></div></div>
+      <div class="linea"></div>
+      <h1 class="nombres aparece"><span data-t="novio"></span><span data-t="novia"></span></h1>
+      <p class="sub1 aparece" data-t="portada.titulo"></p>
+      <p class="sub2 aparece" data-t="portada.subtitulo"></p>
+    </div>
+    <img class="escena" data-src="portada.foto" alt="">
+  </section>
+  <img class="guirnalda g-1" src="recursos/guirnalda-1.webp" alt="">
+
+  <section id="mensaje">
+    <div data-bloque><h2 class="titulo aparece" data-t="mensaje.titulo"></h2><p class="aparece" data-t="mensaje.texto"></p>
+      <p class="completos aparece"><span data-t="mensaje.novio"></span><i>&amp;</i><span data-t="mensaje.novia"></span></p>
+      <p class="aparece" data-t="mensaje.cierre"></p></div>
+    <img class="ramo aparece" src="recursos/ramo.webp" alt="">
+  </section>
+
+  <section id="galeria">
+    <h2 class="titulo aparece" data-t="galeria.titulo" data-bloque></h2>
+    <div id="fotos"></div>
+  </section>
+
+  <section id="cuenta">
+    <h2 class="titulo" data-t="cuenta.titulo" data-bloque></h2>
+    <div id="contador" data-bloque></div>
+    <img class="escena" data-src="cuenta.foto" alt="">
+  </section>
+  <img class="guirnalda espejo" src="recursos/guirnalda-1.webp" alt="">
+
+  <section id="lugar">
+    <div class="textos" data-bloque>
+      <h2 class="titulo aparece" data-t="lugar.titulo"></h2>
+      <p class="fecha aparece" data-t="fechaLarga"></p><p class="hora aparece" data-t="hora"></p>
+      <p class="sitio aparece" data-t="lugar.nombre"></p><p class="direccion aparece" data-t="lugar.direccion"></p><p class="referencia aparece" data-t="lugar.referencia"></p>
+      <a class="boton" id="mapa-boton" target="_blank" rel="noopener" data-t="lugar.boton"></a>
+    </div>
+    <img class="escena" data-src="lugar.foto" alt="">
+  </section>
+  <img class="guirnalda" src="recursos/guirnalda-2.webp" alt="">
+
+  <section id="notas">
+    <div class="circulo aparece" data-bloque><h2 class="titulo" data-t="notas.titulo"></h2><p class="detalle" data-t="notas.texto"></p></div>
+  </section>
+
+  <section id="regalos">
+    <img class="regalo aparece" src="recursos/regalo.webp" alt="">
+    <div class="aparece" data-bloque><h2 class="titulo" data-t="regalos.titulo"></h2><p class="detalle" data-t="regalos.texto"></p></div>
+  </section>
+
+  <section id="vestimenta">
+    <div class="arco aparece" data-bloque><h2 class="titulo" data-t="vestimenta.titulo"></h2><p class="detalle" data-t="vestimenta.texto"></p></div>
+    <p class="evitar aparece" data-t="vestimenta.evitar" data-bloque></p>
+    <div id="colores" class="aparece" data-bloque></div>
+    <img class="ropa aparece" src="recursos/vestimenta.webp" alt="Ejemplo de vestimenta casual formal">
+  </section>
+
+  <section id="confirmacion">
+    <h2 class="titulo" data-t="confirmacion.titulo" data-bloque></h2>
+    <p class="limite" data-bloque><span data-t="confirmacion.limite"></span><br><span data-t="confirmacion.limiteFecha"></span></p>
+    <form id="formulario" autocomplete="off" data-bloque>
+      <label class="campo" for="f-nombre" data-t="confirmacion.campoNombre"></label><input type="text" id="f-nombre" required>
+      <div class="campo" data-t="confirmacion.campoAsistencia"></div><div id="opciones"></div>
+      <label class="campo" for="f-personas" data-t="confirmacion.campoPersonas"></label><select id="f-personas"></select>
+      <label class="campo" for="f-mensaje" data-t="confirmacion.campoMensaje"></label><textarea id="f-mensaje"></textarea>
+      <button class="boton" type="submit" id="confirmacion-boton" data-t="confirmacion.boton"></button>
+    </form>
+    <div id="gracias" data-t="confirmacion.gracias"></div>
+  </section>
+
+  <section id="despedida">
+    <h2 class="titulo aparece" data-t="despedida.titulo"></h2>
+    <p class="nombres aparece"><span data-t="novio"></span><span data-t="novia"></span></p>
+    <img class="escena" data-src="despedida.foto" alt="">
+  </section>
+</main>
+
+<audio id="musica" loop preload="auto"></audio>
+<button id="musica-boton" class="pausado" type="button" aria-label="Música">
+  <svg class="pausa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  <svg class="play" viewBox="0 0 24 24"><polygon points="6,4 19,12 6,20"/></svg>
+</button>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const de = ruta => ruta.split('.').reduce((o, k) => o[k], CONFIG);
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = de(e.dataset.t); });
+  document.querySelectorAll('[data-src]').forEach(e => { e.src = de(e.dataset.src); });
+  $('mapa-boton').href = CONFIG.lugar.mapa;
+  CONFIG.vestimenta.colores.forEach(([n, c]) => { const d = document.createElement('div'), i = document.createElement('i'); i.style.background = c; d.append(i, n); $('colores').append(d); });
+  CONFIG.confirmacion.opciones.forEach((op, i) => {
+    const l = document.createElement('label'); l.className = 'opcion';
+    const r = document.createElement('input'); r.type = 'radio'; r.name = 'asistencia'; r.value = op; r.required = i === 0;
+    const s = document.createElement('span'); s.textContent = op; l.append(r, s); $('opciones').append(l);
+  });
+
+  for (let n = 1; n <= CONFIG.confirmacion.maximo; n++) $('f-personas').add(new Option(n, n));
+  CONFIG.galeria.fotos.forEach((f, i) => { const g = document.createElement('figure'), m = document.createElement('img'); g.className = 'aparece g' + (i + 1); m.src = f; m.alt = ''; g.append(m); $('fotos').append(g); });
+
+  /* Sobre: cubre también los celulares altos */
+  const sobre = $('sobre'), musica = $('musica'), mb = $('musica-boton');
+  const medir = () => sobre.style.setProperty('--esc', Math.max(1, innerHeight / 836, innerWidth / 1000)); medir(); addEventListener('resize', medir);
+  musica.src = CONFIG.musica;
+  const sonar = () => { musica.play().then(() => mb.classList.remove('pausado')).catch(() => mb.classList.add('pausado')); };
+  const observador = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); } }), { threshold: .15 });
+  const entrar = () => { document.body.classList.remove('bloqueado'); mb.classList.add('visible'); document.querySelectorAll('.aparece').forEach(e => observador.observe(e)); };
+  let abierto = false;
+  sobre.addEventListener('click', () => {
+    if (abierto) return; abierto = true; sonar();                 // la música arranca en el mismo toque
+    sobre.classList.add('abriendo');
+    setTimeout(() => sobre.classList.add('solapas'), 900);
+    setTimeout(() => { sobre.classList.add('abierto'); entrar(); setTimeout(() => sobre.remove(), 700); }, 2700);
+  });
+  if (new URLSearchParams(location.search).has('directo')) { abierto = true; sobre.remove(); entrar(); }
+  mb.addEventListener('click', () => { if (musica.paused) sonar(); else { musica.pause(); mb.classList.add('pausado'); } });
+
+  /* Cuenta regresiva con la hora de Puerto Rico */
+  const cont = $('contador'), nums = CONFIG.cuenta.etiquetas.map(t => {
+    const b = document.createElement('div'), n = document.createElement('div'), e = document.createElement('div');
+    n.className = 'numero'; e.className = 'etiqueta'; e.textContent = t; b.append(n, e); cont.append(b); return n;
+  });
+  const tic = () => {
+    const r = CONFIG.momento - Date.now();
+    if (r <= 0) { cont.innerHTML = '<div class="terminado"></div>'; cont.firstChild.textContent = CONFIG.cuenta.terminado; clearInterval(reloj); return; }
+    [r / 864e5, r % 864e5 / 36e5, r % 36e5 / 6e4, r % 6e4 / 1e3].forEach((v, i) => { nums[i].textContent = String(Math.floor(v)).padStart(2, '0'); });
+  };
+  const reloj = setInterval(tic, 1000); tic();
+
+  /* Vista previa: marca de agua, aviso y protección */
+  const MU = CONFIG.muestra, aviso = document.createElement('div'); aviso.id = 'aviso'; aviso.textContent = MU.aviso; document.body.append(aviso);
+  let t; const avisar = () => { aviso.classList.add('ver'); clearTimeout(t); t = setTimeout(() => aviso.classList.remove('ver'), 2400); };
+  if (MU.activa) {
+    document.body.classList.add('muestra');
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='290' height='170'><text x='145' y='90' transform='rotate(-28 145 85)' text-anchor='middle' font-family='Georgia,serif' font-size='12' font-weight='700' letter-spacing='1.6' fill='rgba(15,8,8,.42)' stroke='rgba(255,255,255,.3)' stroke-width='.4'>" + MU.texto + "</text></svg>";
+    const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden', 'true');
+    capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.append(capa);
+    ['contextmenu', 'dragstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+  }
+  $('formulario').addEventListener('submit', e => {
+    e.preventDefault();
+    if (MU.activa) { avisar(); return; }                         // en la muestra no se guarda nada
+    const co = CONFIG.confirmacion, op = document.querySelector('input[name=asistencia]:checked').value, va = op === co.opciones[0], msj = $('f-mensaje').value.trim();
+    if (!co.whatsapp) { avisar(); return; }
+    const t = ['Confirmación para la boda de ' + CONFIG.novios, 'Nombre: ' + $('f-nombre').value.trim(), op, va ? 'Personas: ' + $('f-personas').value : '', msj ? 'Mensaje: ' + msj : ''].filter(Boolean).join('\n');
+    $('formulario').style.display = 'none'; $('gracias').style.display = 'block';
+    location.href = 'https://wa.me/' + co.whatsapp + '?text=' + encodeURIComponent(t);
+  });
+})();
+</script>
+</body>
+</html>
