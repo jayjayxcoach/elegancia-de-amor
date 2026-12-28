@@ -165,6 +165,8 @@ const CONFIG = {
   invitado: { nombre: "", cupos: 10 },   // enlace general (sin ?f=): no sale el pase y el formulario acepta hasta 10 personas
   familias: { "lopez": { nombre: "Sr. Victor Marcos y familia", cupos: 4, ejemplo: true } },
 
+  sobreFamilia: { varios: "están cordialmente invitados a los XV años de", uno: "Recibe con cariño esta invitación a los XV años de", valida: "Válida para" },
+
   // ---------- Despedida ----------
   despedida: {
     frase: "Gracias por ser parte de esta noche tan especial",
@@ -1015,6 +1017,21 @@ body, #apertura, #portada, #fondo-fijo, #fondo-fijo.con-imagen { background-colo
 /* Jay, 28-dic: el rostro va a la mitad (la foto trae fondo de mas a la izquierda, con la cara en el centro exacto) */
 #portada .portada-img { height: 60%; object-position: 50% 0; }
 @media (min-aspect-ratio: 52/100) { #portada .p-rosas { bottom: -12cqw; } #portada .baja { bottom: 11cqw; } }   /* pantallas anchas: las hojas no rozan el lema */
+/* Jay, 28-dic: sin linea recta entre las rosas -> una sola guirnalda que cuelga de la portada */
+#portada { overflow: visible; z-index: 3; } #mensaje .guirnalda { display: none; }
+#portada .p-rosas { bottom: -25.1cqw; }
+@media (min-aspect-ratio: 52/100) { #portada .p-rosas { bottom: -31.1cqw; } }
+/* Sobre personalizado por familia (?f=<codigo>), como maria-paula y valeri */
+#apertura .para { left: 0; right: 0; top: 2.2%; z-index: 7; text-align: center; pointer-events: none; }
+#apertura .para b { --t: calc(var(--e, 1) * min(9cqw, 10.6vw)); display: block; width: min(86cqw, 90vw); margin: 0 auto; font: 400 var(--t)/1.1 var(--script); white-space: pre-line; text-wrap: balance; background: linear-gradient(#fff3c4 12%, #f2cf74 48%, #d9a441 78%, #f6dc95) 0 0 / 100% calc(var(--t) * 1.1); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 2px rgba(2, 23, 15, .9)); }
+#apertura .para em { display: block; margin-top: .9cqw; font: italic 600 min(3.9cqw, 4.7vw)/1.2 var(--serif); color: #fff8e6; text-shadow: 0 1px 3px #02170f, 0 0 6px #02170f; }
+#apertura .para img { display: block; width: 40cqw; margin: 1cqw auto 0; filter: drop-shadow(0 1px 2px rgba(2, 23, 15, .8)); }
+#apertura .valida { left: 0; right: 0; top: 83.2%; z-index: 7; text-align: center; pointer-events: none; font: 600 min(3.3cqw, 4vw)/1 var(--caps); letter-spacing: .1em; text-transform: uppercase; color: #ffe39a; text-shadow: 0 1px 2px #02170f, 0 0 6px #02170f; }
+#apertura .relleno { background: var(--noche) !important; }
+#apertura .escena { container-type: size; }
+#apertura.con-video.abriendo .para { animation: sobre-sale .8s ease 4.2s forwards; }
+#apertura.con-video.abriendo .valida { transition: opacity .2s ease .05s; opacity: 0; }
+#apertura.abriendo:not(.con-video) .para, #apertura.abriendo:not(.con-video) .valida { transition: opacity .5s; opacity: 0; }
 </style>
 </head>
 
@@ -1037,7 +1054,7 @@ body, #apertura, #portada, #fondo-fijo, #fondo-fijo.con-imagen { background-colo
     <img class="portada-img" data-img="portada" alt="" loading="eager" fetchpriority="high" decoding="async" width="720" height="1290">
     <img class="arco-respaldo" id="arco-respaldo" alt="" decoding="async">
     <div class="velo"></div>
-    <img class="p-rosas" src="recursos/portada-rosas.webp" alt="" decoding="async">
+    <img class="p-rosas" src="recursos/rosas-union.webp" alt="" decoding="async">
     <div class="encabezado">
       <img class="p-corona" src="recursos/corona.webp" alt="" decoding="async">
       <h1 class="p-nombres" aria-label="Fiorella Valentina"><img class="p-nombre p-n1" src="recursos/nombre-fiorella.webp" alt="" decoding="async"><img class="p-nombre p-n2" src="recursos/nombre-valentina.webp" alt="" decoding="async"></h1>
@@ -1677,10 +1694,18 @@ body, #apertura, #portada, #fondo-fijo, #fondo-fijo.con-imagen { background-colo
       '<div class="capa rendija"></div>' +
       '<img class="capa marco" alt="" decoding="async">' +
       (AP.video ? '<video class="capa video" muted playsinline preload="auto"></video>' : '') +
-      '<div class="capa sobre-nombre"><img alt="Fiorella Valentina" src="' + IM.nombreOro + '"><span>' + CONFIG.arriba + '</span></div>' +
+      (fam.nombre
+        ? '<div class="capa para"><b></b><em></em><img alt="Fiorella Valentina" src="' + IM.nombreOro + '"></div><div class="capa valida"></div>'      // sobre a nombre de la familia
+        : '<div class="capa sobre-nombre"><img alt="Fiorella Valentina" src="' + IM.nombreOro + '"><span>' + CONFIG.arriba + '</span></div>') +
       '<div class="capa sello"><img alt="" decoding="async"><b></b></div>' +
     '</div>' +
     '<div class="toca"></div>';
+  if (fam.nombre) {
+    const pb = ap.querySelector('.para b'), pn = fam.nombre.replace(/ y familia$/i, '\ny familia'), largo = Math.max(...pn.split('\n').map(x => x.length)) / (pn.includes('\n') ? 1 : pn.length > 20 ? 1.7 : 1);
+    pb.textContent = pn; pb.style.setProperty('--e', Math.min(1, 18 / largo).toFixed(2));      // nombres largos: letra un poco mas chica, siempre en dos renglones
+    ap.querySelector('.para em').textContent = fam.cupos === 1 ? CONFIG.sobreFamilia.uno : CONFIG.sobreFamilia.varios;
+    ap.querySelector('.valida').textContent = CONFIG.sobreFamilia.valida + ' ' + fam.cupos + (fam.cupos === 1 ? ' persona' : ' personas');
+  }
   const escena = ap.querySelector('.escena'), selloCaja = ap.querySelector('.sello');
   if (!IM.portada) ap.classList.add('sin-zoom');
   ap.querySelector('.toca').textContent = AP.textoAbrir;
