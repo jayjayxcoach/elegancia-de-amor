@@ -476,7 +476,7 @@ const confirma = numero => {
   const quien = $('r-nombre').value.trim(); if (!quien) { aviso(C.confirmacion.falta); $('r-nombre').focus(); return; }
   const texto = (vienen ? C.confirmacion.mensaje : C.confirmacion.mensajeNo) + '\nNombre: ' + quien + (vienen ? '\nPersonas: ' + cuantos : '');
   const n = (numero || '').replace(/\D/g, '');
-  if (C.muestra.activa && !location.search.includes('sinmarca')) { aviso(C.muestra.aviso); return; }
+  if (C.muestra.activa) { aviso(C.muestra.aviso); return; }
   open('https://wa.me/' + n + '?text=' + encodeURIComponent(texto), '_blank');
 };
 $('confirmar').addEventListener('click', () => confirma(C.confirmacion.whatsapp));
