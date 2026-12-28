@@ -42,7 +42,7 @@ const CONFIG = {
   invitacion: "Te invito\na celebrar mis",
   reserva: "Reserva la Fecha",
   faltaPoco: "Falta poco",
-  recepcion: { titulo: "Mi Fiesta", lugar: "Centro de\nUsos Múltiples", direccion: "Vieques, P.R.", hora: "4:00 p.m.",
+  recepcion: { titulo: "Mi Fiesta", lugar: "Centro de Usos Múltiples", direccion: "Vieques, P.R.", hora: "4:00 p.m.",
                mapa: "https://www.google.com/maps/place/Centro+de+Usos+M%C3%BAltiples/@18.1491073,-65.4407548,17z/data=!4m6!3m5!1s0x8c04c72d5affb5f9:0x8b40a18187c05eb2!8m2!3d18.1491073!4d-65.4407548!16s%2Fg%2F11h0bz9t45", boton: "Cómo llegar" },
   vestimenta: { titulo: "Código de\nVestimenta", estilo: "Por confirmar" },
   confirmacion: { titulo: "Confirma\ntu Asistencia", texto: "Me encantaría compartir\neste día contigo.",
@@ -291,7 +291,7 @@ html, body { background: #f8dfdb; }
 #m1, #m2 { font-size: 6.4cqw; line-height: 1.32; }
 .caps { font-size: 4.3cqw; letter-spacing: .1em; padding-left: .1em; }
 #vest-titulo, #conf-titulo { white-space: pre-line; line-height: 1; } #vest-estilo { font-size: 6.6cqw; margin-top: 4cqw; letter-spacing: .08em; }
-.lugar b { white-space: pre-line; font-size: 8.4cqw; line-height: 1.1; } #recepcion .lugar .parrafo { font-size: 6.4cqw !important; margin-top: 1cqw; }
+.lugar b { white-space: pre-line; max-width: 60cqw; margin: 0 auto; text-wrap: balance; font-size: 8.4cqw; line-height: 1.1; } #recepcion .lugar .parrafo { font-size: 6.4cqw !important; margin-top: 1cqw; }
 .boton { font-size: 3.9cqw; letter-spacing: .08em; white-space: nowrap; padding: 3.4cqw 6cqw; }
 .rsvp input { background: rgba(255, 252, 250, .92); border-color: #d9a7a5; color: var(--tinta); } .rsvp input::placeholder { color: #a56a78; } .rsvp input:focus { border-color: #b95f74; box-shadow: 0 0 0 3px rgba(226, 160, 165, .4); }
 .op button { background: rgba(255, 252, 250, .92); border-color: #d9a7a5; color: var(--tinta); } .op button.sel { background: linear-gradient(180deg, #d98b99, #a94f66); color: #fff8f4; }
