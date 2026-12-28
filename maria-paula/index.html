@@ -9,11 +9,11 @@
 <title>Mis XV Años · María Paula</title>
 <meta name="theme-color" content="#a9b994">
 <!-- VISTA PREVIA AL COMPARTIR (WhatsApp no lee el CONFIG: si cambias el nombre, cámbialo también aquí) -->
-<meta name="description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación ✨">
+<meta name="description" content="Toca el sello para abrir tu invitación ✨">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Invitaciones de Amor">
 <meta property="og:title" content="Mis XV Años · María Paula">
-<meta property="og:description" content="Estás invitado a mis XV años. Toca el sello para abrir tu invitación ✨">
+<meta property="og:description" content="Toca el sello para abrir tu invitación ✨">
 <meta property="og:url" content="https://eleganciadeamor.com/maria-paula/">
 <meta property="og:image" content="https://eleganciadeamor.com/maria-paula/recursos/vista-previa.jpg?v=f1797949582">
 <meta property="og:image:secure_url" content="https://eleganciadeamor.com/maria-paula/recursos/vista-previa.jpg?v=f1797949582">
@@ -139,7 +139,7 @@ const CONFIG = {
     "yenny-hidalgo": { nombre: "Yenny Hidalgo", cupos: 1 },
     "brisa-leguizamo": { nombre: "Brisa Leguizamo", cupos: 1 }
   },
-  porFamilia: { saludo: "con mucho cariño los invito a mis XV años", saludoUno: "con mucho cariño te invito a mis XV años", valida: "Válida para",
+  porFamilia: { saludo: "", saludoUno: "", valida: "Válida para",
                 texto: "{nombre}, me encantaría compartir este sueño con ustedes. Ayúdenme confirmando su asistencia.",
                 textoUno: "{nombre}, me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
                 quienes: "¿Quién más viene contigo?", ayuda: "Agrega el nombre de cada persona que asiste. Tu invitación es válida para {cupos}, contándote a ti." },
@@ -160,6 +160,11 @@ const CONFIG = {
 @font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-600-r-caron.woff2) format("woff2"); font-weight: 600; unicode-range: U+0159; font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500-italica.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 :root { --w: min(55.81svh, 106vw); --verde: #1d4636; --crema: #fbf7ea; }
+/* celular (27-dic, la mamá): el navegador de WhatsApp deja menos alto y el dibujo se encogía con franjas a los lados; ahora llena siempre el ancho */
+@media (max-width: 600px) and (orientation: portrait) {
+  :root { --w: max(100vw, min(55.81svh, 106vw)); }
+  #sobre > div.sobre-caja { width: 100vw; flex: none; translate: 0 min(0px, calc((100svh - 177.78vw) / 2)); }   /* si sobra alto se recorta el cielo, no el sapito */
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: #10261e; overflow-x: clip; }
 body { font-family: "Cormorant", Georgia, serif; color: var(--verde); -webkit-font-smoothing: antialiased; }
@@ -198,7 +203,7 @@ body.cerrado { overflow: hidden; height: 100svh; }
 @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2cqw); } }
 #espejo .interior { position: absolute; left: 19.1%; top: 28.8%; width: 61.8%; height: 52.4%; border-radius: 50%; background: radial-gradient(ellipse at 50% 45%, rgba(253, 252, 244, .97) 55%, rgba(236, 244, 232, .96) 100%);
   display: flex; align-items: center; justify-content: center; }
-#espejo p { width: 72%; text-align: center; font-size: 3.15cqw; line-height: 1.28; font-style: italic; font-weight: 500; color: var(--verde); }
+#espejo p { width: 72%; text-align: center; font-size: 3.4cqw; line-height: 1.28; font-style: italic; font-weight: 500; color: var(--verde); }
 #espejo .erase { display: block; font-family: "Great Vibes", cursive; font-style: normal; font-size: 6.4cqw; line-height: 1.2; margin-bottom: .6cqw; padding-top: .2em; }
 #espejo .firma { display: block; margin-top: .6cqw; font-family: "Great Vibes", cursive; font-style: normal; font-size: 7cqw; line-height: 1.2; white-space: nowrap; padding-top: .2em; }
 
@@ -318,10 +323,10 @@ body.cerrado #luces { display: none; }
 /* invitación por familia: el nombre sobre el sobre y sus cupos */
 #sobre .destinatario { position: absolute; left: 7cqw; right: 7cqw; bottom: calc(100% - 71cqw); z-index: 3; text-align: center; pointer-events: none; transition: opacity .5s ease; }
 #sobre .destinatario b { display: block; font: 400 11.5cqw/1.08 "Great Vibes", cursive; padding: .2em .1em .12em; text-wrap: balance; color: #fff6d8; text-shadow: 0 .25cqw .7cqw rgba(0, 28, 20, .95), 0 0 2.4cqw rgba(0, 32, 22, .85), 0 0 5cqw rgba(0, 32, 22, .6); }
-#sobre .destinatario em { display: block; margin-top: .6cqw; font: italic 600 4.4cqw/1.2 "Cormorant", Georgia, serif; color: #fffbea; text-shadow: 0 .2cqw .6cqw rgba(0, 28, 20, .95), 0 0 2cqw rgba(0, 32, 22, .9); }
+#sobre .destinatario em { display: block; max-width: 74cqw; margin: 1cqw auto 0; text-wrap: balance; font: italic 600 6cqw/1.18 "Cormorant", Georgia, serif; color: #fffbea; text-shadow: 0 .2cqw .6cqw rgba(0, 28, 20, .95), 0 0 2cqw rgba(0, 32, 22, .9); }
 #sobre .destinatario .junto { white-space: nowrap; }
-#sobre .destinatario > span { display: inline-block; margin-top: 2cqw; padding: 1.5cqw 3.6cqw 1.3cqw; border-radius: 99px; background: rgba(252, 250, 240, .93); border: 1px solid rgba(201, 160, 72, .95); box-shadow: 0 .8cqw 2cqw rgba(0, 30, 20, .3);
-  font: 600 3.1cqw/1 "Cinzel", serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; color: #1d4636; font-variant-numeric: lining-nums; }
+#sobre .destinatario > span { display: inline-block; margin-top: 1.8cqw; padding: .9cqw 2.4cqw .8cqw; border-radius: 99px; background: rgba(252, 250, 240, .93); border: 1px solid rgba(201, 160, 72, .95); box-shadow: 0 .8cqw 2cqw rgba(0, 30, 20, .3);
+  font: 600 2.5cqw/1 "Cinzel", serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: #1d4636; font-variant-numeric: lining-nums; }
 #sobre.abierto .destinatario { opacity: 0; }
 #confirma.familia { padding: 3.2cqw 4cqw 3.6cqw; }
 #confirma.familia .titulo { font-size: 11.4cqw; }
@@ -664,7 +669,8 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
     const d = document.createElement('div'); d.className = 'destinatario'; d.innerHTML = '<b></b><em></em><span></span>';
     const nb = d.querySelector('b'), pt = FAM.nombre.split(/ (?=y )/);   // «Camilo y / María Camila Buitrago»: se corta después de la «y», nunca en medio del nombre
     if (pt.length === 2) { const s1 = document.createElement('span'), s2 = document.createElement('span'); s1.className = s2.className = 'junto'; s1.textContent = pt[0] + ' y'; s2.textContent = pt[1].slice(2); nb.append(s1, ' ', s2); const l = Math.max(s1.textContent.length, s2.textContent.length); if (l > 18) nb.style.fontSize = (11.5 * 18 / l).toFixed(2) + 'cqw'; } else nb.textContent = FAM.nombre;
-    d.querySelector('em').textContent = FAM.cupos === 1 ? PF.saludoUno : PF.saludo; d.lastElementChild.textContent = PF.valida + ' ' + CUPOS;
+    const sd = FAM.cupos === 1 ? PF.saludoUno : PF.saludo, em = d.querySelector('em'); if (sd) em.textContent = sd; else em.remove();   // sin frase: el sobre muestra solo nombre y cupos (la sorpresa queda para adentro)
+    d.lastElementChild.textContent = PF.valida + ' ' + CUPOS;
     sobre.querySelector('.sobre-caja').appendChild(d);
   }
   sobre.querySelector('.toca').textContent = SB.texto;
