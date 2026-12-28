@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Confirmaciones</title>
+<meta name="theme-color" content="#0f5a41">
+<!-- PLANTILLA GENERAL (28-dic-2026): se copia tal cual a <invitación>/confirmaciones/. Familias y nombre salen del CONFIG
+     de ../index.html; las respuestas, de la hoja de Google (pública, solo lectura) que viaja en el enlace privado: #h=<id de la hoja>.
+     La hoja NUNCA se escribe aquí: este repositorio es público. ?ejemplo = datos inventados, para enseñarlo. -->
+<style>
+@font-face { font-family: 'Great Vibes'; font-display: swap; src: url('../recursos/fuente-great-vibes.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-weight: 500; font-display: swap; src: url('../recursos/fuente-cormorant-500.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-weight: 600 700; font-display: swap; src: url('../recursos/fuente-cormorant-600.woff2') format('woff2'); }
+:root { --oscuro: #0f5a41; --claro: #e4f0e8; --oro: #c9a24a; --fondo: #f3f7f1; --letra: Cormorant, Georgia, serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body { font: 500 19px/1.35 var(--letra); font-variant-numeric: lining-nums; background: var(--fondo); color: var(--oscuro); padding-bottom: 48px; }
+button, input, a { font-family: inherit; font-variant-numeric: inherit; }
+.ancho { width: calc(100% - 28px); max-width: 620px; margin-inline: auto; }
+header { background: var(--oscuro); color: #fff; text-align: center; padding: 22px 14px 24px; border-bottom: 3px solid var(--oro); }
+h1 { font: 400 44px/1.1 'Great Vibes', cursive; color: #f3dfa6; overflow-wrap: anywhere; }
+#personas { margin-top: 12px; font-size: 84px; line-height: .95; font-weight: 600; }
+#personas-t { font-size: 22px; font-weight: 600; } #cupos { font-size: 18px; color: #dcebe1; }
+#al-dia { margin-top: 8px; font-size: 16px; color: #dcebe1; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; background: #fff; border: 1px solid #d9e4d9; border-radius: 16px; overflow: hidden; }
+.tres button { min-height: 86px; padding: 8px 4px; border: 0; border-left: 1px solid #d9e4d9; background: #fff; color: var(--oscuro); font-size: 17px; line-height: 1.15; font-weight: 600; }
+.tres button:first-child { border-left: 0; } .tres b { display: block; font-size: 36px; line-height: 1.05; }
+.tres button[aria-pressed=true] { background: var(--claro); box-shadow: inset 0 -5px 0 var(--oro); }
+#nuevas { margin-top: 14px; padding: 13px 16px; border-radius: 14px; background: #fbefcf; border: 2px solid var(--oro); color: #4d3606; font-weight: 600; font-size: 20px; }
+#buscar { width: 100%; min-height: 50px; margin-top: 14px; padding: 10px 14px; border: 2px solid #c8d8cb; border-radius: 12px; font-size: 19px; font-weight: 500; color: var(--oscuro); background: #fff; }
+h2 { margin: 18px 0 8px; font-size: 24px; font-weight: 600; }
+#lista { list-style: none; background: #fff; border: 1px solid #d9e4d9; border-radius: 16px; overflow: hidden; }
+#lista li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 16px; border-top: 1px solid #e3ebe3; }
+#lista li:first-child { border-top: 0; } #lista li.nueva { background: #fffaea; }
+#lista strong { font-size: 21px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
+#lista .n { font-size: 20px; font-weight: 600; text-align: right; white-space: nowrap; } #lista .no .n { color: #96231b; }
+#lista p { grid-column: 1 / -1; font-size: 18px; overflow-wrap: anywhere; } #lista .f { font-size: 16px; color: #4c6a5b; }
+#lista .r { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 8px; border-radius: 12px; border: 2px solid #1b7f43; color: #14683a; text-decoration: none; font-weight: 600; }
+.vacio { background: #fff; border: 1px solid #d9e4d9; border-radius: 16px; padding: 24px 18px; text-align: center; }
+nav { display: grid; gap: 10px; margin-top: 20px; }
+nav a { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; border: 2px solid var(--oscuro); background: #fff; color: var(--oscuro); font-size: 20px; font-weight: 600; text-decoration: none; }
+#error { margin-top: 20px; padding: 16px; border-radius: 12px; background: #fff; color: #96231b; }
+#aviso { position: fixed; left: 14px; right: 14px; top: calc(12px + env(safe-area-inset-top)); z-index: 160; max-width: 592px; margin: 0 auto; padding: 14px 16px; border-radius: 16px; background: #fffdf6; border: 2px solid var(--oro); box-shadow: 0 10px 30px rgba(8, 50, 35, .35); transform: translateY(-180%); visibility: hidden; transition: transform .45s cubic-bezier(.2, .9, .3, 1), visibility .45s; }
+#aviso.sale { transform: none; visibility: visible; } #aviso b { display: block; font-size: 22px; line-height: 1.2; font-weight: 600; } #aviso span { font-size: 19px; }
+@media (prefers-reduced-motion: reduce) { #aviso { transition: none; } }
+#marca-agua { position: fixed; inset: 0; z-index: 150; pointer-events: none; background: var(--marca) 0 0 / 260px 200px repeat; }
+</style>
+</head>
+<body>
+<div id="aviso" role="status" aria-live="polite"><b></b><span></span></div>
+<header>
+  <h1 id="titulo"></h1>
+  <div id="personas">·</div><div id="personas-t">personas confirmadas</div><div id="cupos"></div><div id="al-dia">Leyendo la lista…</div>
+</header>
+<p id="error" class="ancho" hidden></p>
+<main id="todo" class="ancho" hidden>
+  <div id="nuevas" hidden></div>
+  <div class="tres">
+    <button type="button" data-v="si"><b></b>familias<br>asisten</button>
+    <button type="button" data-v="no"><b></b>no podrán<br>ir</button>
+    <button type="button" data-v="falta"><b></b>faltan por<br>responder</button>
+  </div>
+  <input id="buscar" type="search" placeholder="Buscar familia" autocomplete="off" aria-label="Buscar familia">
+  <h2 id="que"></h2>
+  <ul id="lista"></ul>
+  <p id="vacio" class="vacio" hidden></p>
+  <nav><a id="enviar" href="../enviar/">Enviar invitaciones</a><a id="hoja" target="_blank" rel="noopener">Abrir la hoja de Google</a></nav>
+</main>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id), CADA = 20000;   // cada cuánto mira la hoja, con la página abierta
+  const falla = t => { $('error').hidden = !t; $('error').textContent = t; };
+  /* COMÚN con /enviar: lee el CONFIG de la invitación. Si usa una lista suelta (FOTOS_…), se rellena vacía. */
+  async function leerConfig() {
+    const html = await (await fetch('../index.html', { cache: 'no-store' })).text(), cod = html.match(/const CONFIG = [\s\S]*?\r?\n\};/)[0] + '; return CONFIG;', faltan = [];
+    for (;;) {
+      try { return new Function(...faltan, cod)(...faltan.map(() => [])); }
+      catch (e) { const m = e instanceof ReferenceError && (e.message.match(/variable: ([\w$]+)/) || e.message.match(/([\w$]+) is not defined/)); if (!m || faltan.length > 20) throw e; faltan.push(m[1]); }
+    }
+  }
+  const leer = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+  const poner = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let C; try { C = await leerConfig(); } catch (e) { $('al-dia').textContent = ''; falla('No pude abrir la lista. Recarga la página.'); return; }
+  const BASE = new URL('../', location.href).pathname, DEMO = new URLSearchParams(location.search).has('ejemplo');
+  Object.entries((C.panel || {}).colores || {}).forEach(([k, v]) => document.documentElement.style.setProperty('--' + k, v));
+  document.title = 'Confirmaciones · ' + C.nombre; $('titulo').textContent = C.nombre;
+
+  if ((C.muestra || {}).activa || DEMO) {
+    const t = DEMO ? 'EJEMPLO · INVITACIONES DE AMOR' : C.muestra.texto || 'PRUEBA · INVITACIONES DE AMOR', l = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='700' letter-spacing='2' fill='rgba(15,60,40,.15)'>" + t + '</text>';
+    const m = document.createElement('div'); m.id = 'marca-agua'; m.setAttribute('aria-hidden', 'true');
+    m.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><g transform='rotate(-28 130 100)'>" + l(130, 70) + l(0, 160) + l(260, 160) + '</g></svg>') + '")'); document.body.appendChild(m);
+  }
+
+  const h = (location.hash.match(/h=([\w-]{20,})/) || [])[1] || leer(BASE + 'hoja', '');
+  if (!h && !DEMO) { $('al-dia').textContent = ''; falla('Abre esta página con el enlace completo que te mandamos: ahí va tu lista.'); return; }
+  if (h) { poner(BASE + 'hoja', h); $('enviar').href = '../enviar/#h=' + h; }
+  if (h && !DEMO) $('hoja').href = 'https://docs.google.com/spreadsheets/d/' + h + '/edit'; else $('hoja').hidden = true;
+
+  /* ---------- lectura de la hoja ---------- */
+  const normal = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  const sinCupos = s => String(s || '').replace(/\s*\(\d+(\s*cupos?)?\)\s*$/i, '').trim();
+  const demo = [];   // solo con ?ejemplo
+  async function traer() {
+    if (DEMO) return demo.slice();
+    const r = await fetch('https://docs.google.com/spreadsheets/d/' + h + '/gviz/tq?tqx=out:json&headers=1&sheet=Invitados&_=' + Date.now(), { cache: 'no-store' });
+    const t = await r.text(), d = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    if (d.status === 'error') throw new Error('hoja');
+    const col = re => d.table.cols.findIndex(c => re.test(normal(c.label))), k = { nombre: col(/^nombre/), asiste: col(/asistiras/), cuantos: col(/cuant/), quienes: col(/quien/), familia: col(/familia/) };
+    const v = (f, i) => i < 0 || !f.c[i] || f.c[i].v === null ? '' : f.c[i].v;
+    return d.table.rows.filter(f => v(f, 0) && (v(f, k.nombre) || v(f, k.familia))).map(f => {
+      const p = String(v(f, 0)).match(/\d+/g).map(Number), va = /^s[ií]/i.test(v(f, k.asiste));
+      return { fecha: new Date(p[0], p[1], p[2], p[3] || 0, p[4] || 0, p[5] || 0), nombre: String(v(f, k.nombre)), va, cuantos: va ? Number(v(f, k.cuantos)) || 1 : 0, quienes: String(v(f, k.quienes)), familia: sinCupos(v(f, k.familia)) || String(v(f, k.nombre)) };
+    });
+  }
+
+  /* ---------- pantalla ---------- */
+  const fams = Object.entries(C.familias || {}).filter(([, f]) => DEMO || !f.ejemplo || (C.muestra || {}).activa).map(([codigo, f]) => ({ codigo, ...f }));
+  let filas = null, resp = [], vista = 'si', nuevas = new Set();
+  const id = r => +r.fecha + '|' + r.familia + '|' + r.cuantos, gente = n => n + (n === 1 ? ' persona' : ' personas');
+  const cuando = f => { const hoy = new Date(), d = Math.round((new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - new Date(f.getFullYear(), f.getMonth(), f.getDate())) / 864e5), hora = f.toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit', hour12: true }); return (d === 0 ? 'Hoy' : d === 1 ? 'Ayer' : f.toLocaleDateString('es', { day: 'numeric', month: 'long' })) + ', ' + hora; };
+  const TITULOS = { si: ['Asisten', 'Todavía no hay confirmaciones. Cuando una familia responda, aparece aquí sola.'], no: ['No podrán ir', 'Nadie ha dicho que no.'], falta: ['Faltan por responder', 'Ya respondieron todas las familias.'] };
+
+  function pintar() {
+    const si = resp.filter(r => r.va), no = resp.filter(r => !r.va), ya = new Set(resp.map(r => normal(r.familia))), faltan = fams.filter(f => !ya.has(normal(f.nombre)));
+    const total = si.reduce((s, r) => s + r.cuantos, 0), cupos = fams.reduce((s, f) => s + f.cupos, 0);
+    $('personas').textContent = total; $('personas-t').textContent = total === 1 ? 'persona confirmada' : 'personas confirmadas'; $('cupos').textContent = cupos ? 'de ' + cupos + ' invitadas' : '';
+    const L = { si, no, falta: faltan };
+    document.querySelectorAll('.tres button').forEach(b => { b.firstElementChild.textContent = L[b.dataset.v].length; b.setAttribute('aria-pressed', b.dataset.v === vista); });
+    $('que').textContent = TITULOS[vista][0];
+    const q = normal($('buscar').value), ver = L[vista].filter(x => !q || normal((x.familia || x.nombre) + ' ' + (x.quienes || '') + ' ' + x.nombre).includes(q));
+    $('lista').textContent = ''; $('lista').hidden = !ver.length; $('vacio').hidden = !!ver.length; $('vacio').textContent = q ? 'No encontré ese nombre aquí.' : TITULOS[vista][1];
+    ver.forEach(x => {
+      const li = document.createElement('li'), a = document.createElement('strong'), n = document.createElement('span'); n.className = 'n'; li.append(a, n);
+      const p = (t, c) => { const e = document.createElement('p'); e.textContent = t; if (c) e.className = c; li.append(e); };
+      if (vista === 'falta') {
+        a.textContent = x.nombre; n.textContent = gente(x.cupos);
+        const w = document.createElement('a'); w.className = 'r'; w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Recordarle por WhatsApp';
+        w.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent('Hola, ' + x.nombre + ' 💚\n\nNos encantaría saber si contamos con su compañía en los XV años de ' + C.nombre + '. Se puede confirmar aquí mismo, en su invitación:\n\n' + new URL('../?f=' + encodeURIComponent(x.codigo), location.href).href); li.append(w);
+      } else {
+        a.textContent = x.familia; n.textContent = x.va ? gente(x.cuantos) : 'No asiste'; li.classList.toggle('no', !x.va); li.classList.toggle('nueva', nuevas.has(id(x)));
+        if (x.quienes) p(x.quienes); else if (normal(x.nombre) !== normal(x.familia)) p('Respondió ' + x.nombre);
+        p((nuevas.has(id(x)) ? 'Nueva · ' : '') + cuando(x.fecha) + (x.veces > 1 ? ' · cambió su respuesta' : ''), 'f');
+      }
+      $('lista').append(li);
+    });
+  }
+
+  /* ---------- aviso de respuesta nueva ---------- */
+  let audio, tA;
+  addEventListener('pointerdown', () => { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {} });   // el celular solo deja sonar después de tocar la pantalla
+  function avisar(l) {
+    const u = l[l.length - 1];
+    $('aviso').children[0].textContent = l.length > 1 ? l.length + ' respuestas nuevas' : u.familia; $('aviso').children[1].textContent = l.length > 1 ? 'La última: ' + u.familia : u.va ? 'Confirmó: ' + gente(u.cuantos) : 'No podrá ir';
+    $('aviso').classList.add('sale'); clearTimeout(tA); tA = setTimeout(() => $('aviso').classList.remove('sale'), 7000);
+    if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]); } catch (e) {}
+    if (audio && audio.state === 'running') [784, 1047].forEach((hz, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .16; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .75); });
+  }
+
+  /* qué respuestas ya vio en este celular */
+  let vistas = null; try { vistas = JSON.parse(leer(BASE + 'vistas' + (DEMO ? '-demo' : ''), 'null')); } catch (e) {}
+  let ocupado = false;
+  async function mirar() {
+    if (ocupado || document.hidden) return; ocupado = true;
+    try {
+      const todas = (await traer()).sort((a, b) => a.fecha - b.fecha), primera = filas === null, antes = new Set(primera ? vistas || [] : filas.map(id));
+      const llegan = primera && !vistas ? [] : todas.filter(r => !antes.has(id(r))); llegan.forEach(r => nuevas.add(id(r)));
+      const m = new Map(); todas.forEach(r => { const k = normal(r.familia), v = m.get(k); m.delete(k); m.set(k, { ...r, veces: v ? v.veces + 1 : 1 }); });   // si una familia responde dos veces, vale la última
+      filas = todas; resp = [...m.values()].reverse();
+      if (llegan.length) {
+        if (primera) { $('nuevas').hidden = false; $('nuevas').textContent = (llegan.length === 1 ? '1 respuesta nueva' : llegan.length + ' respuestas nuevas') + ' desde tu última visita'; }
+        else avisar(llegan);
+      }
+      if (!DEMO) poner(BASE + 'vistas', JSON.stringify(todas.map(id)));
+      pintar(); $('todo').hidden = false; falla(''); $('al-dia').textContent = 'Se actualiza sola · ' + new Date().toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit', hour12: true });
+    } catch (e) { $('al-dia').textContent = ''; falla('No pude leer la lista ahora. Vuelvo a intentarlo en unos segundos.'); }
+    ocupado = false;
+  }
+
+  document.querySelectorAll('.tres button').forEach(b => b.addEventListener('click', () => { vista = b.dataset.v; pintar(); }));
+  $('buscar').addEventListener('input', pintar);
+  document.addEventListener('visibilitychange', mirar);
+
+  if (DEMO) {   // familias inventadas para enseñar el panel; a los 6 s entra una nueva
+    const D = [['Familia Vera Loor', 4, 'Rosa Vera, Luis Vera, Ana Vera, Leo Vera', 50], ['Familia Mora Cedeño', 0, '', 30], ['Señora Carmen Ponce', 1, 'Carmen Ponce', 27], ['Familia Salazar Ruiz', 5, 'Iván Salazar, Paola Ruiz, Mateo Salazar, Emma Salazar, Julia Ruiz', 5], ['Familia Andrade', 2, 'Diego Andrade, Sofía Andrade', 1], ['Familia Zambrano Pérez', 3, 'Mónica Pérez, Raúl Zambrano, Nico Zambrano', 0]];
+    const fila = ([familia, cuantos, quienes, horas]) => ({ fecha: new Date(Date.now() - horas * 36e5), nombre: quienes.split(',')[0] || familia, va: cuantos > 0, cuantos, quienes, familia });
+    fams.length = 0; [...D, ['Familia Cevallos', 4], ['Señor Hugo Intriago', 2], ['Familia Bravo Macías', 5]].forEach(d => fams.push({ codigo: 'ejemplo', nombre: d[0], cupos: d[1] || 3 }));
+    demo.push(...D.slice(0, 5).map(fila)); setTimeout(() => { demo.push(fila(D[5])); mirar(); }, 6000);
+  }
+  await mirar(); setInterval(mirar, CADA);
+})();
+</script>
+</body>
+</html>
