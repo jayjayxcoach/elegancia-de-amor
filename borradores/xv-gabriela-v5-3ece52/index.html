@@ -109,6 +109,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Escenas: imagen de cine de borde a borde; cada una se funde sobre el final de la anterior ---------- */
 .escena { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; margin-top: -26cqw; background: var(--img) center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 100%); }
+.escena.foto { margin-top: -6cqw; }
 .escena .velo { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(74% var(--vh, 34%) at 50% var(--vy, 46%), rgba(var(--sombra), var(--vo, .46)) 0%, rgba(var(--sombra), calc(var(--vo, .46) * .45)) 58%, transparent 100%); }
 .escena .texto { position: absolute; left: 7cqw; right: 7cqw; top: var(--ty, 30%); text-align: center; color: #fff; }
 
@@ -200,13 +201,13 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
   </section>
 
   <!-- 1 · su foto en el marco dorado: mensaje -->
-  <section class="escena foto" role="img" aria-label="Gabriela, foto en marco dorado" style="--img: url('recursos/f1.webp?v=1'); --ty: 9%; --vy: 20%; --vh: 26%; --vo: .35">
+  <section class="escena foto" role="img" aria-label="Gabriela, foto en marco dorado" style="--img: url('recursos/f1.webp?v=2'); --ty: 11%; --vy: 20%; --vh: 26%; --vo: .35">
     <div class="velo"></div>
     <div class="texto" style="left: 15cqw; right: 15cqw"><p class="parrafo revela" id="m1" style="font-size: 4.6cqw"></p><p class="parrafo revela" id="m2" style="margin-top: 2cqw; font-size: 4.6cqw"></p><h2 class="script revela" id="firma" style="--tam: 14cqw; margin-top: 2cqw"></h2></div>
   </section>
 
   <!-- 2 · su segunda foto en el marco dorado: familia -->
-  <section class="escena foto" role="img" aria-label="Gabriela, foto en marco dorado" style="--img: url('recursos/f2.webp?v=1'); --ty: 12%; --vy: 22%; --vh: 24%; --vo: .35">
+  <section class="escena foto" role="img" aria-label="Gabriela, foto en marco dorado" style="--img: url('recursos/f2.webp?v=1'); --ty: 11%; --vy: 22%; --vh: 24%; --vo: .35">
     <div class="velo"></div>
     <div class="texto" id="familia" style="left: 15cqw; right: 15cqw"></div>
   </section>
@@ -230,7 +231,7 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
   </section>
 
   <!-- 5 · el salón de baile: fiesta -->
-  <section class="escena" style="--img: url('recursos/e05-salon.webp?v=1'); --ty: 22%; --vy: 40%; --vh: 34%">
+  <section class="escena" style="--img: url('recursos/e05-salon.webp?v=1'); --ty: 22%; --vy: 52%; --vh: 46%; --vo: .66">
     <div class="velo"></div>
     <div class="texto" id="recepcion"></div>
   </section>
@@ -239,7 +240,7 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
 
 
   <!-- 6 · itinerario (DE EJEMPLO: Gaby aún no lo tiene; se cambia cuando lo defina) -->
-  <section class="escena foto" id="itinerario" style="--img: url('recursos/f3-iti.webp?v=1'); --ty: 10%; --vy: 40%; --vh: 45%; --vo: .15">
+  <section class="escena foto" id="itinerario" style="--img: url('recursos/f3-iti.webp?v=3'); --ty: 10%; --vy: 40%; --vh: 45%; --vo: .15">
     <div class="velo"></div>
     <div class="texto"><h2 class="script revela" id="iti-titulo" style="--tam: 14cqw"></h2><ul class="linea revela" id="iti-lista"></ul><p class="pc revela" id="iti-nota" style="font-size: 3.8cqw"></p></div>
   </section>
