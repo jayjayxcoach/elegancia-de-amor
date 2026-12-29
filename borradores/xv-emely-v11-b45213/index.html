@@ -447,8 +447,8 @@ body.esperando #fondo-fijo, body.esperando .invitacion { display: none; }   /* p
 .panel::before { content: ""; position: absolute; inset: 2.6cqw; z-index: 0; border: 1.4px solid var(--oro); border-radius: 38.4cqw 38.4cqw 1.6cqw 1.6cqw / 27.4cqw 27.4cqw 1.6cqw 1.6cqw; pointer-events: none; }
 .panel > * { position: relative; z-index: 1; }
 .panel > .corona { position: absolute; left: 50%; top: -15cqw; translate: -50% 0; --cw: 36cqw; z-index: 3; }
-.panel .esq { position: absolute; z-index: 0; bottom: 3.4cqw; right: 3.4cqw; width: 19cqw; aspect-ratio: 300 / 355; background: var(--img-esquina) center / contain no-repeat; pointer-events: none; }
-.panel .esq.izq { right: auto; left: 3.4cqw; scale: -1 1; }
+.panel .esq { position: absolute; z-index: 0; bottom: 3.4cqw; right: 3.4cqw; width: 19cqw; aspect-ratio: 300 / 355; background: var(--img-esquina) center / contain no-repeat; pointer-events: none; scale: -1 1; }   /* esquina.webp es la izquierda: la derecha va volteada */
+.panel .esq.izq { right: auto; left: 3.4cqw; scale: none; }
 .panel:has(.esq) { padding-bottom: 21cqw; }
 .panel .titulo-script { --tam: 11cqw; }
 .panel .titulo-script + .parrafo { margin-top: 3cqw; }
@@ -794,8 +794,6 @@ body { background: #2a1543; }
 #confirmacion::before { content: ""; display: block; width: 72cqw; height: 13cqw; margin: 0 auto 7cqw; background: url("recursos/mariposa.webp") center / 15cqw auto no-repeat, linear-gradient(90deg, transparent 0%, rgba(214, 208, 232, .85) 25%, rgba(214, 208, 232, .85) 37%, transparent 40%, transparent 60%, rgba(214, 208, 232, .85) 63%, rgba(214, 208, 232, .85) 75%, transparent 100%) center / 100% 1.5px no-repeat; filter: drop-shadow(0 0 6px rgba(230, 215, 255, .6)); }
 #portada .baja { z-index: 6; bottom: 1.5cqw; padding: 1cqw 3cqw; border-radius: 99px; background: rgba(42, 21, 67, .55); }
 /* v8: cada esquina de plata abraza su esquina (la imagen es la esquina izquierda) */
-.panel .esq { scale: -1 1; }
-.panel .esq.izq { scale: none; }
 /* v8: la bruma de confirmación se desvanece arriba y abajo (quitaba una raya sobre la guirnalda final) */
 .bruma { -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); }
 </style>
