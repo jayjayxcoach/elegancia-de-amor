@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Seleny · Mis XV años</title>
+<style>
+@font-face { font-family: 'Great Vibes'; src: url(recursos/fuente-great-vibes.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url(recursos/fuente-cinzel-600.woff2) format('woff2'); font-weight: 500 800; font-display: block; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #2a2c36; }
+.pt { position: fixed; inset: 0; overflow: hidden; }
+.pt .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform-origin: 50% 35%; }
+.pt .velo { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(30,32,44,.18) 0%,rgba(30,32,44,0) 16%,rgba(30,32,44,0) 52%,rgba(28,30,42,.40) 66%,rgba(26,28,40,.70) 82%,rgba(22,24,34,.85) 100%); }
+/* las capas de la portada (1080x1920) se escalan al ancho y quedan pegadas abajo, como en la imagen aprobada */
+.lienzo { position: absolute; left: 50%; bottom: 0; width: 1080px; height: 1920px; transform-origin: 50% 100%; transform: translateX(-50%) scale(var(--s, .36)); }
+.abs { position: absolute; }
+.nombre { width: 100%; text-align: center; font-family: 'Great Vibes', cursive; font-size: 250px; line-height: 1;
+  background: linear-gradient(180deg,#ffffff 0%,#f3f0f7 35%,#b7b2c2 55%,#ffffff 72%,#a39daf 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 18px rgba(235,240,255,.7)) drop-shadow(0 4px 6px rgba(22,24,34,.8)); }
+.lema { width: 100%; text-align: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 34px; letter-spacing: .06em; line-height: 1.4;
+  color: #fff; text-shadow: 0 0 10px rgba(225,232,255,.55), 0 2px 6px rgba(20,22,30,.9); }
+.lema .m { font-size: 44px; }
+.fecha { width: 100%; text-align: center; font-family: 'Cinzel', serif; font-weight: 700; font-size: 30px; letter-spacing: .32em; color: #fff;
+  text-shadow: 0 0 8px rgba(225,232,255,.55), 0 2px 5px rgba(20,22,30,.9); }
+/* ---- animación de entrada ---- */
+.pt .foto { animation: acerca 9s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes acerca { from { transform: scale(1.12); filter: brightness(.75); } to { transform: scale(1); filter: none; } }
+.corona { animation: baja 1.6s .9s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes baja { from { opacity: 0; transform: translateY(-60px) scale(.9); } to { opacity: 1; transform: none; } }
+.nombre { animation: aparece 2s 1.5s ease both; }
+@keyframes aparece { from { opacity: 0; letter-spacing: .08em; filter: blur(12px); } to { opacity: 1; } }
+.lema, .fecha, .sep { animation: sube 1.4s ease both; }
+.lema { animation-delay: 2.6s; } .sep { animation-delay: 3s; } .fecha { animation-delay: 3.3s; }
+@keyframes sube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rosas { animation: rosas 2.2s .3s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes rosas { from { opacity: 0; transform: translateY(120px); } to { opacity: 1; transform: none; } }
+.x-brillos .b { transform-box: fill-box; transform-origin: center; animation: titila 2.8s var(--d) ease-in-out infinite both; }
+@keyframes titila { 0%, 100% { opacity: .15; transform: scale(.55) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(25deg); } }
+.pt.pausa, .pt.pausa * { animation-play-state: paused !important; }
+.pt.quieta, .pt.quieta * { animation: none !important; }
+</style></head>
+<body>
+<div class="pt" id="pt">
+  <img class="foto" id="foto" src="recursos/foto.webp" alt="Seleny en un jardín de rosas blancas" data-rostro="52,40">
+  <div class="velo"></div>
+  <div class="lienzo" id="lienzo">
+    <img class="abs corona" src="recursos/corona.webp" style="left:395px;top:898px;width:290px" alt="">
+    <div class="abs nombre" style="top:1065px">Seleny</div>
+    <div class="abs lema" style="top:1335px"><span class="m">U</span>NA NOCHE DE ELEGANCIA,<br>FAMILIA Y ALEGRÍA</div>
+    
+    <div class="abs fecha" style="top:1470px">25 · SEPTIEMBRE · 2027</div>
+    <img class="abs rosas" src="recursos/rosas.webp" style="left:-290px;bottom:-12px;width:1660px" alt="">
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), pt = document.getElementById('pt');
+function medir() { const s = Math.min(innerWidth / 1080, innerHeight / 1920 * 1.18); document.getElementById('lienzo').style.setProperty('--s', s); }
+medir(); addEventListener('resize', medir);
+if (q.has('quieta')) pt.classList.add('quieta');
+else if (q.has('espera')) { pt.classList.add('pausa'); addEventListener('message', e => { if (e.data === 'empezar') pt.classList.remove('pausa'); }); }
+</script>
+</body></html>
