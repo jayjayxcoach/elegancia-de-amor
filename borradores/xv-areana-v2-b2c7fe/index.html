@@ -129,13 +129,6 @@ const CONFIG = {
     enlace: "https://maps.app.goo.gl/KYHCzo7Tp612bAsY6"
   },
 
-  // ---------- Código de vestimenta ----------
-  vestimenta: {
-    titulo: "Código de vestimenta",
-    estilo: "Por confirmar",
-    nota: ""
-  },
-
   // ---------- Mis recuerdos (fotos) ----------
   // Fotos de la quinceañera en "recursos", una por línea.
   // Lista vacía [] = la sección no aparece.
@@ -147,7 +140,7 @@ const CONFIG = {
   // ---------- Lluvia de sobres ----------
   regalos: {
     titulo: "Lluvia de sobres",
-    texto: ""      // "" = la sección no aparece (no pidió regalos)
+    texto: "Tu presencia es mi mejor regalo. Si deseas obsequiarme algo, lo prefiero en efectivo."
   },
 
   // ---------- Confirmación (por WhatsApp) ----------
@@ -204,8 +197,8 @@ const CONFIG = {
     iconoCalendario: "recursos/icono-calendario.webp",
     iconoIglesia: "recursos/icono-iglesia.webp",
     iconoRecepcion: "recursos/icono-recepcion.webp",
-    iconoVestimenta: "recursos/icono-vestimenta.webp",
-    iconoSobre: "",
+    iconoVestimenta: "",
+    iconoSobre: "recursos/icono-sobre.webp",
     teEspero: ""          // "Te Espero" en dorado 3D
   },
 
@@ -933,30 +926,7 @@ body { background: #7fa9c1; }
   </section>
 
   <!-- ============================================================
-       9. CÓDIGO DE VESTIMENTA
-       ============================================================ -->
-  <section class="bloque" id="vestimenta">
-    <div class="panel revela">
-      <div class="corona" data-corona></div>
-      <div class="icono" data-icono="iconoVestimenta">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4.5a2.2 2.2 0 1 1 2.2 2.2c-1.2 0-2.2.8-2.2 2v1.8"/><path d="M13 16.5l11-6 11 6"/><path d="M20.2 15l-1.8 6.5 3.1 2.2L14 41h20l-7.5-17.3 3.1-2.2-1.8-6.5"/><path d="M21.5 23.7h5"/></svg>
-      </div>
-      <h2 class="titulo-script" id="vestimenta-titulo" style="--tam:9.6cqw"></h2>
-      <p class="estilo" id="vestimenta-estilo"></p>
-      <p class="parrafo nota" id="vestimenta-nota"></p>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       10. MIS RECUERDOS (fotos; si no hay, no aparece)
-       ============================================================ -->
-  <section id="galeria">
-    <h2 class="titulo-script revela" id="galeria-titulo"></h2>
-    <div class="carrusel" id="carrusel"></div>
-  </section>
-
-  <!-- ============================================================
-       11. LLUVIA DE SOBRES
+       9. LLUVIA DE SOBRES
        ============================================================ -->
   <section class="bloque" id="regalos">
     <div class="panel revela">
@@ -967,6 +937,14 @@ body { background: #7fa9c1; }
       <h2 class="titulo-script" id="regalos-titulo"></h2>
       <p class="parrafo" id="regalos-texto"></p>
     </div>
+  </section>
+
+  <!-- ============================================================
+       10. MIS RECUERDOS (fotos; si no hay, no aparece)
+       ============================================================ -->
+  <section id="galeria">
+    <h2 class="titulo-script revela" id="galeria-titulo"></h2>
+    <div class="carrusel" id="carrusel"></div>
   </section>
 
   <!-- ============================================================
@@ -1083,11 +1061,6 @@ body { background: #7fa9c1; }
     const b = $(id + '-mapa');
     if (ev.enlace) { b.href = ev.enlace; b.querySelector('span').textContent = ev.boton; } else b.remove();
   });
-
-  const ve = CONFIG.vestimenta;
-  texto('vestimenta-titulo', ve.titulo);
-  texto('vestimenta-estilo', ve.estilo);
-  if (ve.nota) texto('vestimenta-nota', ve.nota); else quitar('vestimenta-nota');
 
   // Galería
   const ga = CONFIG.galeria || {};
