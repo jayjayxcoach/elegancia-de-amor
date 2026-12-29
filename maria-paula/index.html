@@ -670,7 +670,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   if (FAM) {
     const d = document.createElement('div'); d.className = 'destinatario'; d.innerHTML = '<b></b><em></em><span></span>';
     const nb = d.querySelector('b'), pt = FAM.nombre.split(/ (?=y )/);   // «Camilo y / María Camila Buitrago»: se corta después de la «y», nunca en medio del nombre
-    if (pt.length === 2) { const s1 = document.createElement('span'), s2 = document.createElement('span'); s1.className = s2.className = 'junto'; s1.textContent = pt[0] + ' y'; s2.textContent = pt[1].slice(2); nb.append(s1, ' ', s2); const l = Math.max(s1.textContent.length, s2.textContent.length); if (l > 18) nb.style.fontSize = (11.5 * 18 / l).toFixed(2) + 'cqw'; } else nb.textContent = FAM.nombre;
+    if (pt.length === 2) { const s1 = document.createElement('span'), s2 = document.createElement('span'); s1.className = s2.className = 'junto'; const sra = pt[1] === 'y Sra'; s1.textContent = sra ? pt[0] : pt[0] + ' y'; s2.textContent = sra ? pt[1] : pt[1].slice(2); nb.append(s1, ' ', s2); const l = Math.max(s1.textContent.length, s2.textContent.length); if (l > 18) nb.style.fontSize = (11.5 * 18 / l).toFixed(2) + 'cqw'; } else nb.textContent = FAM.nombre;
     const sd = FAM.cupos === 1 ? PF.saludoUno : PF.saludo, em = d.querySelector('em'); if (sd) em.textContent = sd; else em.remove();   // sin frase: el sobre muestra solo nombre y cupos (la sorpresa queda para adentro)
     d.lastElementChild.textContent = PF.valida + ' ' + CUPOS;
     sobre.querySelector('.sobre-caja').appendChild(d);
