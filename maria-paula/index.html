@@ -118,7 +118,7 @@ const CONFIG = {
     "sara-cubillos": { nombre: "Sara Cubillos", cupos: 1 },
     "sra-zaira-munoz": { nombre: "Sra Zaira Muñoz", cupos: 1 },
     "veronica-pardo": { nombre: "Verónica Pardo", cupos: 1 },
-    "martha-montes-y-valentina-guariyu": { nombre: "Martha Montes y Valentina Guariyu", cupos: 2 },
+    "martha-montes": { nombre: "Martha Montes", cupos: 1 },
     "tomas-gomez": { nombre: "Tomás Gómez", cupos: 1 },
     "bibiana-chavez": { nombre: "Bibiana Chavez", cupos: 1 },
     "merlys-rodriguez": { nombre: "Merlys Rodriguez", cupos: 1 },
@@ -127,7 +127,7 @@ const CONFIG = {
     "paula-velandia": { nombre: "Paula Velandia", cupos: 1 },
     "maria-jose-quijano": { nombre: "María José Quijano", cupos: 1 },
     "tomas-reyes": { nombre: "Tomás Reyes", cupos: 1 },
-    "jesus-david-banda-causil": { nombre: "Jesus David Banda Causil", cupos: 1 },
+    "juan-alejandro-parra-y-valentina-guariyu": { nombre: "Juan Alejandro Parra y Valentina Guariyu", cupos: 2 },
     "camilo-y-maria-camila-buitrago": { nombre: "Camilo y María Camila Buitrago", cupos: 2 },
     "laura-y-martin-aldana": { nombre: "Laura y Martin Aldana", cupos: 2 },
     "santiago-y-alejandro-vinez": { nombre: "Santiago y Alejandro Viñez", cupos: 2 },
@@ -139,6 +139,8 @@ const CONFIG = {
     "yenny-hidalgo": { nombre: "Yenny Hidalgo", cupos: 1 },
     "brisa-leguizamo": { nombre: "Brisa Leguizamo", cupos: 1 }
   },
+  // enlaces que ya se repartieron con el nombre anterior: siguen sirviendo y muestran los datos nuevos (la mamá, 29-dic). No salen en /enviar/
+  enlacesAnteriores: { "martha-montes-y-valentina-guariyu": "martha-montes", "jesus-david-banda-causil": "juan-alejandro-parra-y-valentina-guariyu" },
   porFamilia: { saludo: "", saludoUno: "", valida: "Válida para",
                 texto: "{nombre}, me encantaría compartir este sueño con ustedes. Ayúdenme confirmando su asistencia.",
                 textoUno: "{nombre}, me encantaría compartir este sueño contigo. Ayúdame confirmando tu asistencia.",
@@ -535,7 +537,7 @@ body.muestra img, body.muestra video { pointer-events: none; -webkit-user-drag: 
   const $ = id => document.getElementById(id);
   const C = CONFIG;
   /* invitación por familia: ?f=<código> */
-  const FAM = (() => { const f = (new URLSearchParams(location.search).get('f') || '').toLowerCase(); return (Object.prototype.hasOwnProperty.call(C.familias, f) && C.familias[f]) || null; })();
+  const FAM = (() => { let f = (new URLSearchParams(location.search).get('f') || '').toLowerCase(); f = (C.enlacesAnteriores || {})[f] || f; return (Object.prototype.hasOwnProperty.call(C.familias, f) && C.familias[f]) || null; })();
   const CUPOS = FAM ? FAM.cupos + (FAM.cupos === 1 ? '\u00a0persona' : '\u00a0personas') : '', PF = C.porFamilia;
   if (FAM) {
     C.confirmacion.texto = (FAM.cupos === 1 ? PF.textoUno : PF.texto).replace('{nombre}', FAM.nombre);
