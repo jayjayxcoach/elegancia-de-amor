@@ -104,7 +104,7 @@ const CONFIG = {
     boton: "Confirmar asistencia",
     gracias: "¡Gracias!",
     graciasSi: "Tu confirmación quedó registrada.\n¡Te espero!",
-    graciasNo: "Gracias por avisarme.\nTu respuesta quedó registrada.",
+    graciasNo: "Tu respuesta quedó registrada.",
     envio: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdePgJeg6EvLoi66Salv9iwMRhO8OHXEB0_hOrScIYLpsQlkw/formResponse",
              nombre: "entry.1176670129", asiste: "entry.2090117953", cuantos: "entry.808695721", quienes: "entry.2027617986",
              familia: "entry.785525195", mensaje: "entry.743029363", si: "Sí", no: "No" },
@@ -810,11 +810,15 @@ body.esperando #petalos { display: none; }
   async function yaRespondio() {
     if (recordado()) return true;
     if (!claveFam || !co.respondieron) return false;
-    try {
-      const corte = new AbortController(); setTimeout(() => corte.abort(), 6000);
-      const t = await (await fetch(co.respondieron + '&t=' + Date.now(), { cache: 'no-store', signal: corte.signal })).text();
-      return t.split(/\r?\n/).some(l => l.replace(/^"|"$/g, '').replace(/""/g, '"').trim() === claveFam);
-    } catch (e) { return false; }      // sin respuesta de la lista no se le cierra el paso a nadie
+    // Google refresca sus copias a destiempo (unos minutos): se pregunta varias veces a la vez y basta con que una ya la tenga
+    const corte = new AbortController(); setTimeout(() => corte.abort(), 6000);
+    const mirar = async (n) => {
+      try {
+        const t = await (await fetch(co.respondieron + '&t=' + Date.now() + n, { cache: 'no-store', signal: corte.signal })).text();
+        return t.split(/\r?\n/).some(l => l.replace(/^"|"$/g, '').replace(/""/g, '"').trim() === claveFam);
+      } catch (e) { return false; }      // sin respuesta de la lista no se le cierra el paso a nadie
+    };
+    return (await Promise.all([1, 2, 3, 4, 5, 6].map(mirar))).includes(true);
   }
   yaRespondio().then(si => { if (si && !$('confirmacion-form').classList.contains('enviado')) yaEsta(); });
   let enviando = false;
