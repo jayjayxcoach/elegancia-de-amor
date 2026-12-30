@@ -86,13 +86,31 @@ const CONFIG = {
     nota: "Color a usar: negro"
   },
 
-  // ---------- Confirmación (por WhatsApp) ----------
+  // ---------- Confirmación: formulario dentro de la invitación → hoja de Google del cliente (regla de Jay, 30-dic-2026) ----------
+  // Es la opción por defecto y cada invitación confirma UNA sola vez. La hoja se toma y se conecta con los pasos de
+  // cerebro/proyectos/invitaciones-de-amor/agente/confirmaciones/LEEME.md (aquí nunca va el enlace de la lista de invitados).
+  // SOLO si el cliente pide WhatsApp: borra envio y respondieron, y pon  whatsapp: "",  mensaje: "¡Hola! Confirmo mi asistencia a…"
   confirmacion: {
     texto: "¡Quiero compartir este momento tan esperado contigo! Por favor, ayúdanos confirmando tu asistencia.",
-    boton: "WhatsApp",
-    whatsapp: "",                           // número con código de país, sin + ni espacios (ej. 593991234567)
-    mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Luciana ✨"
+    boton: "Confirmar asistencia",
+    gracias: "¡Gracias!",
+    graciasSi: "Tu confirmación quedó registrada.\n¡Te espero!",
+    graciasNo: "Gracias por avisarme.\nTu respuesta quedó registrada.",
+    paraCambiar: "Si necesitas cambiar algo, escríbele a Luciana.",
+    envio: { url: "",                       // …/formResponse del formulario de ESTE cliente
+             nombre: "entry.1176670129", asiste: "entry.2090117953", cuantos: "entry.808695721", quienes: "entry.2027617986",
+             familia: "entry.785525195", mensaje: "entry.743029363", si: "Sí", no: "No" },
+    respondieron: "",                       // …/pub?gid=375746248&single=true&output=csv de SU hoja (solo la pestaña Respondieron)
+    colores: {},
+    textos: { mensaje: "Mensaje para Luciana (opcional)" }
   },
+
+  // ---------- Invitación por familia: cada una abre SU enlace …/?f=<código>. Sin ?f= sale la general ----------
+  invitado: { nombre: "", cupos: 6 },       // enlace general: hasta cuántas personas puede anotar alguien
+  familias: {
+    // "familia-lopez": { nombre: "Familia López", cupos: 4 },
+  },
+  sobreFamilia: { varios: "están cordialmente invitados\na mis XV años", uno: "recibe con cariño esta invitación\na mis XV años", valida: "Válida para" },
 
   // ---------- Lluvia de sobres ----------
   regalos: {
@@ -493,6 +511,7 @@ body.esperando #petalos { display: none; }
       <a class="boton-oro" id="confirmacion-boton" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.4-.9-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg><span></span>
       </a>
+      <form id="confirmacion-form"></form>
     </div>
   </section>
 
@@ -583,8 +602,11 @@ body.esperando #petalos { display: none; }
   texto('vestimenta-nota', ve.nota);
   const co = CONFIG.confirmacion;
   texto('confirmacion-texto', co.texto);
-  $('confirmacion-boton').href = co.whatsapp ? 'https://wa.me/' + co.whatsapp + '?text=' + encodeURIComponent(co.mensaje) : '#';
-  $('confirmacion-boton').querySelector('span').textContent = co.boton;
+  if (co.whatsapp === undefined) $('confirmacion-boton').remove();      // formulario: lo arma recursos/confirmacion.js
+  else {
+    $('confirmacion-boton').href = co.whatsapp ? 'https://wa.me/' + co.whatsapp + '?text=' + encodeURIComponent(co.mensaje) : '#';
+    $('confirmacion-boton').querySelector('span').textContent = co.boton;
+  }
   texto('regalos-titulo', CONFIG.regalos.titulo);
   texto('regalos-texto', CONFIG.regalos.texto);
   texto('despedida-frase', CONFIG.despedida.frase);
@@ -698,7 +720,7 @@ body.esperando #petalos { display: none; }
   const aviso = document.createElement('div'); aviso.id = 'aviso'; aviso.textContent = MU.aviso || ''; document.body.appendChild(aviso);
   let tAviso;
   const mostrarAviso = (e) => { e.preventDefault(); aviso.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('ver'), 2200); };
-  if (!co.whatsapp) $('confirmacion-boton').addEventListener('click', mostrarAviso);
+  if (co.whatsapp === "") $('confirmacion-boton').addEventListener('click', mostrarAviso);
 
   /* ---------- Vista previa para el cliente: marca de agua y protección ---------- */
   if (MU.activa) {
@@ -717,7 +739,7 @@ body.esperando #petalos { display: none; }
       if (e.key === 'F12' || (mod && ['s', 'u', 'p', 'c', 'a'].includes(k)) || (mod && e.shiftKey && ['i', 'j', 'c'].includes(k))) e.preventDefault();
     });
     // mapa y WhatsApp: avisan que se activan en la versión final
-    ['mapa-boton', 'confirmacion-boton'].forEach(id => $(id).addEventListener('click', mostrarAviso));
+    ['mapa-boton', 'confirmacion-boton'].forEach(id => { const b = $(id); if (b) b.addEventListener('click', mostrarAviso); });
   }
 
   /* ---------- Música ---------- */
@@ -793,5 +815,6 @@ body.esperando #petalos { display: none; }
   if (location.search.includes('directo')) { empezo = true; soltar(); terminarSobre(); }
 })();
 </script>
+<script src="recursos/confirmacion.js?v=1" onerror="var s = document.createElement('script'); s.src = this.src + 'b'; document.body.append(s)"></script>
 </body>
 </html>
