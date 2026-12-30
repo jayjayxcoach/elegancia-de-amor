@@ -59,7 +59,7 @@ const CONFIG = {
     ["paso-2", "Cena", "Por confirmar"], ["paso-3", "Presentación", "Por confirmar"],
     ["paso-4", "Baile", "Por confirmar"], ["icono-reloj", "Fin de la fiesta", "1:00 a. m."] ] },
 
-  vestimenta: { titulo: "Vestimenta", texto: "Formal", reserva: "Reservamos los colores\nrosa y dorado\npara la quinceañera." },
+  vestimenta: { titulo: "Vestimenta", texto: "Formal", reserva: "Por favor, no usar rosa:\nes el color reservado\npara la quinceañera." },
 
   galeria: { titulo: "Mi sesión de XV", fotos: [
     ["recursos/foto-1.webp", "Yalith con su vestido extendido"], ["recursos/foto-2.webp", "Yalith de perfil con su ramo"],
@@ -177,7 +177,7 @@ section { position: relative; text-align: center; }
 .placa.alta .titulo { font-size: 13cqw; }
 .placa.alta .lugar { margin-top: 2cqw; font-size: 7cqw; }
 #vestimenta .icono { width: 34cqw; }
-#vestimenta .muestras { width: 34cqw; margin: 3cqw auto 0; }
+#vestimenta .muestras { width: 16cqw; margin: 3cqw auto 0; }
 #vestimenta .leyenda, #album .leyenda { font-size: 5.4cqw; line-height: 1.36; margin-top: 2.4cqw; white-space: pre-line; }
 #album .titulo { font-size: 10cqw; }
 #album .leyenda { font-size: 5.1cqw; margin-top: 1cqw; }
@@ -346,7 +346,7 @@ body.muestra img { pointer-events: none; }
       <h2 class="titulo" data-t="vestimenta.titulo"></h2>
       <p class="como" data-t="vestimenta.texto"></p>
       <p class="leyenda" data-t="vestimenta.reserva"></p>
-      <img width="480" height="223" class="muestras" src="recursos/muestras.webp" alt="Rosa y dorado, reservados para Yalith">
+      <img width="225" height="223" class="muestras" src="recursos/muestra-rosa.webp" alt="Rosa, reservado para Yalith">
     </div></div>
   </section>
 
