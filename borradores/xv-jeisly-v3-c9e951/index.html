@@ -49,7 +49,7 @@ const CONFIG = {
                   boton: "Confirmar", whatsapp: "",
                   mensaje: "¡Hola! Confirmo mi asistencia a los XV años de Jeisly 🎀" },
   despedida: { frase: "Gracias por ser parte de mi cuento" },
-  musica: "recursos/musica.mp3?v=2",
+  musica: "recursos/musica.mp3?v=3",
   muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" }
 };
 </script>
@@ -88,7 +88,7 @@ a { color: inherit; text-decoration: none; }
 #apertura.sale { opacity: 0; pointer-events: none; }
 
 /* ---------- Portada: su foto frente al castillo, letras encima ---------- */
-#portada { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; background: url('recursos/portada.webp?v=1') center / cover no-repeat; }
+#portada { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; background: url('recursos/portada.webp?v=3') center / cover no-repeat; }
 #portada .arriba { position: absolute; left: 0; right: 0; top: 6.5%; text-align: center; }
 #portada .abajo { position: absolute; left: 0; right: 0; top: 70%; text-align: center; }
 #portada .abajo::before { content: ""; position: absolute; left: 6cqw; right: 6cqw; top: -4cqw; bottom: -5cqw; z-index: -1; border-radius: 50%;
@@ -223,6 +223,10 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
 #oro span.m img { animation: aleteo var(--a) ease-in-out infinite alternate; }
 @keyframes aleteo { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
 </style>
+<style>
+#portada .arriba .script { background: var(--oro-grad) !important; -webkit-background-clip: text !important; background-clip: text !important; filter: drop-shadow(0 0 2px rgba(30,8,16,1)) drop-shadow(0 0 8px rgba(30,8,16,.95)) !important; }
+#portada .arriba .pt-xv { color: var(--oro); text-shadow: 0 1px 2px #1e0810, 0 0 9px #1e0810, 0 0 18px #1e0810; }
+</style>
 </head>
 <body class="cerrado">
 <div id="apertura" role="button" aria-label="Toca el sello para abrir la invitación">
@@ -302,7 +306,7 @@ rosa pastel y blanco</p></div>
 
   <!-- 7b · sus fotos dentro del marco -->
   <section class="escena" id="galeria">
-    <div class="hueco"><img class="ver" src="recursos/foto-1.webp" alt="Jeisly"><img src="recursos/foto-2.webp" alt="Jeisly"><img src="recursos/foto-3.webp" alt="Jeisly"><img src="recursos/foto-4.webp" alt="Jeisly"><img src="recursos/foto-5.webp" alt="Jeisly"><img src="recursos/foto-6.webp" alt="Jeisly"><img src="recursos/foto-7.webp" alt="Jeisly"></div>
+    <div class="hueco"><img class="ver" src="recursos/foto-1.webp" alt="Jeisly"><img src="recursos/foto-2.webp" alt="Jeisly"><img src="recursos/foto-3.webp" alt="Jeisly"><img src="recursos/foto-4.webp" alt="Jeisly"><img src="recursos/foto-5.webp" alt="Jeisly"><img src="recursos/foto-6.webp" alt="Jeisly"><img src="recursos/foto-7.webp" alt="Jeisly"><img src="recursos/foto-8.webp" alt="Jeisly"><img src="recursos/foto-9.webp" alt="Jeisly"><img src="recursos/foto-10.webp" alt="Jeisly"></div>
     <img class="marco" src="recursos/galeria.webp?v=3" alt="">
   </section>
 
