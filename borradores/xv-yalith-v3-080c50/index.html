@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Invitaciones de Amor">
 <meta property="og:title" content="Mis XV Años · Yalith">
 <meta property="og:description" content="Estás invitado a mis XV años. Toca el moño para abrir tu invitación ✨">
-<meta property="og:url" content="https://invitacionesdeamor.com/borradores/xv-yalith-v3-fbffab/">
-<meta property="og:image" content="https://invitacionesdeamor.com/borradores/xv-yalith-v3-fbffab/recursos/vista-previa.jpg">
+<meta property="og:url" content="https://invitacionesdeamor.com/borradores/xv-yalith-v3-080c50/">
+<meta property="og:image" content="https://invitacionesdeamor.com/borradores/xv-yalith-v3-080c50/recursos/vista-previa.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="1000">
 <meta property="og:image:alt" content="Entrada rosa pálido con moño de satén oro rosa y peonías">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://invitacionesdeamor.com/borradores/xv-yalith-v3-fbffab/recursos/vista-previa.jpg">
+<meta name="twitter:image" content="https://invitacionesdeamor.com/borradores/xv-yalith-v3-080c50/recursos/vista-previa.jpg">
 <link rel="icon" href="recursos/vista-previa.jpg">
 <link rel="preload" href="recursos/sobre.webp" as="image" fetchpriority="high">
 <link rel="preload" href="recursos/portada.webp" as="image">
@@ -40,7 +40,7 @@ const CONFIG = {
     texto: "Con el amor de mi familia, tengo el honor de invitarte a celebrar mis quince años.",
     grupos: [ { titulo: "Mis padres", nombres: "Por confirmar" }, { titulo: "Mis padrinos", nombres: "Por confirmar" }, { titulo: "Corte de honor", nombres: "Por confirmar" } ]
   },
-  fotos: { primera: "recursos/foto-3.webp", segunda: "recursos/foto-2.webp" },
+  fotos: { primera: "recursos/foto-3.webp", segunda: "recursos/foto-2.webp", tercera: "recursos/foto-4.webp", cuarta: "recursos/foto-5.webp" },
 
   cuentaRegresiva: { titulo: "Falta poco", texto: "para celebrar juntos", etiquetas: ["Días", "Horas", "Min", "Seg"], terminado: "¡Llegó el gran día!" },
   reservaFecha: { titulo: "Reserva la fecha", texto: "Guárdala en tu calendario", google: "Google Calendar", apple: "Apple Calendar", evento: "XV años de Yalith" },
@@ -140,6 +140,8 @@ section { position: relative; text-align: center; }
 .flor-lado { position: absolute; width: 34cqw; max-width: none; left: -15cqw; z-index: 1; filter: drop-shadow(0 5px 8px rgba(120, 60, 50, .22)); }
 .flor-lado.der { left: auto; right: -15cqw; scale: -1 1; }
 .foto-marco { position: relative; width: 95cqw; margin: 12cqw auto 0; }
+.foto-ancha { position: relative; margin: 4cqw 0 2cqw; -webkit-mask: linear-gradient(transparent, #000 13%, #000 87%, transparent); mask: linear-gradient(transparent, #000 13%, #000 87%, transparent); }
+.foto-ancha img { display: block; width: 100%; height: auto; }
 .foto-marco .foto-real { position: absolute; left:10.30%;top:7.78%;width:79.40%;height:83.77%; object-fit: cover; }
 .foto-marco .marco { position: relative; width: 100%; filter: drop-shadow(0 8px 14px rgba(120, 60, 50, .26)); }
 #mensaje { padding: 9cqw 6cqw 0; }
@@ -300,6 +302,8 @@ body.muestra img { pointer-events: none; }
     <div class="calendarios revela"><a class="boton" id="cal-google" target="_blank" rel="noopener" data-t="reservaFecha.google"></a><a class="boton" id="cal-apple" href="recursos/xv-yalith.ics" data-t="reservaFecha.apple"></a></div>
   </section>
 
+  <figure class="foto-ancha revela"><img width="1300" height="1056" data-f="tercera" src="recursos/foto-4.webp" alt="Yalith junto a la escalera con su vestido extendido" loading="lazy"></figure>
+
   <section id="ceremonia" class="placa">
     <div class="pieza revela"><img width="1100" height="1629" class="base" src="recursos/tarjeta.webp" alt="" loading="lazy"><div class="dentro" style="left:12%;top:11%;width:76%;height:68%">
       <img width="380" height="488" class="icono" src="recursos/icono-ceremonia.webp" alt="">
@@ -336,6 +340,8 @@ body.muestra img { pointer-events: none; }
     <p class="leyenda revela" data-t="vestimenta.color"></p>
   </section>
 
+  <figure class="foto-marco revela"><img class="foto-real" data-f="cuarta" alt="Yalith de perfil con su ramo"><img width="1200" height="1628" class="marco" src="recursos/marcofoto.webp" alt="" loading="lazy"></figure>
+
   <section id="obsequios" class="placa">
     <div class="pieza revela"><img width="1100" height="1721" class="base" src="recursos/placa.webp" alt="" loading="lazy"><div class="dentro" style="left:11%;top:37%;width:78%;height:56%">
       <img width="380" height="369" class="icono" src="recursos/icono-regalo.webp" alt="">
@@ -346,7 +352,7 @@ body.muestra img { pointer-events: none; }
   </section>
 
   <section id="album" class="abierta">
-    <img width="620" height="1781" class="flor-lado der" style="top: 44cqw; right: -20cqw" src="recursos/peonias.webp" alt="" loading="lazy">
+    <img width="620" height="1781" class="flor-lado der" style="top: 57cqw; right: -11cqw; width: 25cqw" src="recursos/peonias.webp" alt="" loading="lazy">
     <img width="380" height="352" class="icono revela" src="recursos/icono-camara.webp" alt="" loading="lazy">
     <h2 class="titulo revela" data-t="album.titulo"></h2>
     <p class="leyenda revela" data-t="album.texto"></p>
