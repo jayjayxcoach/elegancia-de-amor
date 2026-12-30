@@ -342,7 +342,7 @@ body.muestra img { pointer-events: none; -webkit-user-drag: none; }
     if (pidio) return; pidio = true; so.classList.add('abierto'); tocar(); mb.classList.add('visible');
     sv.playbackRate = C.apertura.velocidad;
     sv.addEventListener('playing', () => so.classList.add('con-video'), { once: true });
-    sv.addEventListener('timeupdate', () => { if (sv.duration && sv.currentTime >= sv.duration - .35) salir(); });
+    sv.addEventListener('timeupdate', () => { if (sv.duration && sv.currentTime >= sv.duration - .85) salir(); });
     sv.addEventListener('ended', salir); sv.addEventListener('error', acercar);
     sv.play().catch(acercar);
     setTimeout(() => { if (sv.currentTime < .1) acercar(); }, 4000);
