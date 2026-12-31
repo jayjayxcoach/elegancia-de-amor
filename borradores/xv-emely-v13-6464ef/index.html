@@ -30,8 +30,8 @@
 <!-- Lo primero que baja: las puertas (si cambias estas imágenes en el CONFIG, cambia también estas 3 líneas) -->
 <link rel="preload" href="recursos/sobre-cerrado.webp" as="image" fetchpriority="high">
 
-<link rel="preload" href="recursos/portada-fondo.webp" as="image">
-<link rel="preload" href="recursos/portada-emely.webp" as="image">
+<link rel="preload" href="recursos/portada-fondo.webp?v=2" as="image">
+<link rel="preload" href="recursos/portada-emely.webp?v=2" as="image">
 
 <!--
   ==========================================================================
@@ -129,7 +129,7 @@ const CONFIG = {
   // ---------- Fotos ----------
   galeria: {
     titulo: "Mi sesión de XV",
-    fotos: ["recursos/foto-jardin.webp"]
+    fotos: ["recursos/foto-jardin.webp?v=2"]
   },
 
   // ---------- Lluvia de sobres ----------
@@ -169,7 +169,7 @@ const CONFIG = {
 
   // ---------- Imágenes (Gemini + su foto) ----------
   imagenes: {
-    portada: "recursos/portada-fondo.webp",          // túnel de glicinas lilas con farolitos (Gemini, v7a)
+    portada: "recursos/portada-fondo.webp?v=2",          // túnel de glicinas lilas con farolitos (Gemini, v7a)
     nombreOro: "",                                   // firma del mensaje en letra web plateada
     fondo: "recursos/fondo.webp",                    // cascadas de glicinas con lucecitas a los lados (Gemini, v7a)
     guirnalda: "recursos/guirnalda.webp",            // rosas lilas con hojas de plata (Gemini)
@@ -819,7 +819,7 @@ body { background: #2a1543; }
     <img class="portada-img" data-img="portada" alt="" decoding="async" width="1080" height="1935">
     <img class="arco-respaldo" id="arco-respaldo" alt="" decoding="async">
     <div class="velo"></div>
-    <img class="p-chica" src="recursos/portada-emely.webp" alt="Emely con su vestido lila y su tiara" decoding="async">
+    <img class="p-chica" src="recursos/portada-emely.webp?v=2" alt="Emely con su vestido lila y su tiara" decoding="async">
     <img class="p-rosas" src="recursos/portada-rosas.webp" alt="" decoding="async">
     <div class="destellos"></div>
     <div class="encabezado">
