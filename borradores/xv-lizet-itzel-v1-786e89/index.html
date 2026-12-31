@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>Mis XV Años · Lizet Itzel</title>
+<meta name="theme-color" content="#7d0d18">
+<meta name="description" content="Estás invitado a mis XV años. Toca el sobre para abrir tu invitación ✨">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Mis XV Años · Lizet Itzel">
+<meta property="og:description" content="Estás invitado a mis XV años. Toca el sobre para abrir tu invitación ✨">
+<meta property="og:url" content="https://invitacionesdeamor.com/borradores/xv-lizet-itzel-v1-786e89/">
+<meta property="og:image" content="https://invitacionesdeamor.com/borradores/xv-lizet-itzel-v1-786e89/recursos/vista-previa.jpg?v=1">
+<meta property="og:image:secure_url" content="https://invitacionesdeamor.com/borradores/xv-lizet-itzel-v1-786e89/recursos/vista-previa.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Sobre rojo con filigrana y sello dorado entre rosas rojas: XV años de Lizet Itzel">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://invitacionesdeamor.com/borradores/xv-lizet-itzel-v1-786e89/recursos/vista-previa.jpg?v=1">
+<link rel="icon" href="recursos/vista-previa.jpg">
+<link rel="preload" href="recursos/sobre.webp" as="image" fetchpriority="high">
+<link rel="preload" href="recursos/t1.webp" as="image">
+
+<!--
+  XV AÑOS · Lizet Itzel · "La noche de las rosas rojas" (03A, ilustración contada como cuento)
+  UN SOLO DIBUJO de arriba abajo que va del atardecer a la noche. Para editar, cambia solo lo que está entre comillas en CONFIG.
+  ?directo = sin el sobre · ?sinmarca = sin marca de agua.
+-->
+
+<script>
+const CONFIG = {
+  nombre: "Lizet Itzel",
+  apertura: { texto: "Toca el sobre para abrir", video: "recursos/sobre.mp4", velocidad: 1 },
+  fecha: { anio: 2027, mes: 1, dia: 22, hora: 16, minuto: 0, zona: -5 },   // Panamá UTC-5
+  espejo: { titulo: "Mi cuento", texto: "Entre rosas rojas empieza el capítulo más bonito de mi historia, y quiero vivirlo contigo." },
+  familia: { linea1: "Con todo el amor", linea2: "de mi familia", titulo: "Mis padres", padres: "" },   // nombres por confirmar
+  honor: { arriba: "Tengo el honor de invitarte a celebrar mis", grande: "Años", dia: "Viernes 22 de enero", anio: "2027" },
+  reloj: "Falta poco",
+  casa: { titulo: "Mi Fiesta", texto: "en la casa de mi abuela" },
+  fiesta: { titulo: "Te invito", dia: "Viernes 22 de enero", hora: "4:00 p.m.", lugar: "Casa de mi abuela", direccion: "", boton: "Cómo llegar", enlace: "" },   // dirección y mapa por confirmar
+  vestimenta: { titulo: "Vestimenta", estilo: "", nota: "" },               // por confirmar
+  deseo: { titulo: "Lluvia de rosas", texto: "Regálale una a Lizet Itzel", boton: "Lanzar pétalos", gracias: "¡Gracias por llenar mi noche de rosas!" },
+  // Confirmación: formulario dentro de la invitación → hoja de Google de la clienta. Cada invitación confirma una sola vez.
+  // El enlace de la lista de invitados nunca va aquí: esta página es pública.
+  confirmacion: {
+    titulo: "Confirma tu asistencia",
+    texto: "Tu compañía hará mi noche inolvidable.",
+    boton: "Confirmar asistencia",
+    gracias: "¡Gracias!",
+    graciasSi: "Tu confirmación quedó registrada.\n¡Te espero!",
+    graciasNo: "Gracias por avisarme.\nTu respuesta quedó registrada.",
+    paraCambiar: "Si necesitas cambiar algo, escríbele a quien te invitó.",
+    envio: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdx5F33lHlDw30dGo8jjtvy9hKJPEIq55wff15L58otqTD3RQ/formResponse",
+             nombre: "entry.1176670129", asiste: "entry.2090117953", cuantos: "entry.808695721", quienes: "entry.2027617986",
+             familia: "entry.785525195", mensaje: "entry.743029363", si: "Sí", no: "No" },
+    respondieron: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcqvjR9yUidJFoVQvtaSKfwFZwhzqTipzvOM4cMj7EdBee8zDbxyaHIY8LSqNA723C2ztKMrpbxZAg/pub?gid=375746248&single=true&output=csv",
+    colores: { titulo: "#8e0f1c", texto: "#4a1210", oro: "#b8862f", campo: "rgba(255,253,246,.96)", letras: "#4a1210", error: "#a01515" },
+    textos: { mensaje: "Mensaje para Lizet Itzel (opcional)" }
+  },
+  invitado: { nombre: "", cupos: 6 },       // enlace general: hasta cuántas personas puede anotar alguien
+  familias: {
+    // "familia-lopez": { nombre: "Familia López", cupos: 4 },   → su enlace: …/?f=familia-lopez
+  },
+  sobreFamilia: { donde: "#sobre .caja9", alto: "5%", fondo: "rgba(255,247,232,.95)", colorNombre: "#8e0f1c", colorTexto: "#4a1210", varios: "están cordialmente invitados\na mis XV años", uno: "recibe con cariño esta invitación\na mis XV años", valida: "Válida para" },
+  cierre: { titulo: "Te espero", frase: "Gracias por ser parte de mi cuento" },
+  credito: { texto: "Página hecha con amor por", marca: "Invitaciones de Amor", boton: "Ver nuestros trabajos", enlace: "https://invitacionesdeamor.com/#nuestros-trabajos" },
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" },
+  musica: "recursos/musica.mp3?v=1"     // "El Danubio azul" (J. Strauss), U.S. Marine Band, dominio público · canción por confirmar
+};
+</script>
+
+<style>
+@font-face { font-family: "Allura"; src: url(recursos/fuente-allura.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Cinzel"; src: url(recursos/fuente-cinzel-600.woff2) format("woff2"); font-weight: 600 700; font-display: block; }
+@font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url(recursos/fuente-cormorant-500-italica.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+
+:root { --lila: #8e0f1c; --texto: #4a1210; --serif: "Cormorant", Georgia, serif; --script: "Allura", cursive; --rosa-texto: #8e0f1c; --oro: #c99a3e; --champana: #f6e3a8; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: #4a0a10; }
+body { font-family: "Cormorant", Georgia, serif; color: var(--lila); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.cerrada { overflow: hidden; height: 100svh; }
+
+/* ---------- El dibujo largo (tramos que se funden) ---------- */
+#escena { position: relative; width: 100%; max-width: 480px; margin: 0 auto; container-type: inline-size; overflow: hidden; background: #7d0d18; }
+.tramo { position: relative; width: 100%; aspect-ratio: 768 / 1376; }
+.tramo > img:first-of-type { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+.tramo + .tramo { margin-top: calc(-1 * var(--funde, 22cqw)); }
+.tramo + .tramo > img:first-of-type { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--funde, 22cqw)); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--funde, 22cqw)); }
+.zona { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 3; }
+.cinzel { font-family: "Cinzel", serif; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.script { font-family: "Allura", cursive; font-weight: 400; line-height: 1.05; padding-top: .15em; }
+.claro { color: #fff6e2; text-shadow: 0 0 .5cqw #6d0712, 0 .3cqw .8cqw rgba(90,6,14,.95), 0 0 3cqw rgba(110,8,18,.75); }
+.oro { display: inline-block; padding: .18em .45em .05em; margin: 0 -.45em; background: linear-gradient(180deg, #fffdf0, #f8e8b4 30%, #d8b064 55%, #fff3cc 80%, #c99d4c); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 1.2cqw rgba(255,231,166,.55)) drop-shadow(0 .3cqw .5cqw rgba(50,4,8,.75)); }
+.blanco { color: #fff8e6; text-shadow: 0 .2cqw .5cqw rgba(50,4,8,.85), 0 0 1.6cqw rgba(50,4,8,.55); }
+.pend { font-style: italic; font-weight: 500; opacity: .9; }
+.divisor { width: 34cqw; aspect-ratio: 600 / 70; margin: .8cqw auto; background: url(recursos/separador.webp) center / contain no-repeat; flex: none; }
+.divisor, .sep { filter: drop-shadow(0 0 .25cqw #a87416); }
+@media (min-width: 481px) { body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(recursos/fondo-ancho.webp) center / cover; } #escena { box-shadow: 0 0 40px rgba(50,5,10,.35); } }
+.boton { display: inline-block; margin-top: 1.6cqw; padding: 2cqw 5.5cqw; border-radius: 10cqw; font-family: "Cinzel", serif; font-weight: 600; font-size: 3.1cqw; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  color: #7d0d18; background: linear-gradient(180deg, #fff6d6, #f1cf78 45%, #d4a64a); border: .3cqw solid #fff3c4; box-shadow: 0 .8cqw 2.4cqw rgba(50,5,10,.35), inset 0 0 0 .3cqw rgba(255,255,255,.4); }
+
+.boton-oro { border-radius: 10cqw; font-family: "Cinzel", serif; font-weight: 600; text-transform: uppercase; color: #fff3d2; background: linear-gradient(180deg, #c21a2a, #8e0f1c); box-shadow: 0 0 0 .4cqw #e6bd66, 0 .8cqw 2.4cqw rgba(50,5,10,.35); }
+.guirnalda { position: absolute; left: -3%; width: 106%; height: auto; z-index: 3; pointer-events: none; filter: drop-shadow(0 .6cqw 1cqw rgba(50,5,10,.22)); }
+.guirnalda.volteada { transform: scaleX(-1); }
+/* zonas: se llenan desde armar.py */
+#z-portada { left: 0; width: 100%; top: 4.2%; height: 31%; justify-content: space-between; }
+#z-portada .cinzel { font-size: 5cqw; font-weight: 700; }
+#z-portada h1 { line-height: 0; } #z-portada h1 img { width: 52cqw; height: auto; filter: brightness(1.16) drop-shadow(0 0 .35cqw #5e0610) drop-shadow(0 .5cqw .5cqw rgba(84,4,12,.95)) drop-shadow(0 0 2.6cqw rgba(110,6,16,.8)); }
+#z-portada .fecha { font-size: 4.4cqw; }
+#z-espejo { left: 29.5%; width: 41%; top: 33%; height: 34%; }
+#z-espejo h2 { font-size: 10cqw; white-space: nowrap; }
+#z-espejo .divisor { width: 28cqw; }
+#z-espejo p { font-size: 5cqw; line-height: 1.24; font-weight: 600; font-style: italic; text-wrap: balance; }
+#z-familia { left: 29%; width: 42%; top: 27%; height: 38%; }
+#z-familia .script { font-size: 7.9cqw; white-space: nowrap; }
+#z-familia .divisor { width: 32cqw; margin: 2.4cqw auto; }
+#z-familia h3 { font-size: 4.3cqw; letter-spacing: .08em; }
+#z-familia #fam-padres { font-size: 5.4cqw; font-weight: 600; margin-top: 1cqw; }
+#z-honor { left: 6%; width: 88%; top: 13%; height: 17%; }
+#z-honor p { font-size: 7.6cqw; font-weight: 600; font-style: italic; line-height: 1.2; text-wrap: balance; }
+#z-anos { left: 20%; width: 60%; top: 57.5%; height: 13%; } #z-anos h2 { font-size: 19cqw; line-height: 1.2; }
+#z-dia { left: 23%; width: 56%; top: 71.3%; height: 8.6%; transform: rotate(-1.5deg); }
+#z-dia b { font-family: "Cinzel", serif; font-weight: 700; font-size: 4.6cqw; line-height: 1.25; white-space: nowrap; } #z-dia b + b { font-size: 5.4cqw; letter-spacing: .12em; }
+#z-cuenta { left: 4%; width: 92%; top: 11%; height: 20%; }
+#z-cuenta h2 { font-size: 14cqw; line-height: 1.2; }
+.nums { display: flex; gap: 3cqw; margin-top: 1cqw; } .nums span { width: 18cqw; }
+.nums b { display: block; font-family: "Cinzel", serif; font-size: 10cqw; line-height: 1.1; font-weight: 700; }
+.nums small { display: block; font-family: "Cinzel", serif; font-size: 3.6cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+#z-casa { left: 4%; width: 92%; top: 12%; height: 21%; }
+#z-casa h2 { font-size: 17cqw; line-height: 1.2; } #z-casa p { font-size: 6.6cqw; font-weight: 600; font-style: italic; }
+#z-fiesta { left: 25%; width: 50%; top: 30%; height: 38%; }
+#z-fiesta h2 { font-size: 12cqw; white-space: nowrap; } #z-fiesta .divisor { width: 34cqw; margin: 1.6cqw auto; }
+#z-fiesta p { font-size: 5.6cqw; font-weight: 600; line-height: 1.3; } #z-fiesta .cinzel { letter-spacing: .03em; font-weight: 700; }
+#z-fiesta #fiesta-hora { font-size: 8cqw; } #z-fiesta #fiesta-lugar { font-size: 4.3cqw; white-space: nowrap; margin-top: 1.4cqw; } #z-fiesta #fiesta-direccion { font-size: 4.6cqw; max-width: 34cqw; line-height: 1.15; margin-top: 1cqw; }
+#z-vest { left: 30%; width: 40%; top: 17.5%; height: 32%; }
+#z-vest .divisor { width: 32cqw; } #z-vest h2 { font-size: 9.2cqw; white-space: nowrap; } #z-vest p { font-size: 6cqw; font-weight: 600; }
+#z-deseo { left: 4%; width: 92%; top: 14%; height: 31%; }
+#z-deseo h2 { font-size: 14.5cqw; line-height: 1.2; } #z-deseo p { font-size: 5.8cqw; font-weight: 600; font-style: italic; } #z-deseo .boton { margin-top: 3cqw; font-size: 3.6cqw; } #z-deseo #deseo-gracias { font-size: 5cqw; margin-top: 2cqw; }
+#t10 { padding: 27cqw 0 30cqw; } #z-conf { position: relative; }
+#z-conf h2 { font-size: 11.6cqw; line-height: 1.25; white-space: nowrap; }
+.papel { position: relative; z-index: 3; width: 94cqw; margin: 5cqw auto 0; padding: 17cqw 17cqw 18cqw; filter: drop-shadow(0 1cqw 2cqw rgba(30,0,4,.5)); }
+.papel::before, .papel::after { content: ""; position: absolute; z-index: -1; }
+.papel::before { inset: 39cqw 0 12cqw; background: url(recursos/pergamino-m.webp) 0 0 / 100% 100% no-repeat; }
+.papel::after { inset: 0; background: url(recursos/pergamino-a.webp) 50% 0 / 100% auto no-repeat, url(recursos/pergamino-b.webp) 50% 100% / 100% auto no-repeat; }
+.papel > p { font-size: 5.4cqw; line-height: 1.15; font-weight: 600; font-style: italic; text-align: center; text-wrap: balance; padding: 0 5cqw; }
+#confirmacion-form { margin-top: 1cqw !important; }
+#z-cierre { left: 2%; width: 96%; top: 10%; height: 26%; }
+#z-cierre h2 { font-size: 11.5cqw; line-height: 1.2; } #z-cierre h2.grande { font-size: 20cqw; line-height: 1.15; white-space: nowrap; }
+#z-cierre p { font-size: 5.6cqw; font-weight: 600; font-style: italic; }
+
+.aparece { opacity: 0; transform: translateY(3cqw); transition: opacity 1.2s ease, transform 1.2s ease; }
+.aparece.visto { opacity: 1; transform: none; }
+
+/* ---------- Vida: mariposas, destellos, linternas que suben ---------- */
+#capa-vida { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+#petalos { position: fixed; top: 0; bottom: 0; left: 50%; width: min(100vw, 480px); transform: translateX(-50%); z-index: 5; pointer-events: none; overflow: hidden; }
+#petalos img { position: absolute; top: -30px; animation: cae var(--d) linear infinite; animation-delay: var(--r); }
+@keyframes cae { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .9; } 90% { opacity: .9; } 100% { transform: translate(var(--x), calc(100vh + 60px)) rotate(300deg); opacity: 0; } }
+/* ---------- Pide un deseo ---------- */
+#deseo-gracias { opacity: 0; transition: opacity .8s; font-size: 4.2cqw; font-style: italic; font-weight: 600; margin-top: 1cqw; }
+#deseo-gracias.ver { opacity: 1; }
+.petalo-lluvia { position: absolute; z-index: 4; pointer-events: none; height: auto; }
+
+/* ---------- Sobre (video) ---------- */
+#sobre { position: fixed; inset: 0; z-index: 50; cursor: pointer; background: #7d0d18; overflow: hidden; transition: opacity 1.1s ease; }
+#sobre .fondo { position: absolute; inset: 0; background: url(recursos/sobre.webp) center / cover; filter: blur(22px); transform: scale(1.12); }
+#sobre .caja9 { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100vw; height: 100svh; }
+@media (min-aspect-ratio: 10/16) { #sobre .caja9 { width: 56.25svh; } }
+#sobre .caja9 img, #sobre .caja9 video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#sobre video { opacity: 0; } #sobre.con-video video { opacity: 1; }
+#sobre.acerca .caja9 { transition: transform 2.2s ease-in, opacity 1s ease 1.2s; transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+#sobre.sale { opacity: 0; pointer-events: none; }
+#sobre .toca { position: absolute; left: 50%; bottom: calc(5% + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); white-space: nowrap; padding: 2.6vmin 6vmin; border-radius: 40px; transition: opacity .4s;
+  font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(12px, 3.4vmin, 17px); letter-spacing: .12em; text-transform: uppercase; color: #7d0d18;
+  background: linear-gradient(180deg, rgba(255,250,240,.95), rgba(250,230,205,.95)); border: 1.5px solid #e2bd6a; box-shadow: 0 4px 18px rgba(50,5,10,.35); }
+#sobre.abierto .toca { opacity: 0; }
+
+/* ---------- Pie ---------- */
+#pie { max-width: 480px; margin: 0 auto; padding: 26px 16px 34px; text-align: center; background: #3a070c; color: #f6dfc8; font-family: "Cormorant", serif; }
+#pie p { font-size: 15px; font-style: italic; } #pie b { display: block; font-family: "Cinzel", serif; font-weight: 600; letter-spacing: .12em; margin: 4px 0 12px; color: var(--champana); }
+#pie a { display: inline-block; padding: 9px 20px; border-radius: 30px; border: 1px solid #e2bd6a; color: var(--champana); text-decoration: none; font-family: "Cinzel", serif; font-size: 12px; letter-spacing: .12em; }
+
+/* ---------- Música ---------- */
+#musica-boton { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; border-radius: 50%; z-index: 60; display: none; justify-content: center; align-items: center; cursor: pointer;
+  background: linear-gradient(145deg, #fff3da, #e8bf72); box-shadow: 0 4px 14px rgba(60,8,14,.35); border: 2px solid #f1cf78; }
+#musica-boton.visible { display: flex; }
+#musica-boton svg { width: 22px; height: 22px; fill: #7d0d18; }
+#musica-boton .play { display: none; } #musica-boton.pausado .play { display: block; } #musica-boton.pausado .pausa { display: none; }
+
+/* ---------- Muestra ---------- */
+#marca-agua { position: fixed; inset: 0; z-index: 101; pointer-events: none; background: var(--marca) 0 0 / 460px 300px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra img { pointer-events: none; -webkit-user-drag: none; }
+#aviso { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); opacity: 0; z-index: 102; padding: 12px 20px; border-radius: 30px; background: rgba(58,7,12,.94); color: #fff6dc; font-family: "Cormorant", serif; font-size: 17px; font-weight: 600; transition: all .4s ease; pointer-events: none; white-space: nowrap; }
+#aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+@media print { body.muestra > * { display: none !important; } }
+</style>
+</head>
+<body class="cerrada">
+
+<div id="sobre" role="button" aria-label="Toca el sobre para abrir">
+  <div class="fondo"></div>
+  <div class="caja9"><img src="recursos/sobre.webp" alt="Sobre rojo con filigrana y sello dorado entre rosas"><video id="sobre-video" muted playsinline preload="auto"></video></div>
+  <div class="toca" id="toca"></div>
+</div>
+<div id="petalos"></div>
+
+<main id="escena">
+  <section class="tramo" id="t1" style="aspect-ratio:1080/1933;--funde:22cqw">
+    <img src="recursos/t1.webp" width="1080" height="1933" alt="Lizet Itzel, princesa de cabello negro y vestido rojo con bordado dorado, en una terraza llena de rosas rojas al atardecer" fetchpriority=high>
+    <div class="zona aparece visto" id="z-portada"><p class="cinzel claro">Mis XV Años</p><h1><img src="recursos/nombre.webp" width="1000" height="746" alt="Lizet Itzel"></h1><p class="cinzel claro fecha">22 · Enero · 2027</p></div>
+  </section>
+  <section class="tramo" id="t2" style="aspect-ratio:1080/1933;--funde:10cqw">
+    <img src="recursos/t2.webp" width="1080" height="1933" alt="Espejo dorado en un muro cubierto de rosas rojas">
+    <img class="guirnalda" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-espejo"><h2 class="script" id="espejo-titulo"></h2><div class="divisor"></div><p id="espejo-texto"></p></div>
+  </section>
+  <section class="tramo" id="t3" style="aspect-ratio:1080/1930;--funde:8cqw">
+    <img src="recursos/t3.webp" width="1080" height="1930" alt="Estandarte crema entre cortinas de terciopelo rojo">
+    <img class="guirnalda volteada" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-12cqw"><div class="zona aparece" id="z-familia"><p class="script" id="fam-1"></p><p class="script" id="fam-2"></p><div class="divisor"></div><h3 class="cinzel" id="fam-titulo"></h3><p id="fam-padres"></p></div>
+  </section>
+  <section class="tramo" id="t4" style="aspect-ratio:1080/1930;--funde:14cqw">
+    <img src="recursos/t4.webp" width="1080" height="1930" alt="Letras XV hechas de rosas rojas en la terraza al atardecer">
+    <img class="guirnalda" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-honor"><p id="honor-arriba" class="claro"></p></div><div class="zona aparece" id="z-anos"><h2 class="script claro" id="honor-grande"></h2></div><div class="zona aparece" id="z-dia"><b id="honor-dia"></b><b id="honor-anio"></b></div>
+  </section>
+  <section class="tramo" id="t5" style="aspect-ratio:1080/1930;--funde:16cqw">
+    <img src="recursos/t5.webp" width="1080" height="1930" alt="Torre del reloj entre rosales, a las cuatro en punto">
+    <img class="guirnalda" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-11cqw"><div class="zona aparece" id="z-cuenta"><h2 class="script claro" id="reloj-texto"></h2><div class="nums claro"><span><b id="c-dias">0</b><small>Días</small></span><span><b id="c-horas">0</b><small>Horas</small></span><span><b id="c-min">0</b><small>Min</small></span><span><b id="c-seg">0</b><small>Seg</small></span></div></div>
+  </section>
+  <section class="tramo" id="t6" style="aspect-ratio:1080/1930;--funde:14cqw">
+    <img src="recursos/t6.webp" width="1080" height="1930" alt="La casa de la abuela adornada con rosas, telas y globos rojos">
+    <img class="guirnalda volteada" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-casa"><h2 class="script claro" id="casa-titulo"></h2><p class="claro" id="casa-texto"></p></div>
+  </section>
+  <section class="tramo" id="t7" style="aspect-ratio:1080/1930;--funde:12cqw">
+    <img src="recursos/t7.webp" width="1080" height="1930" alt="Patio de fiesta con mesas rojas, luces y un pergamino">
+    <img class="guirnalda volteada" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-fiesta"><h2 class="script" id="fiesta-titulo"></h2><div class="divisor"></div><p id="fiesta-dia"></p><p class="cinzel" id="fiesta-hora"></p><p class="cinzel" id="fiesta-lugar"></p><p id="fiesta-direccion"></p><a class="boton" id="fiesta-boton" target="_blank" rel="noopener"></a></div>
+  </section>
+  <section class="tramo" id="t8" style="aspect-ratio:1080/1930;--funde:12cqw">
+    <img src="recursos/t8.webp" width="1080" height="1930" alt="Tocador dorado con tiara, zapatillas y rosas rojas">
+    <img class="guirnalda" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-vest"><h2 class="script" id="vest-titulo"></h2><div class="divisor"></div><p id="vest-estilo"></p><p id="vest-nota"></p></div>
+  </section>
+  <section class="tramo" id="t9" style="aspect-ratio:1080/1930;--funde:12cqw">
+    <img src="recursos/t9.webp" width="1080" height="1930" alt="Fuente llena de rosas rojas en el jardín de noche">
+    <img class="guirnalda volteada" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-deseo"><h2 class="script oro" id="deseo-titulo"></h2><p class="claro" id="deseo-texto"></p><a class="boton" id="deseo-boton" href="#" role="button"></a><p class="claro" id="deseo-gracias"></p></div>
+  </section>
+  <section class="tramo" id="t10" style="aspect-ratio:auto;min-height:176cqw;--funde:18cqw">
+    <img src="recursos/t10.webp" width="1080" height="1930" alt="Sendero de rosales rojos de noche">
+    <img class="guirnalda" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-conf"><h2 class="script oro" id="conf-titulo"></h2></div><div class="papel"><p id="conf-texto"></p><form id="confirmacion-form"></form></div>
+  </section>
+  <section class="tramo" id="t11" style="aspect-ratio:1080/1930;--funde:18cqw">
+    <img src="recursos/t11.webp" width="1080" height="1930" alt="Lizet Itzel con una rosa roja en el balcón, de noche, entre fuegos artificiales">
+    <img class="guirnalda volteada" src="recursos/guirnalda.webp" width="1200" height="297" alt="" style="top:-13cqw"><div class="zona aparece" id="z-cierre"><h2 class="script oro" id="cierre-titulo"></h2><h2 class="script oro grande" id="cierre-nombre"></h2><p class="claro" id="cierre-frase"></p></div>
+  </section>
+  <div id="capa-vida"></div>
+</main>
+
+<footer id="pie"><p id="cr-texto"></p><b id="cr-marca"></b><a id="cr-boton" target="_blank" rel="noopener"></a></footer>
+
+<audio id="musica" loop preload="auto"></audio>
+<div id="musica-boton" class="pausado" role="button" aria-label="Música">
+  <svg class="pausa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+  <svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+</div>
+<div id="aviso"></div>
+
+<script>
+(() => {
+  const C = CONFIG, $ = id => document.getElementById(id);
+  const txt = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+  const qs = new URLSearchParams(location.search);
+
+  /* ---------- Textos ---------- */
+  txt('espejo-titulo', C.espejo.titulo); txt('espejo-texto', C.espejo.texto);
+  const fa = C.familia; txt('fam-1', fa.linea1); txt('fam-2', fa.linea2); txt('fam-titulo', fa.titulo); txt('fam-padres', fa.padres || 'Por confirmar'); if (!fa.padres) $('fam-padres').classList.add('pend');
+  txt('honor-arriba', C.honor.arriba); txt('honor-grande', C.honor.grande); txt('honor-dia', C.honor.dia); txt('honor-anio', C.honor.anio);
+  txt('casa-titulo', C.casa.titulo); txt('casa-texto', C.casa.texto);
+  txt('reloj-texto', C.reloj);
+  const fi = C.fiesta; txt('fiesta-titulo', fi.titulo); txt('fiesta-dia', fi.dia); txt('fiesta-hora', fi.hora); txt('fiesta-lugar', fi.lugar);
+  txt('fiesta-direccion', fi.direccion || 'Dirección y mapa por confirmar'); if (!fi.direccion) $('fiesta-direccion').classList.add('pend');
+  txt('fiesta-boton', fi.boton); if (fi.enlace) $('fiesta-boton').href = fi.enlace; else $('fiesta-boton').remove();
+  txt('vest-titulo', C.vestimenta.titulo); txt('vest-estilo', C.vestimenta.estilo || 'Por confirmar'); if (!C.vestimenta.estilo) $('vest-estilo').classList.add('pend');
+  if (C.vestimenta.nota) txt('vest-nota', C.vestimenta.nota); else $('vest-nota').remove();
+  const de = C.deseo; txt('deseo-titulo', de.titulo); txt('deseo-texto', de.texto); txt('deseo-boton', de.boton); txt('deseo-gracias', de.gracias);
+  const co = C.confirmacion; txt('conf-titulo', co.titulo); txt('conf-texto', co.texto); 
+  txt('cierre-titulo', C.cierre.titulo); txt('cierre-nombre', C.nombre); txt('cierre-frase', C.cierre.frase); txt('toca', C.apertura.texto);
+  txt('cr-texto', C.credito.texto); txt('cr-marca', C.credito.marca); txt('cr-boton', C.credito.boton + ' ›'); $('cr-boton').href = C.credito.enlace;
+
+  /* ---------- Cuenta regresiva (hora del evento) ---------- */
+  const f = C.fecha, meta = Date.UTC(f.anio, f.mes - 1, f.dia, f.hora - f.zona, f.minuto);
+  const dos = n => String(n).padStart(2, '0');
+  function contar() {
+    let s = Math.max(0, Math.floor((meta - Date.now()) / 1000));
+    txt('c-dias', Math.floor(s / 86400)); s %= 86400; txt('c-horas', dos(Math.floor(s / 3600))); s %= 3600; txt('c-min', dos(Math.floor(s / 60))); txt('c-seg', dos(s % 60));
+  }
+  contar(); setInterval(contar, 1000);
+
+  /* ---------- Aparecer al bajar ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('.aparece').forEach(e => io.observe(e));
+
+  /* ---------- Vida: pétalos por los bordes ---------- */
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  for (let k = 0; k < 6; k++) { const p = document.createElement('img'); p.src = 'recursos/petalo-' + (1 + k % 4) + '.webp'; p.alt = '';
+    p.style.cssText = `width:${rnd(13, 21).toFixed(0)}px;${k % 2 ? 'left' : 'right'}:${rnd(0, 3).toFixed(1)}%;--d:${rnd(12, 20).toFixed(1)}s;--r:-${rnd(0, 18).toFixed(1)}s;--x:${((k % 2 ? 1 : -1) * rnd(0, 9)).toFixed(0)}px`; $('petalos').appendChild(p); }
+  /* ---------- Lluvia de rosas al tocar (rosas y pétalos de Gemini) ---------- */
+  $('deseo-boton').addEventListener('click', e => { e.preventDefault(); const t = e.target.closest('.tramo'), W = t.clientWidth, H = t.clientHeight;
+    for (let k = 0; k < 34; k++) { const rosa = k % 6 === 0, p = document.createElement('img'); p.src = 'recursos/' + (rosa ? 'rosa-' + (1 + k / 6 % 3 | 0) : 'petalo-' + (1 + k % 4)) + '.webp'; p.alt = ''; p.className = 'petalo-lluvia';
+      const w = rosa ? rnd(9, 13) : rnd(3.6, 7); p.style.cssText = `width:${w}cqw;left:${rnd(0, 94)}%;top:0;opacity:0`; t.appendChild(p);
+      const giro = rnd(-300, 300), dx = rnd(-W * .12, W * .12);
+      p.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .85 }, { transform: `translate(${dx}px,${H * rnd(.72, .95)}px) rotate(${giro}deg)`, opacity: 0 }],
+        { duration: rnd(3800, 6500), delay: rnd(0, 1500), easing: 'cubic-bezier(.35,.1,.6,1)' }).onfinish = () => p.remove(); }
+    $('deseo-gracias').classList.add('ver'); });
+
+  /* ---------- Muestra ---------- */
+  
+  
+
+  if (C.muestra.activa && !qs.has('sinmarca')) {
+    document.body.classList.add('muestra');
+    const t = C.muestra.texto.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const fila = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' letter-spacing='2.5' fill='rgba(15,8,8,.45)' stroke='rgba(255,255,255,.3)' stroke-width='.5'>" + t + "</text>";
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='460' height='300'><g transform='rotate(-28 230 150)'>" + fila(230, 80) + fila(230, 225) + "</g></svg>";
+    const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.appendChild(capa);
+    ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => { if (!e.target.closest || !e.target.closest('input, textarea, select')) e.preventDefault(); }));
+  }
+
+  /* ---------- Música ---------- */
+  const musica = $('musica'), mb = $('musica-boton');
+  const tocar = () => { if (!C.musica) return; if (!musica.src) musica.src = C.musica; try { musica.currentTime = 0; } catch (e) {} const p = musica.play(); if (p && p.then) p.then(() => mb.classList.remove('pausado')).catch(() => mb.classList.add('pausado')); };
+  mb.addEventListener('click', e => { e.stopPropagation(); if (musica.paused) { const p = musica.play(); if (p && p.then) p.then(() => mb.classList.remove('pausado')); } else { musica.pause(); mb.classList.add('pausado'); } });
+
+  /* ---------- Sobre ---------- */
+  const so = $('sobre'), sv = $('sobre-video'); sv.src = C.apertura.video; let pidio = false, fin = false;
+  const terminar = () => { if (fin) return; fin = true; so.remove(); };
+  const salir = () => { if (so.classList.contains('sale')) return; so.classList.add('sale'); document.body.classList.remove('cerrada'); setTimeout(terminar, 1200); };
+  const acercar = () => { if (so.classList.contains('acerca') || so.classList.contains('sale')) return; so.classList.add('acerca'); setTimeout(salir, 1900); };
+  if (qs.has('directo')) { terminar(); document.body.classList.remove('cerrada'); mb.classList.add('visible'); }
+  else so.addEventListener('click', () => {
+    if (pidio) return; pidio = true; so.classList.add('abierto'); tocar(); mb.classList.add('visible');
+    sv.playbackRate = C.apertura.velocidad;
+    sv.addEventListener('playing', () => so.classList.add('con-video'), { once: true });
+    sv.addEventListener('timeupdate', () => { if (sv.duration && sv.currentTime >= sv.duration - .85) salir(); });
+    sv.addEventListener('ended', salir); sv.addEventListener('error', acercar);
+    sv.play().catch(acercar);
+    setTimeout(() => { if (sv.currentTime < .1) acercar(); }, 4000);
+  });
+})();
+</script>
+<script src="recursos/confirmacion.js?v=1" onerror="var s = document.createElement('script'); s.src = this.src + 'b'; document.body.append(s)"></script>
+</body>
+</html>
