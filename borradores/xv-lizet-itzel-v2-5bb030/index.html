@@ -38,11 +38,11 @@ const CONFIG = {
   fecha: { anio: 2027, mes: 1, dia: 22, hora: 16, minuto: 0, zona: -5 },   // Panamá UTC-5
   fechaMedallones: ["22", "Enero", "2027"],
   espejo: { titulo: "Mi cuento", texto: "Esta noche mi cuento se viste de rojo y quiero vivirlo contigo." },
-  familia: { linea1: "Con la bendición de Dios", linea2: "y el amor de mi familia", titulo: "Mis padres", padres: "" },   // por confirmar
+  familia: { linea1: "Con la bendición de Dios", linea2: "y el amor de mi familia", titulo: "Mi mamá", padres: "Mirtha Carpintero" },   // la clienta, 30-dic 22:47 (al papá no lo nombró)
   honor: { arriba: "Tengo el honor de invitarte a celebrar mis", grande: "XV Años", reserva: "Reserva la fecha" },
   reloj: "Falta poco",
-  fiesta: { titulo: "Mi Fiesta", dia: "Viernes 22 de enero", hora: "4:00 p. m.", lugar: "Casa de mi abuela", direccion: "", boton: "Cómo llegar", enlace: "" },  // dirección por confirmar
-  vestimenta: { titulo: "Vestimenta", estilo: "", nota: "" },               // por confirmar
+  fiesta: { titulo: "Mi Fiesta", dia: "Viernes 22 de enero", hora: "4:00 p. m.", lugar: "Casa de mi abuela", direccion: "El Almendro", boton: "Cómo llegar", enlace: "" },  // 30-dic 22:47; sin mapa (no dio dirección exacta)
+  vestimenta: { titulo: "Vestimenta", estilo: "Por favor, no vestir de rojo", nota: "El rojo es para la quinceañera" },   // 30-dic 22:47
   deseo: { titulo: "Pide un deseo", texto: "Suelta una linterna para Lizet Itzel", boton: "Soltar mi linterna", gracias: "Tu deseo ya vuela hacia el cielo" },
 
   // ---------- Confirmación: formulario dentro de la invitación → hoja de Google de la clienta (regla de Jay, 30-dic-2026) ----------
@@ -122,10 +122,10 @@ body.cerrada { overflow: hidden; height: 100svh; }
 #z-espejo .divisor { width: 22cqw; }
 #z-espejo p { font-size: 4cqw; line-height: 1.2; font-weight: 600; font-style: italic; text-wrap: balance; }
 #z-familia { left: 39%; width: 22%; top: 47.3%; height: 17.4%; }
-#z-familia .script { font-size: 4cqw; line-height: 1.02; padding-top: .05em; text-wrap: balance; }
+#z-familia .script { font-size: 3.7cqw; line-height: 1; padding-top: .05em; text-wrap: balance; }
 #z-familia .divisor { width: 15cqw; margin: .4cqw auto; }
-#z-familia h3 { font-size: 2.9cqw; letter-spacing: .05em; }
-#z-familia #fam-padres { font-size: 3.6cqw; font-weight: 600; line-height: 1.15; }
+#z-familia h3 { font-size: 2.7cqw; letter-spacing: .05em; }
+#z-familia #fam-padres { font-size: 3.4cqw; font-weight: 600; line-height: 1.1; }
 #z-honor { left: 5%; width: 90%; top: 11.2%; height: 22.6%; }
 #z-honor p { font-size: 5.2cqw; font-weight: 600; font-style: italic; line-height: 1.25; max-width: 66cqw; text-wrap: balance; }
 #z-honor h2 { font-size: 14.5cqw; }
@@ -140,10 +140,10 @@ body.cerrada { overflow: hidden; height: 100svh; }
 .nums b { display: block; font-family: "Cinzel", serif; font-size: 9cqw; line-height: 1.1; font-weight: 700; }
 .nums small { display: block; font-family: "Cinzel", serif; font-size: 3.4cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 #z-fiesta { left: 33%; width: 34%; top: 45.5%; height: 26%; }
-#z-fiesta h2 { font-size: 8cqw; white-space: nowrap; }
+#z-fiesta h2 { font-size: 7cqw; white-space: nowrap; }
 #z-fiesta .divisor { width: 22cqw; }
-#z-fiesta p { font-size: 4.2cqw; font-weight: 600; line-height: 1.25; }
-#z-fiesta .cinzel { font-size: 3.6cqw; letter-spacing: .02em; font-weight: 700; line-height: 1.3; }
+#z-fiesta p { font-size: 3.9cqw; font-weight: 600; line-height: 1.2; }
+#z-fiesta .cinzel { font-size: 3.4cqw; letter-spacing: .02em; font-weight: 700; line-height: 1.3; }
 #z-fiesta #fiesta-direccion { font-size: 3.7cqw; }
 #z-fiesta .boton { padding: 1.6cqw 3cqw; letter-spacing: .05em; white-space: nowrap; font-size: 2.8cqw; }
 #z-vest { left: 36%; width: 28%; top: 37%; height: 22%; }
