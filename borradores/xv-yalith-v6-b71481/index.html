@@ -62,9 +62,9 @@ const CONFIG = {
   vestimenta: { titulo: "Vestimenta", texto: "Formal", reserva: "Por favor, no usar rosa:\nes el color reservado\npara la quinceañera." },
 
   galeria: { titulo: "Mi sesión de XV", fotos: [
-    ["recursos/foto-1.webp", "Yalith con su vestido extendido"], ["recursos/jardin-1.webp", "Yalith en el jardín de palmas"],
+    ["recursos/foto-1.webp", "Yalith con su vestido extendido"], ["recursos/jardin-2.webp", "Yalith entre las palmas"],
     ["recursos/foto-2.webp", "Yalith de perfil con su ramo"], ["recursos/foto-3.webp", "Yalith junto a la escalera"],
-    ["recursos/jardin-2.webp", "Yalith entre las palmas"], ["recursos/casa.webp", "Yalith frente a la casa blanca"] ] },
+    ["recursos/casa.webp", "Yalith frente a la casa blanca"] ] },
 
   album: { titulo: "Comparte tus fotos", texto: "Sube las fotos y videos que tomes en mis quince años. Escanea el código o toca el botón.", boton: "Ir al álbum", enlace: "", sinEnlace: "El álbum se activa en la versión final ✨" },
 
@@ -128,14 +128,14 @@ section { position: relative; text-align: center; }
 #portada .rosas { position: absolute; left: 50%; bottom: -14cqw; width: 112cqw; max-width: none; translate: -50% 0; z-index: 2; }
 #portada .letras { position: absolute; left: 0; right: 0; top: 69.5%; z-index: 3; }
 #portada .xv { font: 600 calc(var(--u) * 4.7)/1 var(--caps); letter-spacing: .26em; padding-left: .26em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(90, 25, 52, .85); }
-#portada .nombre { width: calc(var(--u) * 45); margin: calc(var(--u) * 1.2) auto 0; filter: drop-shadow(0 2px 5px rgba(80, 20, 45, .6)); }
+#portada .nombre { width: calc(var(--u) * 38); margin: calc(var(--u) * 1.2) auto 0; filter: drop-shadow(0 2px 5px rgba(80, 20, 45, .6)); }
 #portada .cuando { margin-top: calc(var(--u) * 1.8); font: 600 calc(var(--u) * 4.3)/1 var(--caps); letter-spacing: .18em; padding-left: .18em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(90, 25, 52, .9); }
 #portada .letras > * { opacity: 0; translate: 0 4cqw; }
 #portada.visible .letras > * { animation: sube 1s ease-out forwards; }
 #portada.visible .letras > :nth-child(2) { animation-delay: .35s; } #portada.visible .letras > :nth-child(3) { animation-delay: .8s; }
 @media (min-aspect-ratio: 52/100) { #portada .letras { top: 68.5%; } }
 /* v6: nombre en dos líneas, un poco más arriba */
-#portada .letras { top: 65%; }
+#portada .letras { top: 67.5%; }
 @keyframes sube { to { opacity: 1; translate: 0 0; } }
 
 /* ---------- comunes ---------- */
@@ -251,7 +251,7 @@ section { position: relative; text-align: center; }
 /* v6: su foto cierra la invitación; las letras van debajo del ramo */
 #despedida { aspect-ratio: auto; background: #a84b70; }
 #despedida .escena { position: relative; display: block; height: auto; }
-#despedida .letras { position: relative; top: auto; margin-top: -10cqw; padding-bottom: 8cqw; z-index: 1; }
+#despedida .letras { position: relative; top: auto; margin-top: -4cqw; padding-bottom: 8cqw; z-index: 1; }
 #despedida .letras::before { content: ""; position: absolute; inset: -14cqw 0 auto; height: 24cqw; background: linear-gradient(transparent, #a84b70 92%); z-index: -1; }
 #credito { position: relative; display: block; padding: 6cqw 4cqw calc(20cqw + env(safe-area-inset-bottom)); background: #a84b70; color: #fff; text-align: center; font: 600 3.7cqw/1.5 var(--serif); }
 #credito b { display: block; font: 400 8cqw/1.4 var(--script); color: #fff; }
@@ -396,7 +396,7 @@ body.muestra img { pointer-events: none; }
   </section>
 
   <section id="despedida">
-    <img width="1059" height="1597" class="escena" src="recursos/cierre-candil.webp" alt="Yalith con su ramo junto al candil" loading="lazy">
+    <img width="1236" height="993" class="escena" src="recursos/jardin-1.webp" alt="Yalith en el jardín de palmas" loading="lazy">
     <div class="letras">
       <p class="frase revela" data-t="despedida.frase"></p>
       <img width="1000" height="293" class="espero revela" src="recursos/te-espero.webp" alt="Te Espero" loading="lazy">
@@ -424,7 +424,7 @@ $('dia-semana').textContent = DIA[new Date(F.anio, F.mes - 1, F.dia).getDay()];
 C.padres.grupos.forEach(g => { const d = el('div'), b = el('b'), s = el('span'); d.className = 'grupo revela'; b.textContent = g.titulo; s.textContent = g.nombres; d.append(b, s); $('grupos').append(d); });
 ['misa', 'recepcion'].forEach(k => { $('mapa-' + k).href = C[k].enlace; });
 $('credito').href = C.credito.enlace;
-const MED = [[900, 1600], [1236, 993], [1200, 3229], [1300, 1056], [1236, 840], [900, 1291]];
+const MED = [[900, 1600], [1236, 840], [1200, 3229], [1300, 1056], [900, 1291]];
 C.galeria.fotos.forEach(([r, alt], i) => { const im = el('img'); im.className = 'foto revela'; im.width = MED[i][0]; im.height = MED[i][1]; im.loading = 'lazy'; im.alt = alt; im.src = r; $('fotos').append(im); });
 const MEDP = {"icono-misa": [380, 541], "paso-1": [380, 489], "paso-2": [380, 292], "paso-3": [380, 506], "paso-4": [380, 585], "icono-reloj": [380, 499]};
 C.itinerario.pasos.forEach(([ic, t, hora]) => { const d = el('div'), im = el('img'), b = el('b'), s = el('span'); im.width = MEDP[ic][0]; im.height = MEDP[ic][1]; im.src = 'recursos/' + ic + '.webp'; im.alt = ''; b.textContent = t; s.textContent = hora; d.append(im, b, s); $('pasos').append(d); });
