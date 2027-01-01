@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#6d1022">
+<title>Nuestra Boda · Jorge & Sora</title>
+<meta name="description" content="Jorge y Sora se casan. Toca el sello para abrir tu invitación 💌">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitaciones de Amor">
+<meta property="og:title" content="Nuestra Boda · Jorge & Sora">
+<meta property="og:description" content="Jorge y Sora se casan. Toca el sello para abrir tu invitación 💌">
+<meta property="og:url" content="https://invitacionesdeamor.com/borradores/boda-jorge-y-sora-v5-d3ae8d/">
+<meta property="og:image" content="https://invitacionesdeamor.com/borradores/boda-jorge-y-sora-v5-d3ae8d/recursos/vista-previa.jpg">
+<meta property="og:image:secure_url" content="https://invitacionesdeamor.com/borradores/boda-jorge-y-sora-v5-d3ae8d/recursos/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Sobre beige con flores en relieve y sello de cera vinotinto J&amp;S">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://invitacionesdeamor.com/borradores/boda-jorge-y-sora-v5-d3ae8d/recursos/vista-previa.jpg">
+<link rel="preload" href="recursos/sobre.webp" as="image" fetchpriority="high">
+<!-- BODA · Jorge & Sora · realista contada como cuento (03D) en vinotinto y beige.
+  Sobre Jardín Sagrado J&S → portada Jardín al Atardecer con su foto → el arco → el sendero → sus manos → la fecha → el salón → confirmar → te esperamos.
+  TODOS LOS DATOS ESTÁN EN CONFIG. -->
+<script>
+const CONFIG = {
+  novios: ["Jorge", "Sora"],
+  titulo: "Nos casamos",
+  fecha: { anio: 2027, mes: 3, dia: 20, hora: 18, minuto: 0 },
+  zonaUTC: -5,                                                   // Colombia
+  historia: { titulo: "Nuestra historia", texto: "Hay encuentros que lo cambian todo. El nuestro se convirtió en amor, y ese amor hoy nos trae hasta aquí." },
+  promesa: { titulo: "Una promesa", texto: "Caminar de la mano, todos los días de nuestra vida." },
+  honor: "Con todo nuestro amor\ntenemos el honor de invitarte\na celebrar nuestra boda",
+  boda: { titulo: "La Ceremonia", dia: "Sábado 20 de marzo de 2027", lugar: "Cecilia Restaurante", direccion: "Cl. 15 #10-09, Centro\nSahagún, Córdoba", hora: "6:00 p. m." },
+  mapa: "https://www.google.com/maps/place/Cecilia+Restaurante,+Cl.+15+%2310-09,+Centro,+Sahag%C3%BAn,+C%C3%B3rdoba/@8.9497443,-75.4448069,14z/data=!4m6!3m5!1s0x8e5963003bae9551:0xe380592b70683a69!8m2!3d8.9476681!4d-75.4434666!16s%2Fg%2F11z2t2phjb?utm_campaign=ml-p&g_ep=Eg1tbF8yMDI2MTIxNV8wIOC7DCoASAJQAg%3D%3D",   // el enlace que mandó Jorge
+  sobres: { titulo: "Lluvia de sobres", texto: "Su presencia será nuestro mejor regalo. Y si desean contribuir a nuestros sueños y nuevos comienzos, agradeceremos de corazón su detalle en nuestra lluvia de sobres.", banco: "Bancolombia\nCuenta de ahorros", cuenta: "912-776639-59", titular: "Jorge Alonso" },   // frase y cuenta que mandó Jorge
+  cierre: "Gracias por ser parte de nuestra historia",
+  videoSobre: "recursos/sobre-video.mp4", velocidadSobre: 1.35,
+  confirmacion: {
+    titulo: "Confirma tu Asistencia",
+    texto: "Será un honor compartir este día contigo.",
+    boton: "Confirmar asistencia",
+    gracias: "¡Gracias!",
+    graciasSi: "Tu confirmación quedó registrada.\n¡Te esperamos!",
+    graciasNo: "Gracias por avisarnos.\nTu respuesta quedó registrada.",
+    paraCambiar: "Si necesitas cambiar algo, escríbeles a Jorge y Sora.",
+    envio: { url: "",
+             nombre: "entry.1176670129", asiste: "entry.2090117953", cuantos: "entry.808695721", quienes: "entry.2027617986",
+             familia: "entry.785525195", mensaje: "entry.743029363", si: "Sí", no: "No" },
+    respondieron: "",
+    colores: { titulo: "#6d1022", texto: "#5a1520", oro: "#a9793a", campo: "rgba(255, 251, 245, .94)", letras: "#4a1018", error: "#a3152a" },
+    textos: { mensaje: "Mensaje para Jorge y Sora (opcional)" }
+  },
+  invitado: { nombre: "", cupos: 6 },
+  familias: {},
+  sobreFamilia: { donde: "#apertura .caja", alto: "12%", fondo: "rgba(243, 232, 216, .95)", colorNombre: "#6d1022", colorTexto: "#5a1520", varios: "están cordialmente invitados\na nuestra boda", uno: "recibe con cariño esta invitación\na nuestra boda", valida: "Válida para" },
+  musica: "recursos/musica.mp3",                                 // «Mi brújula» · Pater, desde el coro (la pidió Jorge)
+  muestra: { activa: true, texto: "PRUEBA · INVITACIONES DE AMOR", aviso: "Se activa en la versión final ✨" }   // al pagar: activa: false
+};
+</script>
+<style>
+@font-face { font-family: 'Great Vibes'; font-display: swap; src: url('recursos/fuente-great-vibes.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-weight: 500; font-style: italic; font-display: swap; src: url('recursos/fuente-cormorant-500-italica.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-weight: 600; font-display: swap; src: url('recursos/fuente-cormorant-600.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 600; font-display: swap; src: url('recursos/fuente-cinzel-600.woff2') format('woff2'); }
+:root { --script: 'Great Vibes', cursive; --caps: 'Cinzel', Georgia, serif; --sombra: 58, 10, 16; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #2a0a10; overflow-x: hidden; }
+body { -webkit-font-smoothing: antialiased; }
+body.cerrado { overflow: hidden; height: 100svh; }
+a { color: inherit; text-decoration: none; }
+.inv { position: relative; width: 100%; max-width: 440px; margin: 0 auto; container-type: inline-size; overflow: hidden; background: #3a0d16; box-shadow: 0 0 70px rgba(30, 4, 8, .55); }
+
+/* ---------- Sobre ---------- */
+#apertura { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; background: #f3eadf; transition: opacity 1s ease; -webkit-tap-highlight-color: transparent; }
+#apertura .fondo { position: absolute; inset: -40px; background: url('recursos/sobre.webp') center / cover; filter: blur(22px); opacity: .85; }
+#apertura .caja { position: relative; width: 100vw; height: 100svh; overflow: hidden; }
+#apertura .caja img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 2.2s cubic-bezier(.5, 0, .3, 1); transform-origin: 50% 51.3%; }
+#apertura .sello { position: absolute; left: calc(50% + 0 * max(100vw, 56.25svh)); top: 51.3%; width: 15%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; transition: opacity .5s; }
+#apertura .sello::before, #apertura .sello::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(255, 244, 214, .95); box-shadow: 0 0 16px rgba(255, 220, 150, .95); animation: onda 2.2s ease-out infinite; }
+#apertura .sello::after { animation-delay: 1.1s; }
+@keyframes onda { 0% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+#apertura .luz { position: absolute; left: calc(50% + 0 * max(100vw, 56.25svh)); top: 51.3%; width: 6%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgba(255, 240, 210, .95) 35%, rgba(255, 210, 160, 0) 70%); opacity: 0; pointer-events: none; }
+@media (min-aspect-ratio: 10/16) { #apertura .caja { width: min(100vw, 56.25svh); height: auto; aspect-ratio: 9 / 16; } #apertura .sello, #apertura .luz { left: 50%; } }
+#apertura .toca { position: absolute; left: 50%; bottom: max(7%, env(safe-area-inset-bottom) + 18px); transform: translateX(-50%); padding: .6em 1.5em; border-radius: 99px; white-space: nowrap; background: rgba(140, 20, 34, .9); color: #fff4e6;
+  box-shadow: 0 4px 16px rgba(60, 8, 14, .35); font: 600 clamp(12px, 3.4vw, 15px) var(--caps); letter-spacing: .16em; text-transform: uppercase; animation: pulso 2.2s 1s ease-in-out infinite; }
+@keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+#apertura.abierto .sello, #apertura.abierto .toca { opacity: 0; animation: none; }
+#apertura.acerca .caja img { transform: scale(2.6); }
+#apertura.acerca .luz { animation: destello 1.6s .7s ease-out forwards; }
+@keyframes destello { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1); } 35% { opacity: 1; } 100% { opacity: 1; transform: translate(-50%, -50%) scale(40); } }
+#apertura video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+#apertura.con-video video { opacity: 1; }
+#apertura.con-video .caja img { opacity: 0; }
+#apertura.sale { opacity: 0; pointer-events: none; }
+
+/* ---------- Portada: su foto al atardecer frente al mar ---------- */
+#portada { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; background: url('recursos/portada.webp') center / cover no-repeat; overflow: hidden; color: #4a1018; }
+#portada > * { position: absolute; left: 0; right: 0; text-align: center; }
+#portada .franja { top: 13%; height: 6.2cqw; background: rgba(163, 21, 42, .92); overflow: hidden; box-shadow: 0 2px 8px rgba(80, 10, 20, .25); }
+#portada .franja .pista { position: absolute; left: 0; top: 0; display: flex; white-space: nowrap; animation: franja 14s linear infinite; }
+#portada .franja span { display: inline-block; padding: 0 4cqw; font: 600 3.4cqw/6.2cqw var(--caps); letter-spacing: .14em; color: #fff3e0; text-transform: uppercase; }
+@keyframes franja { to { transform: translateX(-50%); } }
+#portada .nombres { top: 20%; isolation: isolate; }
+#portada .nombres::before { content: ''; position: absolute; left: 8cqw; right: 8cqw; top: -2cqw; bottom: -2cqw; z-index: -1; background: radial-gradient(closest-side, rgba(251,244,232,.92), rgba(251,244,232,.6) 60%, transparent); }
+#portada .nombres .script { --tam: 13.5cqw; background-image: linear-gradient(180deg, #c8303f 0%, #a3152a 45%, #7a0f1d 100%); filter: drop-shadow(0 1px 1px rgba(255,255,255,.8)); }
+#portada .sub { top: 30.2%; font: italic 500 6.4cqw/1 'Cormorant', Georgia, serif; color: #7a1220; }
+#portada .mapa { top: 33.2%; left: 7cqw; right: 7cqw; aspect-ratio: 900 / 593; }
+#portada .mapa img { width: 100%; height: 100%; display: block; }
+#portada .mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#portada .mapa .lb { position: absolute; font: 700 3.7cqw/1 var(--caps); letter-spacing: .08em; color: #fff7ea; white-space: nowrap; padding: 1.5cqw 3cqw; border-radius: 99px; background: rgba(139, 18, 36, .94); border: 1.5px solid #f3d98a; box-shadow: 0 2px 8px rgba(60, 8, 14, .45); }
+#portada .invt { top: 60.2%; font: 600 7cqw/1 'Cormorant', Georgia, serif; color: #7a1220; }
+#portada .invtxt { top: 64.4%; left: 9cqw; right: 9cqw; font: italic 500 4.6cqw/1.32 'Cormorant', Georgia, serif; color: #4a1018; text-wrap: balance; }
+#portada .fechal { top: 71.4%; font: 600 3.9cqw/1 var(--caps); letter-spacing: .16em; color: #7a1220; }
+.pt-anim { opacity: 0; transform: translateY(4cqw); filter: blur(4px); transition: opacity 1.4s ease, transform 1.4s ease, filter 1.4s ease; }
+#portada.visible .pt-anim { opacity: 1; transform: none; filter: none; }
+#portada.visible .pt-anim:nth-child(3) { transition-delay: .3s; } #portada.visible .pt-anim:nth-child(4) { transition-delay: .6s; } #portada.visible .pt-anim:nth-child(5) { transition-delay: .9s; } #portada.visible .pt-anim:nth-child(6) { transition-delay: 1.2s; }
+.ruta { stroke-dasharray: 9 9; animation: ruta 2.2s linear infinite; }
+@keyframes ruta { to { stroke-dashoffset: -36; } }
+/* foto de la entrada como polaroid sobre la mesa */
+.polaroid { display: inline-block; margin-top: 4cqw; padding: 1.8cqw 1.8cqw 6cqw; background: #fffdf8; box-shadow: 0 6px 18px rgba(30, 6, 10, .45); rotate: -3deg; position: relative; }
+.polaroid img { display: block; width: 30cqw; aspect-ratio: 3 / 4; object-fit: cover; }
+.polaroid span { position: absolute; left: 0; right: 0; bottom: 1.4cqw; font: italic 500 3.6cqw/1 'Cormorant', Georgia, serif; color: #5a1520; text-shadow: none; }
+.nota { margin-top: 2cqw; font: italic 500 4.2cqw/1.3 'Cormorant', Georgia, serif; color: #fff4e0; text-shadow: 0 1px 3px rgba(var(--sombra), .95); }
+.boton.prox { opacity: .92; }
+/* ---------- Escenas ---------- */
+.escena { position: relative; width: 100cqw; aspect-ratio: 1000 / 1792; margin-top: -26cqw; background: var(--img) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 15%, #000 100%); }
+.escena .velo { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(76% var(--vh, 34%) at 50% var(--vy, 46%), rgba(var(--sombra), var(--vo, .5)) 0%, rgba(var(--sombra), calc(var(--vo, .5) * .45)) 58%, transparent 100%); }
+.escena .texto { position: absolute; left: 7cqw; right: 7cqw; top: var(--ty, 30%); text-align: center; color: #fff; }
+
+/* ---------- Letras: oro brillante con sombra oscura ---------- */
+.script { display: inline-block; font: 400 var(--tam, 13cqw)/1.15 var(--script); padding: .18em .45em; margin: -.18em -.45em;
+  background: linear-gradient(180deg, #fff6d2 0%, #f3d98a 30%, #e7bf5c 55%, #fff1c4 75%, #c9973a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 2px rgba(255, 240, 200, .55)) drop-shadow(0 3px 5px rgba(var(--sombra), .95)); }
+
+.parrafo, .caps, .lugar b { text-wrap: balance; }
+.parrafo { font: italic 500 5.4cqw/1.45 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 16px rgba(var(--sombra), .8); white-space: pre-line; }
+.caps { font: 600 3.7cqw/1.6 var(--caps); letter-spacing: .14em; padding-left: .14em; text-transform: uppercase; color: #fff; white-space: pre-line;
+  text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .75); }
+.y { display: block; font: italic 500 7cqw/1 'Cormorant', Georgia, serif; color: #fff4dc; text-shadow: 0 1px 3px rgba(var(--sombra), .9); margin: .5cqw 0; }
+.sep { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; width: 50cqw; margin: 4cqw auto; }
+.sep::before, .sep::after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #f1d48a); filter: drop-shadow(0 1px 1px rgba(var(--sombra), .8)); }
+.sep::after { background: linear-gradient(270deg, transparent, #f1d48a); }
+.sep i { width: 2.4cqw; aspect-ratio: 1; rotate: 45deg; background: linear-gradient(135deg, #fff6d2, #c9973a); box-shadow: 0 1px 3px rgba(var(--sombra), .8); }
+.fecha { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 3cqw; margin: 3cqw auto 0; width: 80cqw; }
+.fecha .n { font: 600 17cqw/1 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 2px 6px rgba(var(--sombra), .9), 0 0 22px rgba(255, 210, 150, .5); }
+.fecha .l { font: 600 3.4cqw/1 var(--caps); letter-spacing: .16em; color: #fff; padding: 2.2cqw 0; border-top: 1.5px solid rgba(255, 236, 200, .85); border-bottom: 1.5px solid rgba(255, 236, 200, .85); text-shadow: 0 1px 3px rgba(var(--sombra), .9); text-transform: uppercase; }
+.contador { display: flex; justify-content: center; gap: 3cqw; margin-top: 3cqw; }
+.contador div { width: 17cqw; text-align: center; }
+.contador b { display: block; font: 600 10cqw/1 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 2px 6px rgba(var(--sombra), .9), 0 0 18px rgba(255, 210, 150, .55); }
+.contador small { display: block; margin-top: 1.5cqw; font: 600 2.6cqw/1 var(--caps); letter-spacing: .16em; color: #fff4e0; text-shadow: 0 1px 3px rgba(var(--sombra), .9); text-transform: uppercase; }
+.boton { display: inline-flex; align-items: center; gap: 2cqw; margin-top: 5cqw; padding: 3cqw 7cqw; border-radius: 99px; font: 600 3.5cqw/1 var(--caps); letter-spacing: .14em; text-transform: uppercase; color: #7a1220;
+  background: linear-gradient(180deg, #fff8e0 0%, #f3d98a 45%, #d9ab4f 100%); box-shadow: 0 4px 14px rgba(var(--sombra), .55), inset 0 1px 0 #fff; cursor: pointer; border: 0; }
+.boton svg { width: 4.4cqw; height: 4.4cqw; fill: currentColor; }
+.lugar b { display: block; font: 600 6.6cqw/1.25 'Cormorant', Georgia, serif; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 14px rgba(var(--sombra), .7); }
+.hora { font: 600 4.6cqw/1 var(--caps); letter-spacing: .12em; color: #fff; text-shadow: 0 1px 3px rgba(var(--sombra), .95); }
+#credito { display: block; padding: 7cqw 6cqw 16cqw; text-align: center; background: #2a0a10; }
+#credito span { display: block; font: 600 2.8cqw/1.5 var(--caps); letter-spacing: .18em; color: #f2d9b8; text-transform: uppercase; }
+#credito b { display: block; margin: 1cqw 0 3cqw; font: 400 8cqw/1.2 var(--script); color: #fff; }
+#credito em { display: inline-block; padding: 1.6cqw 4cqw; border: 1px solid rgba(255, 255, 255, .6); border-radius: 99px; font: 600 2.6cqw/1 var(--caps); letter-spacing: .16em; font-style: normal; color: #fbeede; text-transform: uppercase; }
+
+/* ---------- Escenas de fondo claro (ventana, cielo dorado): letras rojo vino con halo blanco ---------- */
+.claro { --halo: 0 0 6px rgba(255, 252, 246, .95), 0 0 16px rgba(255, 248, 238, .85); }
+.claro .velo { background: radial-gradient(80% var(--vh, 34%) at 50% var(--vy, 46%), rgba(255, 250, 244, calc(var(--vo, .5) * .9)) 0%, rgba(255, 250, 244, calc(var(--vo, .5) * .4)) 58%, transparent 100%); }
+.claro .parrafo, .claro .caps { color: #7a1220; text-shadow: var(--halo); }
+.claro .parrafo { font-weight: 600; }
+.claro .script { background-image: linear-gradient(180deg, #d6404f 0%, #a3152a 40%, #c8303f 62%, #7a0f1d 100%);
+  filter: drop-shadow(0 0 3px rgba(255, 252, 246, .95)) drop-shadow(0 0 10px rgba(255, 246, 236, .8)); }
+
+/* ---------- Aparecer al bajar ---------- */
+.revela { opacity: 0; transform: translateY(6cqw); filter: blur(4px); transition: opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease; }
+.revela.visible { opacity: 1; transform: none; filter: none; }
+.texto > :nth-child(2) { transition-delay: .2s; } .texto > :nth-child(3) { transition-delay: .4s; } .texto > :nth-child(4) { transition-delay: .6s; }
+.texto > :nth-child(5) { transition-delay: .8s; } .texto > :nth-child(6) { transition-delay: 1s; } .texto > :nth-child(7) { transition-delay: 1.2s; }
+
+/* ---------- Pétalos rojos y rosados ---------- */
+#petalos { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; max-width: 440px; margin: 0 auto; }
+#petalos img { position: absolute; top: -8%; width: var(--w); height: auto; animation: cae var(--d) var(--r) linear infinite; filter: drop-shadow(0 1px 2px rgba(50, 8, 14, .35)); }
+@keyframes cae { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(var(--x), 29vh) rotate(80deg); } 50% { transform: translate(0, 58vh) rotate(170deg); } 75% { transform: translate(var(--x), 87vh) rotate(255deg); } 100% { transform: translate(0, 118vh) rotate(360deg); } }
+
+/* ---------- Música ---------- */
+#musica-boton { position: fixed; right: 18px; bottom: 18px; z-index: 102; width: 54px; height: 54px; border-radius: 50%; border: 0; display: none; align-items: center; justify-content: center; cursor: pointer;
+  background: linear-gradient(145deg, #fff8e0, #d9ab4f); box-shadow: 0 4px 12px rgba(var(--sombra), .5); }
+#musica-boton.visible { display: flex; }
+#musica-boton svg { width: 24px; height: 24px; fill: #7a1220; }
+#musica-boton .play { display: none; } #musica-boton.pausado .play { display: block; } #musica-boton.pausado .pausa { display: none; }
+
+/* ---------- Modo muestra ---------- */
+#marca-agua { position: fixed; inset: 0; z-index: 101; pointer-events: none; background: var(--marca) 0 0 / 360px 300px repeat; }
+body.muestra { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.muestra img { pointer-events: none; -webkit-user-drag: none; }
+@media print { body.muestra > * { display: none !important; } }
+#aviso { position: fixed; left: 50%; bottom: 88px; z-index: 103; translate: -50% 0; padding: 10px 18px; border-radius: 99px; background: rgba(122, 18, 32, .95); color: #fff6ea; font: 600 15px/1.2 'Cormorant', serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); opacity: 0; transition: opacity .3s; pointer-events: none; }
+#aviso.ver { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .revela, .pt-anim { transition: none; opacity: 1; transform: none; filter: none; } #petalos { display: none; } }
+.claro .contador b, .claro .contador small, .claro .fecha .n, .claro .fecha .l { color: #7a1220; text-shadow: var(--halo); } .claro .fecha .l { border-color: rgba(122,18,32,.6); }
+#desliza { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom) + 12px); translate: -50% 0; z-index: 99; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: .55em 1.4em .35em; border-radius: 22px; background: rgba(139, 18, 36, .93); color: #fff4e6; border: 1.5px solid #f3d98a;
+  font: 600 clamp(11px, 3.2vw, 14px)/1.2 var(--caps); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 16px rgba(60, 8, 14, .45); opacity: 0; pointer-events: none; transition: opacity .6s; }
+#desliza.ver { opacity: 1; } #desliza svg { width: 20px; height: 20px; fill: none; stroke: #f3d98a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: baja 1.4s ease-in-out infinite; }
+@keyframes baja { 0%, 100% { transform: translateY(-2px); opacity: .6; } 50% { transform: translateY(4px); opacity: 1; } }
+/* foto de la entrada: sin marco, bordes suaves */
+.polaroid { padding: 0; background: none; box-shadow: none; rotate: 0deg; }
+.polaroid img { width: 40cqw; aspect-ratio: 3 / 4; -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 100%); mask-image: radial-gradient(closest-side, #000 74%, transparent 100%); }
+.polaroid span { position: static; display: block; margin-top: .5cqw; font: italic 600 4cqw/1 'Cormorant', Georgia, serif; color: #fff4e0; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 10px rgba(var(--sombra), .8); }
+#portada .baja { top: 77%; left: 50%; right: auto; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 1cqw; padding: 2cqw 5cqw 1cqw; border-radius: 6cqw; background: rgba(139, 18, 36, .94); color: #fff4e6; border: 1.5px solid #f3d98a; box-shadow: 0 2px 10px rgba(60, 8, 14, .45); font: 700 3.5cqw/1.1 var(--caps); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+#portada .baja svg { width: 6cqw; height: 6cqw; fill: none; stroke: #f3d98a; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; animation: baja 1.4s ease-in-out infinite; }
+@keyframes baja { 0%, 100% { transform: translateY(-1px); opacity: .6; } 50% { transform: translateY(4px); opacity: 1; } }
+/* nombres de los novios (v14): letra gruesa con la M y la G claramente mayúsculas */
+.script.nom { font-family: 'Nombres', Georgia, serif; font-weight: 700; font-style: italic; line-height: 1.25; }
+#portada .nombres .script.nom { --tam: 11.8cqw; }
+</style>
+
+<style>
+/* === Jorge & Sora: vinotinto y beige === */
+:root { --serif: 'Cormorant', Georgia, serif; --vino: #6d1022; --sombra: 46, 6, 14; }
+html, body { background: #2a0810; }
+@media (min-aspect-ratio: 10/16) { #apertura .fondo { background: url('recursos/e06b.webp') center / cover; filter: blur(5px); opacity: 1; } #apertura .caja { box-shadow: 0 0 60px rgba(70, 30, 20, .4); } }
+@media (min-width: 481px) { body { background: transparent; } html::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url('recursos/fondo-ancho.webp') center / cover; } }
+#apertura { background: #efe3d2; } #apertura.con-video .caja img { opacity: 1; }
+#apertura .sello, #apertura .luz { top: 50.8%; left: 50%; } #apertura .sello { width: 27%; } #apertura .caja img { transform-origin: 50% 50.8%; }
+#apertura .toca { top: 64.5%; bottom: auto; padding: 0; background: none; box-shadow: none; color: var(--vino); font-size: clamp(14px, 4vw, 17px); text-shadow: 0 0 8px #fff8ee, 0 0 3px #fff8ee; }
+#portada { aspect-ratio: auto; height: max(179.2cqw, 100svh); color: var(--vino); }
+#portada .nombres { top: 7%; } #portada .nombres h1 .script { --tam: 16.5cqw; } #portada .nombres h1 .script.amp { --tam: 8.5cqw; } #portada .nombres::before { left: 14cqw; right: 14cqw; background: radial-gradient(closest-side, rgba(255, 246, 232, .6), rgba(255, 246, 232, .3) 60%, transparent); }
+#portada .caps { color: var(--vino); font-size: 4cqw; text-shadow: 0 0 6px rgba(255, 248, 236, .9); }
+#portada h1 { font-size: 0; font-weight: 400; } #portada h1 .script { display: block; margin: 0 auto; padding: .06em .3em; line-height: 1.12; --tam: 22.5cqw; } #portada h1 .script.amp { --tam: 9cqw; margin: -2cqw auto -1.5cqw; }
+#portada .nombres .script, .claro .script { background-image: linear-gradient(180deg, #96203a 0%, #6d1022 45%, #87182e 66%, #4c0915 100%); }
+#portada .nombres .script { filter: drop-shadow(0 0 2px rgba(255, 250, 240, .9)) drop-shadow(0 0 9px rgba(255, 246, 232, .8)); }
+#portada .nombres .fechal { margin-top: 1cqw; font: 600 4.2cqw/1.2 var(--caps); letter-spacing: .16em; color: var(--vino); text-shadow: 0 0 6px rgba(255, 248, 236, .9); }
+#portada .baja svg { width: 4.4cqw; height: 4.4cqw; } #portada .baja { flex-direction: row; padding: 1.3cqw 4cqw; font-size: 3.3cqw; top: auto; bottom: 13.5cqw; background: rgba(109, 16, 34, .92); }
+h2, h3 { font-weight: 400; }
+.claro .parrafo, .claro .caps, .claro .lugar b, .claro .contador b, .claro .contador small, .claro .fecha .n, .claro .fecha .l { color: var(--vino); } .claro .lugar b { text-shadow: var(--halo); }
+.rot { font: 600 3.7cqw/1.4 var(--caps); letter-spacing: .16em; text-transform: uppercase; color: #f6dc97; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 10px rgba(var(--sombra), .8); }
+.escena { margin-top: -13cqw; -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.25) 4cqw, rgba(0,0,0,.8) 9cqw, #000 13cqw); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.25) 4cqw, rgba(0,0,0,.8) 9cqw, #000 13cqw); }
+.hora { font-size: 5cqw; color: #f6dc97; } #e05 .lugar b { font-size: 7.4cqw; } #e05 .boton { margin-top: 3cqw; padding: 2.8cqw 6.5cqw; }
+#t-honor { letter-spacing: .1em; padding-left: .1em; }
+.contador small { font-size: 3.4cqw; letter-spacing: .08em; }
+.claro .velo { background: radial-gradient(80% var(--vh, 34%) at 50% var(--vy, 46%), rgba(255, 247, 236, calc(var(--vo, .5) * .95)) 0%, rgba(255, 247, 236, calc(var(--vo, .5) * .45)) 58%, transparent 100%); }
+/* confirmar: la cortina se alarga con el formulario; la guirnalda y los faroles no se deforman */
+#e06 { position: relative; width: 100cqw; min-height: 179.2cqw; margin-top: -10cqw; padding: 30.00cqw 11cqw 52.00cqw; text-align: center; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10cqw); mask-image: linear-gradient(to bottom, transparent 0, #000 10cqw); }
+#e06 i { position: absolute; left: 0; right: 0; background: center / 100% 100% no-repeat; } #e06 .t1 { top: 0; height: 35.56cqw; background-image: url('recursos/e06a.webp'); } #e06 .t2 { top: calc(35.56cqw - 1px); bottom: calc(49.78cqw - 1px); background-image: url('recursos/e06b.webp'); } #e06 .t3 { bottom: 0; height: 49.78cqw; background-image: url('recursos/e06c.webp'); }
+#e06 .texto { position: relative; } #e06 .texto::before { content: ''; position: absolute; inset: -6cqw -11cqw; z-index: -1; background: linear-gradient(90deg, transparent, rgba(252, 240, 224, .72) 16%, rgba(252, 240, 224, .72) 84%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10cqw, #000 calc(100% - 12cqw), transparent); mask-image: linear-gradient(to bottom, transparent, #000 10cqw, #000 calc(100% - 12cqw), transparent); } #e06 .texto { z-index: 1; } #confirmacion-form { margin-top: 3cqw; }
+.boton-oro { border-radius: 99px; font: 600 3.7cqw/1 var(--caps); text-transform: uppercase; color: #fff4e2; background: linear-gradient(180deg, #92203a 0%, #6d1022 60%, #4c0915 100%); box-shadow: 0 4px 14px rgba(46, 6, 14, .4), inset 0 1px 0 rgba(255, 225, 190, .5); }
+#credito { background: #2a0810; }
+@font-face { font-family: 'Cinzel'; font-weight: 500; font-display: swap; src: url('recursos/fuente-cinzel-500.woff2') format('woff2'); }
+.parrafo, .claro .parrafo { font-style: normal; font-weight: 600; }
+#x-sobres { font-size: 4.9cqw; line-height: 1.38; }
+.cuenta { font: 600 8.4cqw/1.2 var(--serif); font-variant-numeric: lining-nums; letter-spacing: .02em; color: var(--vino); }
+.copiar { margin-top: 2.2cqw; padding: 2.4cqw 6cqw; border: 0; cursor: pointer; border-radius: 99px; font: 600 3.4cqw/1 var(--caps); letter-spacing: .12em; text-transform: uppercase; color: #fff4e2; background: linear-gradient(180deg, #92203a 0%, #6d1022 60%, #4c0915 100%); box-shadow: 0 4px 12px rgba(46, 6, 14, .35); }
+#aviso { background: rgba(109, 16, 34, .96); }
+
+/* ====== v5: cursiva elegante que juega con la letra normal, con sombra y líneas ====== */
+@font-face { font-family: 'Parisienne'; font-display: swap; src: url('recursos/fuente-parisienne.woff2') format('woff2'); }
+:root { --script: 'Parisienne', cursive; }
+.script { filter: drop-shadow(0 0 2px rgba(255, 240, 200, .35)) drop-shadow(0 .9cqw .7cqw rgba(var(--sombra), .95)); }
+.claro .script, #portada .nombres .script { filter: drop-shadow(0 0 2px rgba(255, 251, 244, .95)) drop-shadow(0 .8cqw .7cqw rgba(70, 8, 22, .4)) drop-shadow(0 0 9px rgba(255, 246, 232, .8)); }
+h2.dos { font-weight: 400; display: flex; flex-direction: column; align-items: center; }
+h2.dos small { display: flex; align-items: center; justify-content: center; gap: 2.6cqw; width: 100%; font: 600 3.9cqw/1.2 var(--caps); letter-spacing: .3em; text-transform: uppercase; color: #fff4dc; text-shadow: 0 1px 3px rgba(var(--sombra), .95), 0 0 12px rgba(var(--sombra), .75); }
+h2.dos small span { padding-left: .3em; white-space: nowrap; }
+h2.dos small::before, h2.dos small::after, .linea::before, .linea::after { content: ""; flex: 0 0 9cqw; height: 1.5px; background: linear-gradient(90deg, transparent, currentColor); }
+h2.dos small::after, .linea::after { background: linear-gradient(270deg, transparent, currentColor); }
+.claro h2.dos small { color: var(--vino); text-shadow: var(--halo); }
+h2.dos .script { font-size: var(--tam, 13cqw); line-height: 1.12; margin-top: -.2em; }
+.linea { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; white-space: nowrap; }
+.sep { margin: 2.4cqw auto; } .claro .sep::before { background: linear-gradient(90deg, transparent, #8a1c32); filter: none; } .claro .sep::after { background: linear-gradient(270deg, transparent, #8a1c32); filter: none; }
+.claro .sep i { background: #8a1c32; box-shadow: none; }
+.sep.fin { width: 30cqw; }
+/* portada */
+#portada .nombres .caps { font-size: 3.8cqw; letter-spacing: .3em; }
+#portada .nombres h1 .script:not(.amp) { font-size: 19cqw; line-height: 1.04; padding: .1em .35em .45em; margin-bottom: -.35em; letter-spacing: 0; text-transform: none; }
+#portada .nombres h1 .script.amp { font: 600 6cqw/1 'Cormorant', Georgia, serif; font-style: normal; margin: -1.5cqw auto -1cqw; padding: 0 .3em; display: flex; align-items: center; justify-content: center; gap: 2.4cqw; color: var(--vino); background: none; filter: none; text-shadow: 0 0 6px #fff8ee; }
+#portada h1 .amp::before, #portada h1 .amp::after { content: ""; width: 13cqw; height: 1.5px; background: linear-gradient(90deg, transparent, #6d1022); }
+#portada h1 .amp::after { background: linear-gradient(270deg, transparent, #6d1022); }
+#portada .nombres .fechal { margin-top: .5cqw; }
+/* fecha y ceremonia */
+.contador { gap: 0; } .contador div + div { border-left: 1.5px solid rgba(122, 18, 32, .45); }
+.hora.linea { color: #f6dc97; }
+.lugar .parrafo { margin-top: .5cqw; }
+/* mensaje de la portada de honor */
+.amor { display: block; font: 400 9.4cqw/1.2 var(--script) !important; }
+/* lluvia de sobres: ordenada por partes, con aire */
+#e08 .texto { top: 7.5%; }
+#x-sobres { font-size: 4.5cqw; line-height: 1.36; margin-top: 0 !important; }
+.datos { width: 70cqw; margin: 3.4cqw auto 0; color: var(--vino); text-shadow: var(--halo); }
+.datos > p { border-top: 1.5px solid rgba(122, 18, 32, .5); padding: 2cqw 0; }
+.datos > p:last-child { border-bottom: 1.5px solid rgba(122, 18, 32, .5); }
+.datos .caps { font-size: 3.1cqw; line-height: 1.5; letter-spacing: .18em; color: var(--vino); }
+.datos .cuenta { display: inline-block; margin-top: 1.4cqw; font-size: 6.4cqw; line-height: 1.15; letter-spacing: .06em; padding: 0 2cqw .8cqw; border-bottom: 2px solid var(--vino); }
+.datos .titular { display: block; font: 400 6.4cqw/1.25 var(--script); }
+#e08 .copiar { margin-top: 3cqw; padding: 2.1cqw 5cqw; font-size: 3cqw; }
+#e08 { aspect-ratio: auto; height: 220cqw; background: url('recursos/e08c.webp') left bottom / 100% 112.96cqw no-repeat, url('recursos/e08b.webp') 0 27.7cqw / 100% 79.6cqw no-repeat, url('recursos/e08a.webp') top / 100% 27.78cqw no-repeat; --vy: 35% !important; --vh: 32% !important; }
+#e06 .sep i { position: static; background: #8a1c32; left: auto; right: auto; }
+.contador small { font-size: 3cqw; letter-spacing: .03em; }
+.datos .caps span { display: block; }
+#e01 .texto { top: 7%; } #e01 h2.dos .script { font-size: 12cqw; } #x-hist { font-size: 4.9cqw; line-height: 1.38; } #e01 .sep { margin: .4cqw auto 1.4cqw !important; }
+/* cierre */
+#t-cierre { font-size: 4.8cqw; }
+#e07 h2.te { font-size: 17cqw; }
+#e07 h3.script { font-size: 9.5cqw; text-transform: none; letter-spacing: 0; }
+#fecha-corta { justify-content: center; }
+</style>
+</head>
+<body class="cerrado">
+<div id="apertura" role="button" aria-label="Toca el sello para abrir la invitación">
+  <div class="fondo"></div>
+  <div class="caja"><img src="recursos/sobre.webp" alt="Sobre beige con flores en relieve y sello de cera vinotinto J&amp;S"><video id="sobre-video" playsinline webkit-playsinline muted preload="auto"></video><div class="sello"></div><div class="luz"></div><div class="toca">Toca para abrir</div></div>
+</div>
+
+<div class="inv">
+  <section id="portada" data-rostro="50,59">
+    <div class="nombres"><p class="caps pt-anim" id="titulo"></p><h1 class="pt-anim"><span class="script" id="n1"></span><span class="script amp">&amp;</span><span class="script" id="n2"></span></h1><p class="fechal pt-anim" id="pt-fecha"></p></div>
+    <p class="baja pt-anim" aria-hidden="true"><span>Desliza</span><svg viewBox="0 0 24 24"><path d="M5 8l7 7 7-7"/></svg></p>
+  </section>
+
+  <section class="escena claro" id="e01" style="--img: url('recursos/e01.webp'); --ty: 8.5%; --vy: 16%; --vh: 15%; --vo: 0.6"><div class="velo"></div><div class="texto"><h2 class="dos revela" id="t-hist" style="--tam: 14cqw"></h2><div class="sep revela" style="margin: 1cqw auto 2cqw"><i></i></div><p class="parrafo revela" id="x-hist"></p></div></section>
+
+  <section class="escena claro" id="e02" style="--img: url('recursos/e02.webp'); --ty: 12%; --vy: 21%; --vh: 18%; --vo: 0.6"><div class="velo"></div><div class="texto"><h2 class="dos revela" id="t-prom" style="--tam: 15cqw"></h2><div class="sep revela" style="margin: 1cqw auto 2cqw"><i></i></div><p class="parrafo revela" id="x-prom"></p><div class="sep fin revela"><i></i></div></div></section>
+
+  <section class="escena " id="e03" style="--img: url('recursos/e03.webp'); --ty: 11%; --vy: 21%; --vh: 24%; --vo: 0.65"><div class="velo"></div><div class="texto"><p class="caps revela" id="t-honor"></p><div class="sep revela"><i></i></div><h2 class="script revela firma" style="--tam: 15cqw; margin-top: 2cqw"></h2></div></section>
+
+  <section class="escena claro" id="e04" style="--img: url('recursos/e04.webp'); --ty: 8%; --vy: 28%; --vh: 34%; --vo: 0.6"><div class="velo"></div><div class="texto"><h2 class="dos revela" style="--tam: 13cqw">Reserva la fecha</h2>
+    <div class="fecha revela"><span class="l" id="dia-semana"></span><span class="n" id="dia"></span><span class="l" id="anio"></span></div>
+    <p class="caps revela" id="mes" style="font-size: 4.6cqw; letter-spacing: .3em; margin-top: 1cqw"></p>
+    <h2 class="dos revela" style="--tam: 11cqw; margin-top: 3cqw">Falta poco</h2>
+    <div class="contador revela"><div><b id="dias">0</b><small>Días</small></div><div><b id="horas">0</b><small>Horas</small></div><div><b id="minutos">0</b><small>Min</small></div><div><b id="segundos">0</b><small>Seg</small></div></div></div></section>
+
+  <section class="escena " id="e05" style="--img: url('recursos/e05.webp'); --ty: 8%; --vy: 23%; --vh: 29%; --vo: 0.85"><div class="velo"></div><div class="texto"><h2 class="dos revela" id="t-boda" style="--tam: 14cqw"></h2><p class="lugar revela" style="margin-top: 1cqw"><b id="t-dia"></b></p>
+    <div class="sep revela" style="margin: 3cqw auto"><i></i></div><p class="hora linea revela" id="t-hora"></p><p class="lugar revela" style="margin-top: 3cqw"><b id="t-lugar"></b><span class="parrafo" id="t-dir" style="display: block; font-size: 5cqw; line-height: 1.3"></span></p><p class="revela" id="mapa-caja" hidden><a class="boton" id="mapa" target="_blank" rel="noopener" style="margin-top: 4cqw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Cómo llegar</span></a></p></div></section>
+
+  <section class="escena claro" id="e08" style="--img: url('recursos/e08.webp'); --ty: 9%; --vy: 24%; --vh: 26%; --vo: 0.75"><div class="velo"></div><div class="texto"><h2 class="dos revela" id="t-sobres" style="--tam: 13cqw"></h2><div class="sep revela" style="margin: 1cqw auto 2cqw"><i></i></div><p class="parrafo revela" id="x-sobres"></p><div class="datos revela"><p><span class="caps" id="s-banco" style="display: block"></span></p><p><span class="caps">Número de cuenta</span><br><span class="cuenta" id="s-cuenta"></span></p><p><span class="caps">A nombre de</span><span class="titular" id="s-titular"></span></p></div><p class="revela"><button type="button" class="copiar" id="copiar">Copiar número</button></p></div></section>
+
+  <section class="claro" id="e06"><i class="t1"></i><i class="t2"></i><i class="t3"></i><div class="texto"><h2 class="dos revela" id="t-conf" style="--tam: 13cqw"></h2><div class="sep revela"><i></i></div><p class="parrafo revela" id="x-conf"></p><form id="confirmacion-form"></form></div></section>
+
+  <section class="escena " id="e07" style="--img: url('recursos/e07.webp'); --ty: 12%; --vy: 22%; --vh: 24%; --vo: 0.55"><div class="velo"></div><div class="texto"><p class="parrafo revela" id="t-cierre"></p><h2 class="script revela te" style="--tam: 17cqw; margin-top: 1cqw">Te Esperamos</h2><h3 class="script revela firma" style="--tam: 13cqw"></h3><p class="caps linea revela" id="fecha-corta" style="margin-top: 1.5cqw; font-size: 4.2cqw; letter-spacing: .24em"></p></div></section>
+
+  <a id="credito" href="https://invitacionesdeamor.com/#nuestros-trabajos" target="_blank" rel="noopener"><span>Página hecha con amor por</span><b>Invitaciones de Amor</b><em>Ver nuestros trabajos ›</em></a>
+</div>
+
+<div id="petalos" aria-hidden="true"></div>
+<button id="musica-boton" aria-label="Pausar o reanudar la música"><svg class="pausa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+<audio id="musica" loop preload="auto"></audio>
+<div id="aviso" role="status"></div>
+
+<script>
+const C = CONFIG, $ = id => document.getElementById(id);
+const pon = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+const fe = C.fecha, MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], DIA = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const corta = String(fe.dia).padStart(2, '0') + ' · ' + String(fe.mes).padStart(2, '0') + ' · ' + fe.anio;
+for (const [id, t] of Object.entries({ 'titulo': C.titulo, 'n1': C.novios[0], 'n2': C.novios[1], 'pt-fecha': corta, 'fecha-corta': corta, 't-hist': C.historia.titulo, 'x-hist': C.historia.texto, 't-prom': C.promesa.titulo, 'x-prom': C.promesa.texto,
+  't-sobres': C.sobres.titulo, 'x-sobres': C.sobres.texto, 's-banco': C.sobres.banco, 's-cuenta': C.sobres.cuenta, 's-titular': C.sobres.titular, 't-honor': C.honor, 't-boda': C.boda.titulo, 't-dia': C.boda.dia, 't-lugar': C.boda.lugar, 't-dir': C.boda.direccion, 't-hora': C.boda.hora, 't-conf': C.confirmacion.titulo, 'x-conf': C.confirmacion.texto, 't-cierre': C.cierre })) pon(id, t);
+$('copiar').onclick = e => { const b = e.target, t = C.sobres.cuenta.replace(/-/g, ''), listo = () => { b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = 'Copiar número', 2000); };
+  const viejo = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); listo(); };
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(listo, viejo) : viejo(); };
+// primera parte en letra normal entre líneas, la última palabra en cursiva
+document.querySelectorAll('h2.dos').forEach(e => { const t = e.textContent.trim(), i = t.lastIndexOf(' '), s = document.createElement('small'), n = document.createElement('span'), b = document.createElement('span');
+  n.textContent = t.slice(0, i); s.appendChild(n); b.className = 'script'; b.textContent = t.slice(i + 1).toLowerCase(); e.textContent = ''; e.append(s, b); });
+{ const e = $('t-honor'), [uno, ...resto] = e.textContent.split('\n'), a = document.createElement('span'); a.className = 'amor'; a.textContent = uno; e.textContent = resto.join('\n'); e.prepend(a); a.style.textTransform = 'none'; a.style.letterSpacing = '0'; }
+document.querySelectorAll('.firma').forEach(e => { e.textContent = C.novios.join(' & '); });
+pon('dia-semana', DIA[new Date(fe.anio, fe.mes - 1, fe.dia).getDay()]); pon('dia', fe.dia); pon('anio', fe.anio); pon('mes', MES[fe.mes - 1]);
+if (C.mapa) { $('mapa').href = C.mapa; $('mapa-caja').hidden = false; }
+// ---- cuenta regresiva (hora del lugar) ----
+const evento = new Date(Date.UTC(fe.anio, fe.mes - 1, fe.dia, fe.hora - C.zonaUTC, fe.minuto));
+function contar() {
+  let r = Math.max(0, evento - new Date()); const d = Math.floor(r / 864e5); r -= d * 864e5; const h = Math.floor(r / 36e5); r -= h * 36e5; const m = Math.floor(r / 6e4); const s = Math.floor((r - m * 6e4) / 1e3);
+  pon('dias', d); pon('horas', String(h).padStart(2, '0')); pon('minutos', String(m).padStart(2, '0')); pon('segundos', String(s).padStart(2, '0'));
+}
+contar(); setInterval(contar, 1000);
+// ---- aparecer al bajar ----
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .2 });
+const observar = () => document.querySelectorAll('.revela').forEach(x => io.observe(x));
+// ---- pétalos de Gemini: 3 por lado, solo por los bordes (nunca sobre las caras ni los textos) ----
+const PE = $('petalos');
+for (let i = 0; i < 6; i++) { const e = new Image(), d = 18; e.src = `recursos/petalo${[1, 3, 1, 3, 1, 1][i]}.webp`; e.alt = '';
+  e.style.cssText = `${i % 2 ? 'right' : 'left'}:${-1 + (i % 3) * .7}%;--w:${[5, 4.6, 4.2][i % 3]}%;--d:${d}s;--r:${-d * (i / 6 + .05)}s;--x:${i % 2 ? -4 : 4}px`; PE.appendChild(e); }
+// ---- música: arranca al tocar el sobre, desde el inicio ----
+const mu = $('musica'), mb = $('musica-boton'); mu.src = C.musica;
+function sonar() { mu.currentTime = 0; mu.volume = .75; mu.play().then(() => mb.classList.remove('pausado')).catch(() => mb.classList.add('pausado')); }
+mb.addEventListener('click', e => { e.stopPropagation(); if (mu.paused) mu.play().then(() => mb.classList.remove('pausado')).catch(() => {}); else { mu.pause(); mb.classList.add('pausado'); } });
+// ---- sobre ----
+const ap = $('apertura'), sv = $('sobre-video'); if (C.videoSobre) { sv.src = C.videoSobre; sv.poster = 'recursos/sobre.webp'; }
+let pidio = false, termino = false;
+function terminar() { if (termino) return; termino = true; ap.remove(); document.body.classList.remove('cerrado'); $('portada').classList.add('visible'); observar(); }
+function salir() { ap.classList.add('sale'); $('portada').classList.add('visible'); setTimeout(terminar, 1000); }
+function acercar() { if (ap.classList.contains('acerca')) return; ap.classList.add('acerca'); setTimeout(salir, 2200); }
+ap.addEventListener('click', () => {
+  if (pidio) return; pidio = true; ap.classList.add('abierto');
+  sonar(); mb.classList.add('visible');
+  if (!C.videoSobre) { acercar(); return; }
+  sv.playbackRate = sv.defaultPlaybackRate = C.velocidadSobre || 1;
+  sv.addEventListener('playing', () => ap.classList.add('con-video'), { once: true });
+  sv.addEventListener('timeupdate', () => { if (sv.duration && sv.currentTime >= sv.duration - .45 && !ap.classList.contains('sale')) salir(); });
+  sv.addEventListener('ended', () => { if (!ap.classList.contains('sale')) salir(); }); sv.addEventListener('error', acercar);
+  sv.play().catch(acercar);
+  setTimeout(() => { if (sv.currentTime < .1) acercar(); }, 3500);
+});
+if (location.search.includes('directo')) { pidio = true; terminar(); }
+// ---- aviso flotante ----
+let tAviso; function aviso(t) { const a = $('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 2600); }
+// ---- modo prueba: marca de agua desde el sobre y protección ----
+if (C.muestra.activa && !location.search.includes('sinmarca')) {
+  document.body.classList.add('muestra');
+  const t = C.muestra.texto, tinta = ['rgba(50,10,16,.42)', 'rgba(255,255,255,.3)'];
+  const fila = (x, y) => "<text x='" + x + "' y='" + y + "' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' letter-spacing='2.5' fill='" + tinta[0] + "' stroke='" + tinta[1] + "' stroke-width='.5'>" + t + "</text>";
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='300'><g transform='rotate(-28 180 150)'>" + fila(180, 90) + fila(180, 230) + "</g></svg>";
+  const capa = document.createElement('div'); capa.id = 'marca-agua'; capa.setAttribute('aria-hidden', 'true');
+  capa.style.setProperty('--marca', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); document.body.appendChild(capa);
+  ['contextmenu', 'dragstart', 'selectstart', 'copy', 'cut'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+  document.addEventListener('keydown', e => { const k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey; if (e.key === 'F12' || (mod && ['s', 'u', 'p', 'c', 'a'].includes(k))) e.preventDefault(); });
+}
+</script>
+<script src="recursos/confirmacion.js?v=1"></script>
+</body>
+</html>
